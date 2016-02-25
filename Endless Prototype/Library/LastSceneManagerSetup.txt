@@ -1,0 +1,4 @@
+sceneSetups:
+- path: Assets/Endless Prototype.unity
+  isLoaded: 1
+  isActive: 1

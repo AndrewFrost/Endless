@@ -1,0 +1,631 @@
+﻿using UnityEngine;
+
+public enum Projectile_Distribution
+{
+	Pseudorandom,
+	Iterative,
+//	skip_1 = 2,
+//	skip_2 = 3,
+//	skip_3 = 4,
+//	skip_4 = 5,
+}
+
+[System.Serializable]
+public struct Projectile_Settings
+{
+	[Tooltip("The GameObject that will be instantiated on the corresponding fire action.")]
+	public GameObject projectile;
+	[Tooltip("The amount of damage the projectile will deal when it collides with an enemy unit before modifiers.")]
+	public float projectile_Damage;
+	[Tooltip("The number of projectiles that will be produced on each fire action.")]
+	public int projectiles_Per_Burst;
+	[Tooltip("The amount of time that the ship will be unable to execute the corresponding fire action in seconds.")]
+	public float projectile_Burst_Delay;
+	[Tooltip("The initial forward velocity of the projectiles instantiated from the fire action.")]
+	public float projectile_Initial_Velocity;
+	[Tooltip("The maximum amount of time in seconds the corresponding projectile should last after firing.")]
+	public float projectile_Duration;
+	[Tooltip("The type of pattern that will be used to determine the location of projectiles produced from the corresponding fire action from the available projectile locations.")]
+	public Projectile_Distribution projectile_Distribution;
+	[Tooltip("The areas where projectiles will be instantiated at along with any Particle Systems and Audio Sources that should be activated for each location's successful fire action.")]
+	public GameObject[] projectile_Locations_And_Effects;
+
+	[HideInInspector]
+	public int projectile_Sequence_Number;
+	[HideInInspector]
+	public float time_Of_Last_Burst_Fired;
+}
+
+[System.Serializable]
+public struct Thruster_Settings
+{
+	[Tooltip("The rate at which the corresponding movement action should accelerate the ship in the corresponding direction, measured in Meters per Second Squared for directional actions and [Newton Meters]* for rotational actions.")]	//Verify that the Torque forces are actually Newton Meters, maybe convert to degrees per second squared if not equivalent?
+	public float rate_Of_Acceleration;
+	[Tooltip("The velocity at which acceleration will no longer be applied- a ship may exceed this velocity by outside forces and from the acceleration applied just prior to exceeding the velocity. To limit the directional velocity from any forces, change the field \"Maximum_Ship_Velocity\" found as the first item under the Thruster Settings, and for rotational velocity, change the field \"Maximum_Ship_Rotational_Velocity\" found as the second item under the Thruster Settings; even these velocities may still be exceeded slightly for a Physics frame while a force acts on the ship. The units of measurement for this velocity are Meters per Second for directional actions and Degrees per Second for rotational actions.")]
+	public float maximum_Velocity;
+	[Tooltip("The areas where the corresponding movement action should activate Particle Systems and Audio Sources. Forces are applied independent of these locations and are instead based on the ship's direction.")]
+	public GameObject[] thruster_Locations_And_Effects;
+
+	[HideInInspector]
+	public float maximum_Velocity_Squared;
+}
+
+public class Ship_Controls : MonoBehaviour
+{
+	public static readonly Vector3 zero_Vector3 = new Vector3(0.0f, 0.0f, 0.0f);
+	public static readonly Quaternion zero_Quaternion = new Quaternion(0.0f, 0.0f, 0.0f, 0.0f);
+
+	public string ship_Type_Name;	//Temporarily being used for ship respawning- ensure the string stored here refers to a valid prefabricated object. A menu for selecting your next ship will be used instead.
+
+	[Header("Projectile Settings")]
+	public Projectile_Settings primary_Projectile_Settings;
+	public Projectile_Settings secondary_Projectile_Settings;
+	public Projectile_Settings special_Projectile_Settings;
+
+	[Header("Thruster Settings")]
+	public float maximum_Ship_Velocity;
+	public float maximum_Ship_Rotational_Velocity;
+	public Thruster_Settings forward_Thrusters;
+	public Thruster_Settings backward_Thrusters;
+	public Thruster_Settings leftward_Thrusters;
+	public Thruster_Settings rightward_Thrusters;
+	public Thruster_Settings left_Rotational_Thrusters;
+	public Thruster_Settings right_Rotational_Thrusters;
+
+	[Header("Health Settings")]
+	public float maximum_Hull_Integrity;
+	public float hull_Integrity;
+	public float maximum_Shield_Strength;
+	public float shield_Strength;
+	public float shield_Regeneration_Rate;
+	public GameObject[] on_Shield_Hit_Effects;
+	public GameObject[] on_Hull_Hit_Effects;
+
+	[Header("Other")]
+	public bool player_Controlled;
+
+//	[HideInInspector]
+////	public bool is_Alive = true;
+//	[HideInInspector]
+//	public float time_Of_Last_Death;
+
+	private Rigidbody2D rigid_Body_2D;
+
+	private ParticleSystem[] primary_Projectile_Particle_Systems;
+	private ParticleSystem.EmissionModule[] primary_Projectile_Emissions;
+	private AudioSource[] primary_Projectile_Audio_Sources;
+
+	private ParticleSystem[] secondary_Projectile_Particle_Systems;
+	private ParticleSystem.EmissionModule[] secondary_Projectile_Emissions;
+	private AudioSource[] secondary_Projectile_Audio_Sources;
+
+	private ParticleSystem[] special_Projectile_Particle_Systems;
+	private ParticleSystem.EmissionModule[] special_Projectile_Emissions;
+	private AudioSource[] special_Projectile_Audio_Sources;
+
+	private ParticleSystem[] forward_Thruster_Particle_Systems;
+	private ParticleSystem.EmissionModule[] forward_Thruster_Emissions;
+	private AudioSource[] forward_Thruster_Audio_Sources;
+
+	private ParticleSystem[] backward_Thruster_Particle_Systems;
+	private ParticleSystem.EmissionModule[] backward_Thruster_Emissions;
+	private AudioSource[] backward_Thruster_Audio_Sources;
+
+	private ParticleSystem[] leftward_Thruster_Particle_Systems;
+	private ParticleSystem.EmissionModule[] leftward_Thruster_Emissions;
+	private AudioSource[] leftward_Thruster_Audio_Sources;
+
+	private ParticleSystem[] rightward_Thruster_Particle_Systems;
+	private ParticleSystem.EmissionModule[] rightward_Thruster_Emissions;
+	private AudioSource[] rightward_Thruster_Audio_Sources;
+
+	private ParticleSystem[] left_Rotational_Thruster_Particle_Systems;
+	private ParticleSystem.EmissionModule[] left_Rotational_Thruster_Emissions;
+	private AudioSource[] left_Rotational_Thruster_Audio_Sources;
+
+	private ParticleSystem[] right_Rotational_Thruster_Particle_Systems;
+	private ParticleSystem.EmissionModule[] right_Rotational_Thruster_Emissions;
+	private AudioSource[] right_Rotational_Thruster_Audio_Sources;
+
+	private ParticleSystem[] on_Shield_Hit_Particle_Systems;
+	private ParticleSystem.EmissionModule[] on_Shield_Hit_Emissions;
+	private AudioSource[] on_Shield_Hit_Audio_Sources;
+
+	private ParticleSystem[] on_Hull_Hit_Particle_Systems;
+	private ParticleSystem.EmissionModule[] on_Hull_Hit_Emissions;
+	private AudioSource[] on_Hull_Hit_Audio_Sources;
+
+	//May need to change to public and just hide in editor so changes in maximum velocity can be updated
+	private float maximum_Ship_Velocity_Squared;
+
+    private void Awake()
+    {
+		
+    }
+
+	private void Start()
+	{
+//		this.alive = true;
+		this.rigid_Body_2D = this.GetComponent<Rigidbody2D>();
+		this.primary_Projectile_Settings.time_Of_Last_Burst_Fired = -this.primary_Projectile_Settings.projectile_Burst_Delay;
+		this.secondary_Projectile_Settings.time_Of_Last_Burst_Fired = -this.secondary_Projectile_Settings.projectile_Burst_Delay;
+
+		//Particle Systems and Audio Sources may change to being retrieved from GetComponentsInChildren at a later date- more research and testing is required.
+		this.primary_Projectile_Particle_Systems = get_Valid_Particle_Systems_Array(this.primary_Projectile_Settings.projectile_Locations_And_Effects);
+		this.primary_Projectile_Emissions = new ParticleSystem.EmissionModule[this.primary_Projectile_Particle_Systems.Length];
+		for(int i = 0; i < this.primary_Projectile_Emissions.Length; i++)
+		{
+			this.primary_Projectile_Emissions[i] = this.primary_Projectile_Particle_Systems[i].emission;
+		}
+		this.primary_Projectile_Audio_Sources = get_Valid_Audio_Sources_Array(this.primary_Projectile_Settings.projectile_Locations_And_Effects);
+
+		this.secondary_Projectile_Particle_Systems = get_Valid_Particle_Systems_Array(this.secondary_Projectile_Settings.projectile_Locations_And_Effects);
+		this.secondary_Projectile_Emissions = new ParticleSystem.EmissionModule[this.secondary_Projectile_Particle_Systems.Length];
+		for(int i = 0; i < this.secondary_Projectile_Emissions.Length; i++)
+		{
+			this.secondary_Projectile_Emissions[i] = this.secondary_Projectile_Particle_Systems[i].emission;
+		}
+		this.secondary_Projectile_Audio_Sources = get_Valid_Audio_Sources_Array(this.secondary_Projectile_Settings.projectile_Locations_And_Effects);
+
+		this.special_Projectile_Particle_Systems = get_Valid_Particle_Systems_Array(this.special_Projectile_Settings.projectile_Locations_And_Effects);
+		this.special_Projectile_Emissions = new ParticleSystem.EmissionModule[this.special_Projectile_Particle_Systems.Length];
+		for(int i = 0; i < this.special_Projectile_Emissions.Length; i++)
+		{
+			this.special_Projectile_Emissions[i] = this.special_Projectile_Particle_Systems[i].emission;
+		}
+		this.special_Projectile_Audio_Sources = get_Valid_Audio_Sources_Array(this.special_Projectile_Settings.projectile_Locations_And_Effects);
+
+		this.forward_Thruster_Particle_Systems = get_Valid_Particle_Systems_Array(this.forward_Thrusters.thruster_Locations_And_Effects);
+		this.forward_Thruster_Emissions = new ParticleSystem.EmissionModule[this.forward_Thruster_Particle_Systems.Length];
+		for(int i = 0; i < this.forward_Thruster_Emissions.Length; i++)
+		{
+			this.forward_Thruster_Emissions[i] = this.forward_Thruster_Particle_Systems[i].emission;
+		}
+		this.forward_Thruster_Audio_Sources = get_Valid_Audio_Sources_Array(this.forward_Thrusters.thruster_Locations_And_Effects);
+
+		this.backward_Thruster_Particle_Systems = get_Valid_Particle_Systems_Array(this.backward_Thrusters.thruster_Locations_And_Effects);
+		this.backward_Thruster_Emissions = new ParticleSystem.EmissionModule[this.backward_Thruster_Particle_Systems.Length];
+		for(int i = 0; i < this.backward_Thruster_Emissions.Length; i++)
+		{
+			this.backward_Thruster_Emissions[i] = this.backward_Thruster_Particle_Systems[i].emission;
+		}
+		this.backward_Thruster_Audio_Sources = get_Valid_Audio_Sources_Array(this.backward_Thrusters.thruster_Locations_And_Effects);
+
+		this.leftward_Thruster_Particle_Systems = get_Valid_Particle_Systems_Array(this.leftward_Thrusters.thruster_Locations_And_Effects);
+		this.leftward_Thruster_Emissions = new ParticleSystem.EmissionModule[this.leftward_Thruster_Particle_Systems.Length];
+		for(int i = 0; i < this.leftward_Thruster_Emissions.Length; i++)
+		{
+			this.leftward_Thruster_Emissions[i] = this.leftward_Thruster_Particle_Systems[i].emission;
+		}
+		this.leftward_Thruster_Audio_Sources = get_Valid_Audio_Sources_Array(this.leftward_Thrusters.thruster_Locations_And_Effects);
+
+		this.rightward_Thruster_Particle_Systems = get_Valid_Particle_Systems_Array(this.rightward_Thrusters.thruster_Locations_And_Effects);
+		this.rightward_Thruster_Emissions = new ParticleSystem.EmissionModule[this.rightward_Thruster_Particle_Systems.Length];
+		for(int i = 0; i < this.rightward_Thruster_Emissions.Length; i++)
+		{
+			this.rightward_Thruster_Emissions[i] = this.rightward_Thruster_Particle_Systems[i].emission;
+		}
+		this.rightward_Thruster_Audio_Sources = get_Valid_Audio_Sources_Array(this.rightward_Thrusters.thruster_Locations_And_Effects);
+
+		this.left_Rotational_Thruster_Particle_Systems = get_Valid_Particle_Systems_Array(this.left_Rotational_Thrusters.thruster_Locations_And_Effects);
+		this.left_Rotational_Thruster_Emissions = new ParticleSystem.EmissionModule[this.left_Rotational_Thruster_Particle_Systems.Length];
+		for(int i = 0; i < this.left_Rotational_Thruster_Emissions.Length; i++)
+		{
+			this.left_Rotational_Thruster_Emissions[i] = this.left_Rotational_Thruster_Particle_Systems[i].emission;
+		}
+		this.left_Rotational_Thruster_Audio_Sources = get_Valid_Audio_Sources_Array(this.left_Rotational_Thrusters.thruster_Locations_And_Effects);
+
+		this.right_Rotational_Thruster_Particle_Systems = get_Valid_Particle_Systems_Array(this.right_Rotational_Thrusters.thruster_Locations_And_Effects);
+		this.right_Rotational_Thruster_Emissions = new ParticleSystem.EmissionModule[this.right_Rotational_Thruster_Particle_Systems.Length];
+		for(int i = 0; i < this.right_Rotational_Thruster_Emissions.Length; i++)
+		{
+			this.right_Rotational_Thruster_Emissions[i] = this.right_Rotational_Thruster_Particle_Systems[i].emission;
+		}
+		this.right_Rotational_Thruster_Audio_Sources = get_Valid_Audio_Sources_Array(this.right_Rotational_Thrusters.thruster_Locations_And_Effects);
+
+		this.forward_Thrusters.maximum_Velocity_Squared = this.forward_Thrusters.maximum_Velocity * this.forward_Thrusters.maximum_Velocity;
+		this.backward_Thrusters.maximum_Velocity_Squared = this.backward_Thrusters.maximum_Velocity * this.backward_Thrusters.maximum_Velocity;
+		this.leftward_Thrusters.maximum_Velocity_Squared = this.leftward_Thrusters.maximum_Velocity * this.leftward_Thrusters.maximum_Velocity;
+		this.rightward_Thrusters.maximum_Velocity_Squared = this.rightward_Thrusters.maximum_Velocity * this.rightward_Thrusters.maximum_Velocity;
+		this.left_Rotational_Thrusters.maximum_Velocity_Squared = this.left_Rotational_Thrusters.maximum_Velocity * this.left_Rotational_Thrusters.maximum_Velocity;
+		this.right_Rotational_Thrusters.maximum_Velocity_Squared = this.right_Rotational_Thrusters.maximum_Velocity * this.right_Rotational_Thrusters.maximum_Velocity;
+
+		this.maximum_Ship_Velocity_Squared = this.maximum_Ship_Velocity * this.maximum_Ship_Velocity;
+	}
+
+	//Used to allow ships to continue working after a script has been edited and to keep squared velocity in sync with velocity if changed in the editor
+	private void OnValidate()
+	{
+//		if(this.gameObject.activeInHierarchy == true)
+//		{
+//			Debug.Log("" + this.gameObject.name + "");
+			this.Start();
+//		}
+	}
+
+    private void Update()
+    {
+		if(this.player_Controlled == true)
+		{
+			//Toggles the camera between centering above and attaching to the player transform and detaching from the player
+			if(Input.GetKeyDown("space"))
+			{
+				if(Camera.main.transform.parent == null)
+				{
+					Camera.main.transform.parent = this.transform;
+					Camera.main.transform.localPosition = Ship_Controls.zero_Vector3;
+				}
+				else
+				{
+					Camera.main.transform.position = this.transform.position + Ship_Controls.zero_Vector3;
+					Camera.main.transform.parent = null;
+				}
+			}
+			Camera.main.orthographicSize = Camera.main.orthographicSize + (Input.GetAxis("Mouse ScrollWheel") * -20);
+			Camera.main.transform.localPosition = new Vector3(Camera.main.transform.localPosition.x, Camera.main.transform.localPosition.y, -Camera.main.orthographicSize);	//Set the physical location of the camera to represent the zoom-level
+			}
+		}
+
+		private void LateUpdate()
+		{
+			if(this.player_Controlled == true)
+			{
+			if(Camera.main.transform.parent == this.transform)
+			{
+				Camera.main.transform.localEulerAngles = this.transform.localEulerAngles * -1.0f;
+			}
+			else
+			{
+				Camera.main.transform.rotation = Ship_Controls.zero_Quaternion;
+			}
+		}
+	}
+
+    private void FixedUpdate()
+    {
+		//Add in Holding Shift, Death*; may be worthwhile to place input into Update and handle actions based on state in FixedUpdate
+		//Optional: Switch most AddForce functions to AddRelativeForce for consistency; end result should be the same, uncertain of execution speeds
+		//Add in individual soft-velocity limits for each movement action, switch projectiles to come out of the up of their Transform rather than the ship, change projectile creation to be based on stats
+		//Research best methods of doing sound effects
+		//Add in collsion effects for ships and projectiles- semi-implemented (Damage, kind of death)
+		//Test: Add Force instead of direct Velocity on Projectile creation
+		if(this.player_Controlled == true)
+		{
+			//Disables the particle systems for the projectiles and thrusters- they are activated depending on controls used
+			for(int i = 0; i < this.primary_Projectile_Emissions.Length; i++)
+			{
+				this.primary_Projectile_Emissions[i].enabled = false;
+			}
+			for(int i = 0; i < this.secondary_Projectile_Emissions.Length; i++)
+			{
+				this.secondary_Projectile_Emissions[i].enabled = false;
+			}
+			for(int i = 0; i < this.special_Projectile_Emissions.Length; i++)
+			{
+				this.special_Projectile_Emissions[i].enabled = false;
+			}
+			for(int i = 0; i < this.forward_Thruster_Emissions.Length; i++)
+			{
+				this.forward_Thruster_Emissions[i].enabled = false;
+			}
+			for(int i = 0; i < this.backward_Thruster_Emissions.Length; i++)
+			{
+				this.backward_Thruster_Emissions[i].enabled = false;
+			}
+			for(int i = 0; i < this.leftward_Thruster_Emissions.Length; i++)
+			{
+				this.leftward_Thruster_Emissions[i].enabled = false;
+			}
+			for(int i = 0; i < this.rightward_Thruster_Emissions.Length; i++)
+			{
+				this.rightward_Thruster_Emissions[i].enabled = false;
+			}
+			for(int i = 0; i < this.left_Rotational_Thruster_Emissions.Length; i++)
+			{
+				this.left_Rotational_Thruster_Emissions[i].enabled = false;
+			}
+			for(int i = 0; i < this.right_Rotational_Thruster_Emissions.Length; i++)
+			{
+				this.right_Rotational_Thruster_Emissions[i].enabled = false;
+			}
+
+			//Mutes the volume of the Thrusters- Thrusters are unmuted if they are active. For Projectiles, the audio clip is played on fire
+			for(int i = 0; i < this.forward_Thruster_Audio_Sources.Length; i++)
+			{
+				this.forward_Thruster_Audio_Sources[i].volume = 0.0f;
+			}
+			for(int i = 0; i < this.backward_Thruster_Audio_Sources.Length; i++)
+			{
+				this.backward_Thruster_Audio_Sources[i].volume = 0.0f;
+			}
+			for(int i = 0; i < this.leftward_Thruster_Audio_Sources.Length; i++)
+			{
+				this.leftward_Thruster_Audio_Sources[i].volume = 0.0f;
+			}
+			for(int i = 0; i < this.rightward_Thruster_Audio_Sources.Length; i++)
+			{
+				this.rightward_Thruster_Audio_Sources[i].volume = 0.0f;
+			}
+			for(int i = 0; i < this.left_Rotational_Thruster_Audio_Sources.Length; i++)
+			{
+				this.left_Rotational_Thruster_Audio_Sources[i].volume = 0.0f;
+			}
+			for(int i = 0; i < this.right_Rotational_Thruster_Audio_Sources.Length; i++)
+			{
+				this.right_Rotational_Thruster_Audio_Sources[i].volume = 0.0f;
+			}
+
+			//Primary weapon fire- creates the object placed in the primary_Projectile_Settings.projectile field at a number of positions in the primary_Projectile_Settings.projectile_Locations_And_Effects array based on a combination of the primary_Projectile_Settings.projectile_Sequence_Number, projectiles_Per_Burst, and  with an initial velocity and direction equal to the ship's rigid body and transforms with the addition of a forward velocity of the value in the primary_Projectile_Settings.projectile_Initial_Velocity public field
+			if(Input.GetKey("w"))
+			{
+				if(this.primary_Projectile_Settings.time_Of_Last_Burst_Fired + this.primary_Projectile_Settings.projectile_Burst_Delay < Time.fixedTime)
+				{
+					this.primary_Projectile_Settings.time_Of_Last_Burst_Fired = Time.fixedTime;
+					for(int i = 0; i < this.primary_Projectile_Settings.projectiles_Per_Burst; i++)
+					{
+						GameObject primary_Projectile = (GameObject)Object.Instantiate(this.primary_Projectile_Settings.projectile, this.primary_Projectile_Settings.projectile_Locations_And_Effects[this.primary_Projectile_Settings.projectile_Sequence_Number].transform.position, this.primary_Projectile_Settings.projectile_Locations_And_Effects[this.primary_Projectile_Settings.projectile_Sequence_Number].transform.rotation);
+						primary_Projectile.GetComponent<Rigidbody2D>().velocity = this.rigid_Body_2D.velocity + this.primary_Projectile_Settings.projectile_Initial_Velocity * new Vector2(primary_Projectile.gameObject.transform.up.x, primary_Projectile.gameObject.transform.up.y).normalized;//May be already normalized
+//						Debug.Log(primary_Projectile.GetComponent<Rigidbody2D>().velocity);
+//						Debug.Log(primary_Projectile.GetComponent<Rigidbody2D>().velocity.magnitude);
+						primary_Projectile.GetComponent<Projectile>().damage = this.primary_Projectile_Settings.projectile_Damage;
+						primary_Projectile.GetComponent<Projectile>().duration = this.primary_Projectile_Settings.projectile_Duration;
+						if(this.primary_Projectile_Settings.projectile_Sequence_Number < this.primary_Projectile_Audio_Sources.Length)
+						{
+							this.primary_Projectile_Audio_Sources[this.primary_Projectile_Settings.projectile_Sequence_Number].Play();
+						}
+						else if(this.primary_Projectile_Audio_Sources.Length >= 1)
+						{
+							this.primary_Projectile_Audio_Sources[0].Play();
+						}
+						if(this.primary_Projectile_Settings.projectile_Sequence_Number < this.primary_Projectile_Emissions.Length)
+						{
+							this.primary_Projectile_Emissions[this.primary_Projectile_Settings.projectile_Sequence_Number].enabled = true;
+							this.primary_Projectile_Particle_Systems[this.primary_Projectile_Settings.projectile_Sequence_Number].Play();
+//							ParticleSystem.Particle[] test = new ParticleSystem.Particle[this.primary_Projectile_Particle_Systems[this.primary_Projectile_Settings.projectile_Sequence_Number].maxParticles];
+//							this.primary_Projectile_Particle_Systems[this.primary_Projectile_Settings.projectile_Sequence_Number].GetParticles(test);
+//							Debug.Log("Ship velocity: " + this.rigid_Body_2D.velocity);
+//							for(int j = 0; j < test.Length; j++)
+//							{
+//								Debug.Log("Before: " + test[j].velocity);
+//								test[j].velocity = this.rigid_Body_2D.velocity;
+//								Debug.Log("After: " + test[j].velocity);
+//							}
+						}
+						else if(this.primary_Projectile_Emissions.Length >= 1)
+						{
+							this.primary_Projectile_Emissions[0].enabled = true;
+							this.primary_Projectile_Particle_Systems[0].Play();
+						}
+						if(this.primary_Projectile_Settings.projectile_Distribution == Projectile_Distribution.Iterative)
+						{
+							this.primary_Projectile_Settings.projectile_Sequence_Number = this.primary_Projectile_Settings.projectile_Sequence_Number  + 1;
+							if(this.primary_Projectile_Settings.projectile_Sequence_Number >= this.primary_Projectile_Settings.projectile_Locations_And_Effects.Length)
+							{
+								this.primary_Projectile_Settings.projectile_Sequence_Number = 0;
+							}
+						}
+						else if(this.primary_Projectile_Settings.projectile_Distribution == Projectile_Distribution.Pseudorandom)
+						{
+							this.primary_Projectile_Settings.projectile_Sequence_Number = Random.Range(0, this.primary_Projectile_Settings.projectile_Locations_And_Effects.Length);
+						}
+					}
+				}
+			}
+			//Secondary weapon fire- creates the object placed in the secondary_Projectile public field at the primary_Projectile_Weapon_Location with an initial velocity and direction equal to the ship's rigid body and transforms with the addition of a forward velocity of the value in the primary_Projectile_Settings.projectile_Initial_Velocity public field
+			if(Input.GetKey("r"))
+			{
+				if(this.secondary_Projectile_Settings.time_Of_Last_Burst_Fired + this.secondary_Projectile_Settings.projectile_Burst_Delay < Time.fixedTime)
+				{
+					this.secondary_Projectile_Settings.time_Of_Last_Burst_Fired = Time.fixedTime;
+					for(int i = 0; i < this.secondary_Projectile_Settings.projectiles_Per_Burst; i++)
+					{
+						GameObject secondary_Projectile = (GameObject)Object.Instantiate(this.secondary_Projectile_Settings.projectile, this.secondary_Projectile_Settings.projectile_Locations_And_Effects[this.secondary_Projectile_Settings.projectile_Sequence_Number].transform.position, this.secondary_Projectile_Settings.projectile_Locations_And_Effects[this.secondary_Projectile_Settings.projectile_Sequence_Number].transform.rotation);
+						secondary_Projectile.GetComponent<Rigidbody2D>().velocity = this.rigid_Body_2D.velocity + this.secondary_Projectile_Settings.projectile_Initial_Velocity * new Vector2(secondary_Projectile.gameObject.transform.up.x, secondary_Projectile.gameObject.transform.up.y).normalized;//May be already normalized
+//						Debug.Log(secondary_Projectile.GetComponent<Rigidbody2D>().velocity);
+//						Debug.Log(secondary_Projectile.GetComponent<Rigidbody2D>().velocity.magnitude);
+						secondary_Projectile.GetComponent<Projectile>().damage = this.secondary_Projectile_Settings.projectile_Damage;
+						secondary_Projectile.GetComponent<Projectile>().duration = this.secondary_Projectile_Settings.projectile_Duration;
+						if(this.secondary_Projectile_Settings.projectile_Sequence_Number < this.secondary_Projectile_Audio_Sources.Length)
+						{
+							this.secondary_Projectile_Audio_Sources[this.secondary_Projectile_Settings.projectile_Sequence_Number].Play();
+						}
+						else if(this.secondary_Projectile_Audio_Sources.Length >= 1)
+						{
+							this.secondary_Projectile_Audio_Sources[0].Play();
+						}
+						if(this.secondary_Projectile_Settings.projectile_Sequence_Number < this.secondary_Projectile_Emissions.Length)
+						{
+							this.secondary_Projectile_Emissions[this.secondary_Projectile_Settings.projectile_Sequence_Number].enabled = true;
+							this.secondary_Projectile_Particle_Systems[this.secondary_Projectile_Settings.projectile_Sequence_Number].Play();
+						}
+						else if(this.secondary_Projectile_Emissions.Length >= 1)
+						{
+							this.secondary_Projectile_Emissions[0].enabled = true;
+							this.secondary_Projectile_Particle_Systems[0].Play();
+						}
+						if(this.secondary_Projectile_Settings.projectile_Distribution == Projectile_Distribution.Iterative)
+						{
+							this.secondary_Projectile_Settings.projectile_Sequence_Number = this.secondary_Projectile_Settings.projectile_Sequence_Number  + 1;
+							if(this.secondary_Projectile_Settings.projectile_Sequence_Number >= this.secondary_Projectile_Settings.projectile_Locations_And_Effects.Length)
+							{
+								this.secondary_Projectile_Settings.projectile_Sequence_Number = 0;
+							}
+						}
+						else if(this.secondary_Projectile_Settings.projectile_Distribution == Projectile_Distribution.Pseudorandom)
+						{
+							this.secondary_Projectile_Settings.projectile_Sequence_Number = Random.Range(0, this.secondary_Projectile_Settings.projectile_Locations_And_Effects.Length);
+						}
+					}
+				}
+			}
+
+			//Forward Thrusters- accelerates the ship forward and activates all of the thrusters on the back
+			if(Input.GetKey("e"))
+			{
+	//			Debug.Log(this.transform.InverseTransformDirection(rigid_Body_2D.velocity));
+	//			if(this.transform.InverseTransformDirection(this.rigid_Body_2D.velocity).y < 0 || this.rigid_Body_2D.velocity.sqrMagnitude < this.forward_Thrusters.maximum_Velocity_Squared)
+	//			{
+					this.rigid_Body_2D.AddForce((Vector2)this.transform.up * this.forward_Thrusters.rate_Of_Acceleration * this.rigid_Body_2D.mass);
+	//			}
+	//			if(Mathf.Atan2(this.rigid_Body_2D.velocity.y, this.rigid_Body_2D.velocity.x) * Mathf.Rad2Deg != this.transform.localEulerAngles.z || this.rigid_Body_2D.velocity.sqrMagnitude < this.forward_Thrusters.maximum_Velocity_Squared)
+	//			{
+	//			}
+	//			this.rigid_Body_2D.AddRelativeForce(new Vector2(0.0f, this.forward_Thrusters.rate_Of_Acceleration * this.rigid_Body_2D.mass));
+				for(int i = 0; i < this.forward_Thruster_Emissions.Length; i++)
+				{
+					this.forward_Thruster_Emissions[i].enabled = true;
+				}
+				for(int i = 0; i < this.forward_Thruster_Audio_Sources.Length; i++)
+				{
+					this.forward_Thruster_Audio_Sources[i].volume = 1.0f;
+				}
+			}
+			//Backward Thrusters- accelerates the ship forward and activates all of the thrusters on the front
+			if(Input.GetKey("d"))
+			{
+				this.rigid_Body_2D.AddForce(-(Vector2)this.transform.up * this.backward_Thrusters.rate_Of_Acceleration * this.rigid_Body_2D.mass);
+				for(int i = 0; i < this.backward_Thruster_Emissions.Length; i++)
+				{
+					this.backward_Thruster_Emissions[i].enabled = true;
+				}
+				for(int i = 0; i < this.backward_Thruster_Audio_Sources.Length; i++)
+				{
+					this.backward_Thruster_Audio_Sources[i].volume = 1.0f;
+				}
+			}
+			//Left Side Thrusters- accelerates the ship left and activates all of the thrusters on the right
+			if(Input.GetKey("a"))
+			{
+				this.rigid_Body_2D.AddForce(-(Vector2)this.transform.right * this.leftward_Thrusters.rate_Of_Acceleration * this.rigid_Body_2D.mass);
+				for(int i = 0; i < this.leftward_Thruster_Emissions.Length; i++)
+				{
+					this.leftward_Thruster_Emissions[i].enabled = true;
+				}
+				for(int i = 0; i < this.leftward_Thruster_Audio_Sources.Length; i++)
+				{
+					this.leftward_Thruster_Audio_Sources[i].volume = 1.0f;
+				}
+			}
+			//Right Side Thrusters- accelerates the ship right and activates all of the thrusters on the left
+			if(Input.GetKey("g"))
+			{
+				this.rigid_Body_2D.AddForce((Vector2)this.transform.right * this.rightward_Thrusters.rate_Of_Acceleration * this.rigid_Body_2D.mass);
+				for(int i = 0; i < this.rightward_Thruster_Emissions.Length; i++)
+				{
+					this.rightward_Thruster_Emissions[i].enabled = true;
+				}
+				for(int i = 0; i < this.rightward_Thruster_Audio_Sources.Length; i++)
+				{
+					this.rightward_Thruster_Audio_Sources[i].volume = 1.0f;
+				}
+			}
+
+			//Prevents the ship from exceeding the maximum velocity in any direction
+			//Debug.Log(this.rigid_Body_2D.velocity.magnitude);
+			if(this.rigid_Body_2D.velocity.sqrMagnitude > this.maximum_Ship_Velocity_Squared)
+			{
+				this.rigid_Body_2D.AddForce(((this.rigid_Body_2D.velocity.normalized * this.maximum_Ship_Velocity) - this.rigid_Body_2D.velocity) * this.rigid_Body_2D.mass / Time.fixedDeltaTime);
+			}
+
+			//Left Rotational Thrusters- adds a positive torque equal to the rate_Of_Rotational_Acceleration to the object but caps the velocity up to its maximum_Rotational_Velocity; also activates the back-right and front-left thrusters
+			if(Input.GetKey("s"))
+			{
+				if(this.rigid_Body_2D.angularVelocity < this.maximum_Ship_Rotational_Velocity)
+				{
+					this.rigid_Body_2D.AddTorque(this.left_Rotational_Thrusters.rate_Of_Acceleration * this.rigid_Body_2D.mass);
+				}
+				else
+				{
+					this.rigid_Body_2D.angularVelocity = this.maximum_Ship_Rotational_Velocity;
+				}
+				for(int i = 0; i < this.left_Rotational_Thruster_Emissions.Length; i++)
+				{
+					this.left_Rotational_Thruster_Emissions[i].enabled = true;
+				}
+				for(int i = 0; i < this.left_Rotational_Thruster_Audio_Sources.Length; i++)
+				{
+					this.left_Rotational_Thruster_Audio_Sources[i].volume = 1.0f;
+				}
+			}
+			//Right Rotational Thrusters- adds a negative torque equal to the negative rate_Of_Rotational_Acceleration to the object but caps the velocity up to the negative of its maximum_Rotational_Velocity; also activates the back-left and front-right thrusters
+			if(Input.GetKey("f"))
+			{
+				if(this.rigid_Body_2D.angularVelocity > -this.maximum_Ship_Rotational_Velocity)
+				{
+					this.rigid_Body_2D.AddTorque(-this.right_Rotational_Thrusters.rate_Of_Acceleration * this.rigid_Body_2D.mass);
+				}
+				else
+				{
+					this.rigid_Body_2D.angularVelocity = -this.maximum_Ship_Rotational_Velocity;
+				}
+				for(int i = 0; i < this.right_Rotational_Thruster_Emissions.Length; i++)
+				{
+					this.right_Rotational_Thruster_Emissions[i].enabled = true;
+				}
+				for(int i = 0; i < this.right_Rotational_Thruster_Audio_Sources.Length; i++)
+				{
+					this.right_Rotational_Thruster_Audio_Sources[i].volume = 1.0f;
+				}
+			}
+		}
+		this.shield_Strength = Mathf.Min(this.shield_Strength + this.shield_Regeneration_Rate * Time.fixedDeltaTime, this.maximum_Shield_Strength);
+		//if(this.alive == false)
+		//{
+		//	if(Time.fixedTime > this.time_Of_Last_Death + 5)
+		//	{
+		//		this.gameObject.SetActive(true);
+		//	}
+		//}
+    }
+
+//	private void OnCollisionEnter2D(Collision2D collision)
+//	{
+
+//	}
+
+	private ParticleSystem[] get_Valid_Particle_Systems_Array(GameObject[] game_Object_Array)
+	{
+		int number_Of_Valid_Particle_Systems = 0;
+		for(int i = 0; i < game_Object_Array.Length; i++)
+		{
+			if(game_Object_Array[i].GetComponentInChildren<ParticleSystem>() != null)
+			{
+				number_Of_Valid_Particle_Systems = number_Of_Valid_Particle_Systems + 1;
+			}
+		}
+		ParticleSystem[] emissions = new ParticleSystem[number_Of_Valid_Particle_Systems];
+		number_Of_Valid_Particle_Systems = 0;
+		for(int i = 0; i < game_Object_Array.Length; i++)
+		{
+			if(game_Object_Array[i].GetComponentInChildren<ParticleSystem>() != null)
+			{
+				emissions[number_Of_Valid_Particle_Systems] = game_Object_Array[i].GetComponentInChildren<ParticleSystem>();
+				number_Of_Valid_Particle_Systems = number_Of_Valid_Particle_Systems + 1;
+			}
+		}
+		return emissions;
+	}
+
+	private AudioSource[] get_Valid_Audio_Sources_Array(GameObject[] game_Object_Array)
+	{
+		int number_Of_Valid_Audio_Sources = 0;
+		for(int i = 0; i < game_Object_Array.Length; i++)
+		{
+			if(game_Object_Array[i].GetComponentInChildren<AudioSource>() != null)
+			{
+				number_Of_Valid_Audio_Sources = number_Of_Valid_Audio_Sources + 1;
+			}
+		}
+		AudioSource[] audio_Sources = new AudioSource[number_Of_Valid_Audio_Sources];
+		number_Of_Valid_Audio_Sources = 0;
+		for(int i = 0; i < game_Object_Array.Length; i++)
+		{
+			if(game_Object_Array[i].GetComponentInChildren<AudioSource>() != null)
+			{
+				audio_Sources[number_Of_Valid_Audio_Sources] = game_Object_Array[i].GetComponentInChildren<AudioSource>();
+				number_Of_Valid_Audio_Sources = number_Of_Valid_Audio_Sources + 1;
+			}
+		}
+		return audio_Sources;
+	}
+}
