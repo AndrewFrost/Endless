@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 
-public class Ship_Generator : MonoBehaviour {
-
+public class Ship_Generator : MonoBehaviour
+{
 	[HideInInspector]
 	public string ship_To_Instantiate;
 
@@ -11,7 +11,7 @@ public class Ship_Generator : MonoBehaviour {
 	{
 		this.time_To_Generate_Ship = Time.fixedTime + 5.0f;
 	}
-	
+
 	void FixedUpdate () {
 		if(Time.fixedTime > this.time_To_Generate_Ship)
 		{

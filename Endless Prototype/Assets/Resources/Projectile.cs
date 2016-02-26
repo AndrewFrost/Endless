@@ -24,9 +24,9 @@ public class Projectile : MonoBehaviour
 				ship.shield_Strength = 0;
 				if(ship.hull_Integrity <= 0)
 				{
-					//if(ship.is_Alive == true)
-					//{
-					//	ship.is_Alive = false;
+					if(ship.is_Alive == true)
+					{
+						ship.is_Alive = false;
 					//	ship.time_Of_Last_Death = Time.fixedTime;
 						if(collision.gameObject.GetComponentInChildren<Camera>() != null)
 						{
@@ -39,7 +39,7 @@ public class Projectile : MonoBehaviour
 							ship_Generator.GetComponent<Ship_Generator>().ship_To_Instantiate = ship.ship_Type_Name;
 						}
 						Object.Destroy(collision.gameObject);
-					//}
+					}
 				}
 			}
 			else
