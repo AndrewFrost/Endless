@@ -1,7 +1,9 @@
-﻿
-Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 2015
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Endless Prototype.CSharp", "Endless Prototype.CSharp.csproj", "{2B064A63-D0A5-9262-48EB-17A8F0B0B629}"
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio 2008
+
+Project("{AF127E47-21E8-C703-1F08-1CC492000721}") = "Endless Prototype", "Assembly-CSharp.csproj", "{CDD1626D-7A9C-1821-DB7B-6BEB00B33DCC}"
+EndProject
+Project("{AF127E47-21E8-C703-1F08-1CC492000721}") = "Endless Prototype", "Assembly-CSharp-Editor.csproj", "{8313CEFA-BF60-0780-91ED-AD2DB4238E08}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -9,12 +11,19 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{2B064A63-D0A5-9262-48EB-17A8F0B0B629}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{2B064A63-D0A5-9262-48EB-17A8F0B0B629}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{2B064A63-D0A5-9262-48EB-17A8F0B0B629}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{2B064A63-D0A5-9262-48EB-17A8F0B0B629}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CDD1626D-7A9C-1821-DB7B-6BEB00B33DCC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CDD1626D-7A9C-1821-DB7B-6BEB00B33DCC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CDD1626D-7A9C-1821-DB7B-6BEB00B33DCC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CDD1626D-7A9C-1821-DB7B-6BEB00B33DCC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8313CEFA-BF60-0780-91ED-AD2DB4238E08}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8313CEFA-BF60-0780-91ED-AD2DB4238E08}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8313CEFA-BF60-0780-91ED-AD2DB4238E08}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8313CEFA-BF60-0780-91ED-AD2DB4238E08}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(MonoDevelopProperties) = preSolution
+		StartupItem = Assembly-CSharp.csproj
 	EndGlobalSection
 EndGlobal
