@@ -55,8 +55,6 @@ public class Ship_Controls : MonoBehaviour
 	public static readonly Vector3 zero_Vector3 = new Vector3(0.0f, 0.0f, 0.0f);
 	public static readonly Quaternion zero_Quaternion = new Quaternion(0.0f, 0.0f, 0.0f, 0.0f);
 
-	public string ship_Type_Name;	//Temporarily being used for ship respawning- ensure the string stored here refers to a valid prefabricated object. A menu for selecting your next ship will be used instead.
-
 	[Header("Projectile Settings")]
 	public Projectile_Settings primary_Projectile_Settings;
 	public Projectile_Settings secondary_Projectile_Settings;
@@ -72,24 +70,11 @@ public class Ship_Controls : MonoBehaviour
 	public Thruster_Settings left_Rotational_Thrusters;
 	public Thruster_Settings right_Rotational_Thrusters;
 
-	[Header("Health Settings")]
-	public float maximum_Hull_Integrity;
-	public float hull_Integrity;
-	public float maximum_Shield_Strength;
-	public float shield_Strength;
-	public float shield_Regeneration_Rate;
-	public GameObject[] on_Shield_Hit_Effects;
-	public GameObject[] on_Hull_Hit_Effects;
-
-	[Header("Other")]
 	public bool player_Controlled;
 
-//	[HideInInspector]
-	public bool is_Alive = true;
-//	[HideInInspector]
-//	public float time_Of_Last_Death;
-
 	private Rigidbody2D rigid_Body_2D;
+
+	private Health_Statistics health_Statistics;
 
 	private ParticleSystem[] primary_Projectile_Particle_Systems;
 	private ParticleSystem.EmissionModule[] primary_Projectile_Emissions;
@@ -140,12 +125,12 @@ public class Ship_Controls : MonoBehaviour
 
     private void Awake()
     {
-		
     }
 
 	private void Start()
 	{
 //		this.alive = true;
+		this.health_Statistics = this.GetComponent<Health_Statistics>();
 		this.rigid_Body_2D = this.GetComponent<Rigidbody2D>();
 		this.primary_Projectile_Settings.time_Of_Last_Burst_Fired = -this.primary_Projectile_Settings.projectile_Burst_Delay;
 		this.secondary_Projectile_Settings.time_Of_Last_Burst_Fired = -this.secondary_Projectile_Settings.projectile_Burst_Delay;
@@ -232,7 +217,7 @@ public class Ship_Controls : MonoBehaviour
 
 		this.maximum_Ship_Velocity_Squared = this.maximum_Ship_Velocity * this.maximum_Ship_Velocity;
 
-		this.is_Alive = true;
+		this.health_Statistics.is_Alive = true;
 	}
 
 	//Used to allow ships to continue working after a script has been edited and to keep squared velocity in sync with velocity if changed in the editor
@@ -570,7 +555,7 @@ public class Ship_Controls : MonoBehaviour
 				}
 			}
 		}
-		this.shield_Strength = Mathf.Min(this.shield_Strength + this.shield_Regeneration_Rate * Time.fixedDeltaTime, this.maximum_Shield_Strength);
+		this.health_Statistics.shield_Strength = Mathf.Min(this.health_Statistics.shield_Strength + this.health_Statistics.shield_Regeneration_Rate * Time.fixedDeltaTime, this.health_Statistics.maximum_Shield_Strength);
 		//if(this.alive == false)
 		//{
 		//	if(Time.fixedTime > this.time_Of_Last_Death + 5)
@@ -584,15 +569,15 @@ public class Ship_Controls : MonoBehaviour
 	{
 		if(collision.gameObject.GetComponent<Rigidbody2D>() == null)
 		{
-			if(this.shield_Strength < this.rigid_Body_2D.velocity.magnitude)
+			if(this.health_Statistics.shield_Strength < this.rigid_Body_2D.velocity.magnitude)
 			{
-				this.hull_Integrity = this.hull_Integrity - this.rigid_Body_2D.velocity.magnitude + this.shield_Strength;
-				this.shield_Strength = 0;
-				if(this.hull_Integrity <= 0)
+				this.health_Statistics.hull_Integrity = this.health_Statistics.hull_Integrity - this.rigid_Body_2D.velocity.magnitude + this.health_Statistics.shield_Strength;
+				this.health_Statistics.shield_Strength = 0;
+				if(this.health_Statistics.hull_Integrity <= 0)
 				{
-					if(this.is_Alive == true)
+					if(this.health_Statistics.is_Alive == true)
 					{
-						this.is_Alive = false;
+						this.health_Statistics.is_Alive = false;
 						if(this.gameObject.GetComponentInChildren<Camera>() != null)
 						{
 							this.gameObject.GetComponentInChildren<Camera>().transform.parent = null;
@@ -600,8 +585,10 @@ public class Ship_Controls : MonoBehaviour
 						/*GameObject dying_Ship = (GameObject)*/Object.Instantiate(Resources.Load("Explosion"), this.transform.position, this.transform.rotation);
 						if(this.player_Controlled == true)
 						{
-							GameObject ship_Generator = (GameObject)Object.Instantiate(Resources.Load("Ship Generator"), Ship_Controls.zero_Vector3, Ship_Controls.zero_Quaternion);
-							ship_Generator.GetComponent<Ship_Generator>().ship_To_Instantiate = this.ship_Type_Name;
+							Ship_Generator ship_Generator = ((GameObject)Object.Instantiate(Resources.Load("Ship Generator"), Ship_Controls.zero_Vector3, Ship_Controls.zero_Quaternion)).GetComponent<Ship_Generator>();
+							ship_Generator.ship_To_Instantiate = this.health_Statistics.derived_From_Prefab;
+							ship_Generator.time_To_Generate_Ship = Time.fixedTime + this.health_Statistics.respawn_Delay;
+							ship_Generator.owner = this.health_Statistics.owner;
 							Object.Destroy(this.gameObject);
 						}
 					}
@@ -609,7 +596,7 @@ public class Ship_Controls : MonoBehaviour
 			}
 			else
 			{
-				this.shield_Strength = this.shield_Strength - this.rigid_Body_2D.velocity.magnitude;
+				this.health_Statistics.shield_Strength = this.health_Statistics.shield_Strength - this.rigid_Body_2D.velocity.magnitude;
 			}
 		}
 		else
