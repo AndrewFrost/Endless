@@ -132,6 +132,10 @@ public class Ship_Controls : MonoBehaviour
 //		this.alive = true;
 		this.health_Statistics = this.GetComponent<Health_Statistics>();
 		this.rigid_Body_2D = this.GetComponent<Rigidbody2D>();
+
+		Gravity.affected_Rigid_Bodies_List.Remove(this.rigid_Body_2D);
+		Gravity.affected_Rigid_Bodies_List.Add(this.rigid_Body_2D);
+
 		this.primary_Projectile_Settings.time_Of_Last_Burst_Fired = -this.primary_Projectile_Settings.projectile_Burst_Delay;
 		this.secondary_Projectile_Settings.time_Of_Last_Burst_Fired = -this.secondary_Projectile_Settings.projectile_Burst_Delay;
 
@@ -226,6 +230,7 @@ public class Ship_Controls : MonoBehaviour
 //		if(this.gameObject.activeInHierarchy == true)
 //		{
 //			Debug.Log("" + this.gameObject.name + "");
+//			Gravity.affected_Rigid_Bodies_List.Remove(this.rigid_Body_2D);
 			this.Start();
 //		}
 	}
@@ -589,8 +594,8 @@ public class Ship_Controls : MonoBehaviour
 							ship_Generator.ship_To_Instantiate = this.health_Statistics.derived_From_Prefab;
 							ship_Generator.time_To_Generate_Ship = Time.fixedTime + this.health_Statistics.respawn_Delay;
 							ship_Generator.owner = this.health_Statistics.owner;
-							Object.Destroy(this.gameObject);
 						}
+						Object.Destroy(this.gameObject);
 					}
 				}
 			}

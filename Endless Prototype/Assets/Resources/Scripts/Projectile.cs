@@ -9,6 +9,7 @@ public class Projectile : MonoBehaviour
 
 	void Start()
 	{
+		Gravity.affected_Rigid_Bodies_List.Add(this.gameObject.GetComponent<Rigidbody2D>());
 		Object.Destroy(this.gameObject, this.duration);
 	}
 

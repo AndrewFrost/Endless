@@ -58,18 +58,14 @@
     <Reference Include="UnityEngine.Networking">
       <HintPath>Library\UnityAssemblies\UnityEngine.Networking.dll</HintPath>
     </Reference>
-    <Reference Include="UnityEngine.Networking">
-      <HintPath>Library\UnityAssemblies\UnityEngine.Networking.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.UI">
-      <HintPath>Library\UnityAssemblies\UnityEngine.UI.dll</HintPath>
-    </Reference>
     <Reference Include="UnityEditor">
       <HintPath>Library\UnityAssemblies\UnityEditor.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\Dynamic_Object.cs" />
     <Compile Include="Assets\Resources\Scripts\Destroy_After_Time.cs" />
+    <Compile Include="Assets\Resources\Scripts\Gravity.cs" />
     <Compile Include="Assets\Resources\Scripts\Health_Statistics.cs" />
     <Compile Include="Assets\Resources\Scripts\Projectile.cs" />
     <Compile Include="Assets\Resources\Scripts\Ship_Controls.cs" />
