@@ -132,9 +132,12 @@ public class Ship_Controls : MonoBehaviour
 //		this.alive = true;
 		this.health_Statistics = this.GetComponent<Health_Statistics>();
 		this.rigid_Body_2D = this.GetComponent<Rigidbody2D>();
-
-		Gravity.affected_Rigid_Bodies_List.Remove(this.rigid_Body_2D);
-		Gravity.affected_Rigid_Bodies_List.Add(this.rigid_Body_2D);
+		
+		if(this.gameObject.activeInHierarchy == true)		//Avoids adding prefabricated ships into the Gravity list due to OnValidate's behavior
+		{
+			Gravity.affected_Rigid_Bodies_List.RemoveAll(element => element == this.rigid_Body_2D);	//While editing in Unity, a Start() can be called multiple times due to OnValidate's behavior- this ensures Gravity will only be applied once for each object
+			Gravity.affected_Rigid_Bodies_List.Add(this.rigid_Body_2D);
+		}
 
 		this.primary_Projectile_Settings.time_Of_Last_Burst_Fired = -this.primary_Projectile_Settings.projectile_Burst_Delay;
 		this.secondary_Projectile_Settings.time_Of_Last_Burst_Fired = -this.secondary_Projectile_Settings.projectile_Burst_Delay;
