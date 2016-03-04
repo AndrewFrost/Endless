@@ -1,14 +1,14 @@
 ﻿using UnityEngine;
 
-public enum Projectile_Distribution
-{
-	Pseudorandom,
-	Iterative,
+//public enum Projectile_Distribution
+//{
+//	Pseudorandom,
+//	Iterative,
 //	skip_1 = 2,
 //	skip_2 = 3,
 //	skip_3 = 4,
 //	skip_4 = 5,
-}
+//}
 
 [System.Serializable]
 public struct Projectile_Settings
@@ -25,8 +25,10 @@ public struct Projectile_Settings
 	public float projectile_Initial_Velocity;
 	[Tooltip("The maximum amount of time in seconds the corresponding projectile should last after firing.")]
 	public float projectile_Duration;
-	[Tooltip("The type of pattern that will be used to determine the location of projectiles produced from the corresponding fire action from the available projectile locations.")]
-	public Projectile_Distribution projectile_Distribution;
+	[Tooltip("Whether or not to attach the created projectile to the ship's transform hierarchy and remove the RigidBody2D from the projectile after creation.")]
+	public bool projectile_Use_Ship_Transform;
+//	[Tooltip("The type of pattern that will be used to determine the location of projectiles produced from the corresponding fire action from the available projectile locations.")]
+//	public Projectile_Distribution projectile_Distribution;
 	[Tooltip("The areas where projectiles will be instantiated at along with any Particle Systems and Audio Sources that should be activated for each location's successful fire action.")]
 	public GameObject[] projectile_Locations_And_Effects;
 
@@ -58,7 +60,7 @@ public class Ship_Controls : MonoBehaviour
 	[Header("Projectile Settings")]
 	public Projectile_Settings primary_Projectile_Settings;
 	public Projectile_Settings secondary_Projectile_Settings;
-	public Projectile_Settings special_Projectile_Settings;
+//	public Projectile_Settings special_Projectile_Settings;
 
 	[Header("Thruster Settings")]
 	public float maximum_Ship_Velocity;
@@ -70,6 +72,8 @@ public class Ship_Controls : MonoBehaviour
 	public Thruster_Settings left_Rotational_Thrusters;
 	public Thruster_Settings right_Rotational_Thrusters;
 
+	[Header("Other")]
+	public Transform center_Of_Mass;
 	public bool player_Controlled;
 
 	private Rigidbody2D rigid_Body_2D;
@@ -84,9 +88,9 @@ public class Ship_Controls : MonoBehaviour
 	private ParticleSystem.EmissionModule[] secondary_Projectile_Emissions;
 	private AudioSource[] secondary_Projectile_Audio_Sources;
 
-	private ParticleSystem[] special_Projectile_Particle_Systems;
-	private ParticleSystem.EmissionModule[] special_Projectile_Emissions;
-	private AudioSource[] special_Projectile_Audio_Sources;
+//	private ParticleSystem[] special_Projectile_Particle_Systems;
+//	private ParticleSystem.EmissionModule[] special_Projectile_Emissions;
+//	private AudioSource[] special_Projectile_Audio_Sources;
 
 	private ParticleSystem[] forward_Thruster_Particle_Systems;
 	private ParticleSystem.EmissionModule[] forward_Thruster_Emissions;
@@ -120,7 +124,7 @@ public class Ship_Controls : MonoBehaviour
 	private ParticleSystem.EmissionModule[] on_Hull_Hit_Emissions;
 	private AudioSource[] on_Hull_Hit_Audio_Sources;
 
-	//May need to change to public and just hide in editor so changes in maximum velocity can be updated
+	//May need to change to public and just hide in editor so changes in maximum velocity can be updated or add a setter tied to Velocity and Velocity_Squared
 	private float maximum_Ship_Velocity_Squared;
 
     private void Awake()
@@ -132,6 +136,11 @@ public class Ship_Controls : MonoBehaviour
 //		this.alive = true;
 		this.health_Statistics = this.GetComponent<Health_Statistics>();
 		this.rigid_Body_2D = this.GetComponent<Rigidbody2D>();
+
+		if(this.center_Of_Mass != null)
+		{
+			this.rigid_Body_2D.centerOfMass = this.center_Of_Mass.localPosition;//new Vector2(this.center_Of_Mass.localPosition.x, this.center_Of_Mass.localPosition.y);
+		}
 		
 		if(this.gameObject.activeInHierarchy == true)		//Avoids adding prefabricated ships into the Gravity list due to OnValidate's behavior
 		{
@@ -159,13 +168,13 @@ public class Ship_Controls : MonoBehaviour
 		}
 		this.secondary_Projectile_Audio_Sources = get_Valid_Audio_Sources_Array(this.secondary_Projectile_Settings.projectile_Locations_And_Effects);
 
-		this.special_Projectile_Particle_Systems = get_Valid_Particle_Systems_Array(this.special_Projectile_Settings.projectile_Locations_And_Effects);
-		this.special_Projectile_Emissions = new ParticleSystem.EmissionModule[this.special_Projectile_Particle_Systems.Length];
-		for(int i = 0; i < this.special_Projectile_Emissions.Length; i++)
-		{
-			this.special_Projectile_Emissions[i] = this.special_Projectile_Particle_Systems[i].emission;
-		}
-		this.special_Projectile_Audio_Sources = get_Valid_Audio_Sources_Array(this.special_Projectile_Settings.projectile_Locations_And_Effects);
+//		this.special_Projectile_Particle_Systems = get_Valid_Particle_Systems_Array(this.special_Projectile_Settings.projectile_Locations_And_Effects);
+//		this.special_Projectile_Emissions = new ParticleSystem.EmissionModule[this.special_Projectile_Particle_Systems.Length];
+//		for(int i = 0; i < this.special_Projectile_Emissions.Length; i++)
+//		{
+//			this.special_Projectile_Emissions[i] = this.special_Projectile_Particle_Systems[i].emission;
+//		}
+//		this.special_Projectile_Audio_Sources = get_Valid_Audio_Sources_Array(this.special_Projectile_Settings.projectile_Locations_And_Effects);
 
 		this.forward_Thruster_Particle_Systems = get_Valid_Particle_Systems_Array(this.forward_Thrusters.thruster_Locations_And_Effects);
 		this.forward_Thruster_Emissions = new ParticleSystem.EmissionModule[this.forward_Thruster_Particle_Systems.Length];
@@ -230,15 +239,10 @@ public class Ship_Controls : MonoBehaviour
 	//Used to allow ships to continue working after a script has been edited and to keep squared velocity in sync with velocity if changed in the editor
 	private void OnValidate()
 	{
-//		if(this.gameObject.activeInHierarchy == true)
-//		{
-//			Debug.Log("" + this.gameObject.name + "");
-//			Gravity.affected_Rigid_Bodies_List.Remove(this.rigid_Body_2D);
-			this.Start();
-//		}
+		this.Start();
 	}
 
-    private void Update()
+	private void Update()
     {
 		if(this.player_Controlled == true)
 		{
@@ -295,10 +299,10 @@ public class Ship_Controls : MonoBehaviour
 			{
 				this.secondary_Projectile_Emissions[i].enabled = false;
 			}
-			for(int i = 0; i < this.special_Projectile_Emissions.Length; i++)
-			{
-				this.special_Projectile_Emissions[i].enabled = false;
-			}
+//			for(int i = 0; i < this.special_Projectile_Emissions.Length; i++)
+//			{
+//				this.special_Projectile_Emissions[i].enabled = false;
+//			}
 			for(int i = 0; i < this.forward_Thruster_Emissions.Length; i++)
 			{
 				this.forward_Thruster_Emissions[i].enabled = false;
@@ -360,10 +364,13 @@ public class Ship_Controls : MonoBehaviour
 					{
 						GameObject primary_Projectile = (GameObject)Object.Instantiate(this.primary_Projectile_Settings.projectile, this.primary_Projectile_Settings.projectile_Locations_And_Effects[this.primary_Projectile_Settings.projectile_Sequence_Number].transform.position, this.primary_Projectile_Settings.projectile_Locations_And_Effects[this.primary_Projectile_Settings.projectile_Sequence_Number].transform.rotation);
 						primary_Projectile.GetComponent<Rigidbody2D>().velocity = this.rigid_Body_2D.velocity + this.primary_Projectile_Settings.projectile_Initial_Velocity * new Vector2(primary_Projectile.gameObject.transform.up.x, primary_Projectile.gameObject.transform.up.y).normalized;//May be already normalized
-//						Debug.Log(primary_Projectile.GetComponent<Rigidbody2D>().velocity);
-//						Debug.Log(primary_Projectile.GetComponent<Rigidbody2D>().velocity.magnitude);
 						primary_Projectile.GetComponent<Projectile>().damage = this.primary_Projectile_Settings.projectile_Damage;
 						primary_Projectile.GetComponent<Projectile>().duration = this.primary_Projectile_Settings.projectile_Duration;
+						if(this.primary_Projectile_Settings.projectile_Use_Ship_Transform == true)
+						{
+							primary_Projectile.transform.parent = this.gameObject.transform;
+							Object.Destroy(primary_Projectile.GetComponent<Rigidbody2D>());
+						}
 						if(this.primary_Projectile_Settings.projectile_Sequence_Number < this.primary_Projectile_Audio_Sources.Length)
 						{
 							this.primary_Projectile_Audio_Sources[this.primary_Projectile_Settings.projectile_Sequence_Number].Play();
@@ -391,17 +398,10 @@ public class Ship_Controls : MonoBehaviour
 							this.primary_Projectile_Emissions[0].enabled = true;
 							this.primary_Projectile_Particle_Systems[0].Play();
 						}
-						if(this.primary_Projectile_Settings.projectile_Distribution == Projectile_Distribution.Iterative)
+						this.primary_Projectile_Settings.projectile_Sequence_Number = this.primary_Projectile_Settings.projectile_Sequence_Number  + 1;
+						if(this.primary_Projectile_Settings.projectile_Sequence_Number >= this.primary_Projectile_Settings.projectile_Locations_And_Effects.Length)
 						{
-							this.primary_Projectile_Settings.projectile_Sequence_Number = this.primary_Projectile_Settings.projectile_Sequence_Number  + 1;
-							if(this.primary_Projectile_Settings.projectile_Sequence_Number >= this.primary_Projectile_Settings.projectile_Locations_And_Effects.Length)
-							{
-								this.primary_Projectile_Settings.projectile_Sequence_Number = 0;
-							}
-						}
-						else if(this.primary_Projectile_Settings.projectile_Distribution == Projectile_Distribution.Pseudorandom)
-						{
-							this.primary_Projectile_Settings.projectile_Sequence_Number = Random.Range(0, this.primary_Projectile_Settings.projectile_Locations_And_Effects.Length);
+							this.primary_Projectile_Settings.projectile_Sequence_Number = 0;
 						}
 					}
 				}
@@ -416,10 +416,13 @@ public class Ship_Controls : MonoBehaviour
 					{
 						GameObject secondary_Projectile = (GameObject)Object.Instantiate(this.secondary_Projectile_Settings.projectile, this.secondary_Projectile_Settings.projectile_Locations_And_Effects[this.secondary_Projectile_Settings.projectile_Sequence_Number].transform.position, this.secondary_Projectile_Settings.projectile_Locations_And_Effects[this.secondary_Projectile_Settings.projectile_Sequence_Number].transform.rotation);
 						secondary_Projectile.GetComponent<Rigidbody2D>().velocity = this.rigid_Body_2D.velocity + this.secondary_Projectile_Settings.projectile_Initial_Velocity * new Vector2(secondary_Projectile.gameObject.transform.up.x, secondary_Projectile.gameObject.transform.up.y).normalized;//May be already normalized
-//						Debug.Log(secondary_Projectile.GetComponent<Rigidbody2D>().velocity);
-//						Debug.Log(secondary_Projectile.GetComponent<Rigidbody2D>().velocity.magnitude);
 						secondary_Projectile.GetComponent<Projectile>().damage = this.secondary_Projectile_Settings.projectile_Damage;
 						secondary_Projectile.GetComponent<Projectile>().duration = this.secondary_Projectile_Settings.projectile_Duration;
+						if(this.secondary_Projectile_Settings.projectile_Use_Ship_Transform == true)
+						{
+							secondary_Projectile.transform.parent = this.gameObject.transform;
+							Object.Destroy(secondary_Projectile.GetComponent<Rigidbody2D>());
+						};
 						if(this.secondary_Projectile_Settings.projectile_Sequence_Number < this.secondary_Projectile_Audio_Sources.Length)
 						{
 							this.secondary_Projectile_Audio_Sources[this.secondary_Projectile_Settings.projectile_Sequence_Number].Play();
@@ -432,23 +435,25 @@ public class Ship_Controls : MonoBehaviour
 						{
 							this.secondary_Projectile_Emissions[this.secondary_Projectile_Settings.projectile_Sequence_Number].enabled = true;
 							this.secondary_Projectile_Particle_Systems[this.secondary_Projectile_Settings.projectile_Sequence_Number].Play();
+//							ParticleSystem.Particle[] test = new ParticleSystem.Particle[this.secondary_Projectile_Particle_Systems[this.secondary_Projectile_Settings.projectile_Sequence_Number].maxParticles];
+//							this.secondary_Projectile_Particle_Systems[this.secondary_Projectile_Settings.projectile_Sequence_Number].GetParticles(test);
+//							Debug.Log("Ship velocity: " + this.rigid_Body_2D.velocity);
+//							for(int j = 0; j < test.Length; j++)
+//							{
+//								Debug.Log("Before: " + test[j].velocity);
+//								test[j].velocity = this.rigid_Body_2D.velocity;
+//								Debug.Log("After: " + test[j].velocity);
+//							}
 						}
 						else if(this.secondary_Projectile_Emissions.Length >= 1)
 						{
 							this.secondary_Projectile_Emissions[0].enabled = true;
 							this.secondary_Projectile_Particle_Systems[0].Play();
 						}
-						if(this.secondary_Projectile_Settings.projectile_Distribution == Projectile_Distribution.Iterative)
+						this.secondary_Projectile_Settings.projectile_Sequence_Number = this.secondary_Projectile_Settings.projectile_Sequence_Number  + 1;
+						if(this.secondary_Projectile_Settings.projectile_Sequence_Number >= this.secondary_Projectile_Settings.projectile_Locations_And_Effects.Length)
 						{
-							this.secondary_Projectile_Settings.projectile_Sequence_Number = this.secondary_Projectile_Settings.projectile_Sequence_Number  + 1;
-							if(this.secondary_Projectile_Settings.projectile_Sequence_Number >= this.secondary_Projectile_Settings.projectile_Locations_And_Effects.Length)
-							{
-								this.secondary_Projectile_Settings.projectile_Sequence_Number = 0;
-							}
-						}
-						else if(this.secondary_Projectile_Settings.projectile_Distribution == Projectile_Distribution.Pseudorandom)
-						{
-							this.secondary_Projectile_Settings.projectile_Sequence_Number = Random.Range(0, this.secondary_Projectile_Settings.projectile_Locations_And_Effects.Length);
+							this.secondary_Projectile_Settings.projectile_Sequence_Number = 0;
 						}
 					}
 				}

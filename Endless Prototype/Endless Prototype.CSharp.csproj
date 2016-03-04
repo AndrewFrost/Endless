@@ -63,8 +63,8 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Assets\Dynamic_Object.cs" />
     <Compile Include="Assets\Resources\Scripts\Destroy_After_Time.cs" />
+    <Compile Include="Assets\Resources\Scripts\Dynamic_Object.cs" />
     <Compile Include="Assets\Resources\Scripts\Gravity.cs" />
     <Compile Include="Assets\Resources\Scripts\Health_Statistics.cs" />
     <Compile Include="Assets\Resources\Scripts\Projectile.cs" />

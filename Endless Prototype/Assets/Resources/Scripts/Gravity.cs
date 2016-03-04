@@ -11,7 +11,7 @@ public class Gravity : MonoBehaviour
 		affected_Rigid_Bodies_List = new System.Collections.Generic.List<Rigidbody2D>();
 	}
 
-	void FixedUpdate()
+	private void FixedUpdate()
 	{
 		for(int i = 0; i < affected_Rigid_Bodies_List.Count; i++)
 		{
@@ -22,7 +22,7 @@ public class Gravity : MonoBehaviour
 			else
 			{
 				affected_Rigid_Bodies_List[i] = affected_Rigid_Bodies_List[affected_Rigid_Bodies_List.Count - 1];	//Swaps the last element in the list with the current
-				affected_Rigid_Bodies_List.RemoveAt(affected_Rigid_Bodies_List.Count - 1);							//Removes the null-valued last element and reduces the list Count by 1
+				affected_Rigid_Bodies_List.RemoveAt(affected_Rigid_Bodies_List.Count - 1);							//Removes the null-valued last element which reduces the list Count by 1
 				i--;																								//The swapped-in element now needs to be checked
 			}
 		}

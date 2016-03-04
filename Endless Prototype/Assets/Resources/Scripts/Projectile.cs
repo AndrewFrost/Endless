@@ -7,13 +7,13 @@ public class Projectile : MonoBehaviour
 	[HideInInspector]
 	public float damage;
 
-	void Start()
+	private void Start()
 	{
 		Gravity.affected_Rigid_Bodies_List.Add(this.gameObject.GetComponent<Rigidbody2D>());
 		Object.Destroy(this.gameObject, this.duration);
 	}
 
-	void OnCollisionEnter2D(Collision2D collision)
+	private void OnCollisionEnter2D(Collision2D collision)
 	{
 		if(collision.gameObject.tag == "Ship")
 		{

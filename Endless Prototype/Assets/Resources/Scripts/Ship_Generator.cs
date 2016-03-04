@@ -9,11 +9,11 @@ public class Ship_Generator : MonoBehaviour
 	[HideInInspector]
 	public string owner;
 
-	void Start ()
+	private void Start ()
 	{
 	}
 
-	void FixedUpdate ()
+	private void FixedUpdate ()
 	{
 		if(Time.fixedTime > this.time_To_Generate_Ship)
 		{
