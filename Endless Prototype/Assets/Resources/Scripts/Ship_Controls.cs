@@ -568,55 +568,7 @@ public class Ship_Controls : MonoBehaviour
 				}
 			}
 		}
-		this.health_Statistics.shield_Strength = Mathf.Min(this.health_Statistics.shield_Strength + this.health_Statistics.shield_Regeneration_Rate * Time.fixedDeltaTime, this.health_Statistics.maximum_Shield_Strength);
-		//if(this.alive == false)
-		//{
-		//	if(Time.fixedTime > this.time_Of_Last_Death + 5)
-		//	{
-		//		this.gameObject.SetActive(true);
-		//	}
-		//}
     }
-
-	private void OnCollisionEnter2D(Collision2D collision)
-	{
-		if(collision.gameObject.GetComponent<Rigidbody2D>() == null)
-		{
-			if(this.health_Statistics.shield_Strength < this.rigid_Body_2D.velocity.magnitude)
-			{
-				this.health_Statistics.hull_Integrity = this.health_Statistics.hull_Integrity - this.rigid_Body_2D.velocity.magnitude + this.health_Statistics.shield_Strength;
-				this.health_Statistics.shield_Strength = 0;
-				if(this.health_Statistics.hull_Integrity <= 0)
-				{
-					if(this.health_Statistics.is_Alive == true)
-					{
-						this.health_Statistics.is_Alive = false;
-						if(this.gameObject.GetComponentInChildren<Camera>() != null)
-						{
-							this.gameObject.GetComponentInChildren<Camera>().transform.parent = null;
-						}
-						/*GameObject dying_Ship = (GameObject)*/Object.Instantiate(Resources.Load("Explosion"), this.transform.position, this.transform.rotation);
-						if(this.player_Controlled == true)
-						{
-							Ship_Generator ship_Generator = ((GameObject)Object.Instantiate(Resources.Load("Ship Generator"), Ship_Controls.zero_Vector3, Ship_Controls.zero_Quaternion)).GetComponent<Ship_Generator>();
-							ship_Generator.ship_To_Instantiate = this.health_Statistics.derived_From_Prefab;
-							ship_Generator.time_To_Generate_Ship = Time.fixedTime + this.health_Statistics.respawn_Delay;
-							ship_Generator.owner = this.health_Statistics.owner;
-						}
-						Object.Destroy(this.gameObject);
-					}
-				}
-			}
-			else
-			{
-				this.health_Statistics.shield_Strength = this.health_Statistics.shield_Strength - this.rigid_Body_2D.velocity.magnitude;
-			}
-		}
-		else
-		{
-			//Calculate relative velocities and do damage to self
-		}
-	}
 
 	private ParticleSystem[] get_Valid_Particle_Systems_Array(GameObject[] game_Object_Array)
 	{
