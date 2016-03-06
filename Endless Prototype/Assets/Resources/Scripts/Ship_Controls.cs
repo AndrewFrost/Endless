@@ -41,7 +41,7 @@ public struct Projectile_Settings
 [System.Serializable]
 public struct Thruster_Settings
 {
-	[Tooltip("The rate at which the corresponding movement action should accelerate the ship in the corresponding direction, measured in Meters per Second Squared for directional actions and [Newton Meters]* for rotational actions.")]	//Verify that the Torque forces are actually Newton Meters, maybe convert to degrees per second squared if not equivalent?
+	[Tooltip("The rate at which the corresponding movement action should accelerate the ship in the corresponding direction, measured in Meters per Second Squared for directional actions and is not applied for rotational actions ([Newton Meters]* for rotational actions).")]	//Verify that the Torque forces are actually Newton Meters, maybe convert to degrees per second squared if not equivalent?
 	public float rate_Of_Acceleration;
 	[Tooltip("The velocity at which acceleration will no longer be applied- a ship may exceed this velocity by outside forces and from the acceleration applied just prior to exceeding the velocity. To limit the directional velocity from any forces, change the field \"Maximum_Ship_Velocity\" found as the first item under the Thruster Settings, and for rotational velocity, change the field \"Maximum_Ship_Rotational_Velocity\" found as the second item under the Thruster Settings; even these velocities may still be exceeded slightly for a Physics frame while a force acts on the ship. The units of measurement for this velocity are Meters per Second for directional actions and Degrees per Second for rotational actions.")]
 	public float maximum_Velocity;
@@ -50,6 +50,13 @@ public struct Thruster_Settings
 
 	[HideInInspector]
 	public float maximum_Velocity_Squared;
+}
+
+[System.Serializable]
+public struct Rotational_Thruster_Settings
+{
+	public float rotational_Velocity;
+	public GameObject[] thruster_Locations_And_Effects;
 }
 
 public class Ship_Controls : MonoBehaviour
@@ -64,13 +71,13 @@ public class Ship_Controls : MonoBehaviour
 
 	[Header("Thruster Settings")]
 	public float maximum_Ship_Velocity;
-	public float maximum_Ship_Rotational_Velocity;
+//	public float maximum_Ship_Rotational_Velocity;
 	public Thruster_Settings forward_Thrusters;
 	public Thruster_Settings backward_Thrusters;
 	public Thruster_Settings leftward_Thrusters;
 	public Thruster_Settings rightward_Thrusters;
-	public Thruster_Settings left_Rotational_Thrusters;
-	public Thruster_Settings right_Rotational_Thrusters;
+	public Rotational_Thruster_Settings left_Rotational_Thrusters;
+	public Rotational_Thruster_Settings right_Rotational_Thrusters;
 
 	[Header("Other")]
 	public Transform center_Of_Mass;
@@ -228,8 +235,8 @@ public class Ship_Controls : MonoBehaviour
 		this.backward_Thrusters.maximum_Velocity_Squared = this.backward_Thrusters.maximum_Velocity * this.backward_Thrusters.maximum_Velocity;
 		this.leftward_Thrusters.maximum_Velocity_Squared = this.leftward_Thrusters.maximum_Velocity * this.leftward_Thrusters.maximum_Velocity;
 		this.rightward_Thrusters.maximum_Velocity_Squared = this.rightward_Thrusters.maximum_Velocity * this.rightward_Thrusters.maximum_Velocity;
-		this.left_Rotational_Thrusters.maximum_Velocity_Squared = this.left_Rotational_Thrusters.maximum_Velocity * this.left_Rotational_Thrusters.maximum_Velocity;
-		this.right_Rotational_Thrusters.maximum_Velocity_Squared = this.right_Rotational_Thrusters.maximum_Velocity * this.right_Rotational_Thrusters.maximum_Velocity;
+		//this.left_Rotational_Thrusters.maximum_Velocity_Squared = this.left_Rotational_Thrusters.maximum_Velocity * this.left_Rotational_Thrusters.maximum_Velocity;
+		//this.right_Rotational_Thrusters.maximum_Velocity_Squared = this.right_Rotational_Thrusters.maximum_Velocity * this.right_Rotational_Thrusters.maximum_Velocity;
 
 		this.maximum_Ship_Velocity_Squared = this.maximum_Ship_Velocity * this.maximum_Ship_Velocity;
 
@@ -530,14 +537,15 @@ public class Ship_Controls : MonoBehaviour
 			//Left Rotational Thrusters- adds a positive torque equal to the rate_Of_Rotational_Acceleration to the object but caps the velocity up to its maximum_Rotational_Velocity; also activates the back-right and front-left thrusters
 			if(Input.GetAxis("Turn") < 0)
 			{
-				if(this.rigid_Body_2D.angularVelocity < this.maximum_Ship_Rotational_Velocity)
+				this.rigid_Body_2D.angularVelocity = this.left_Rotational_Thrusters.rotational_Velocity;
+/*				if(this.rigid_Body_2D.angularVelocity < this.maximum_Ship_Rotational_Velocity)
 				{
 					this.rigid_Body_2D.AddTorque(this.left_Rotational_Thrusters.rate_Of_Acceleration * this.rigid_Body_2D.mass);
 				}
 				else
 				{
 					this.rigid_Body_2D.angularVelocity = this.maximum_Ship_Rotational_Velocity;
-				}
+				}*/
 				for(int i = 0; i < this.left_Rotational_Thruster_Emissions.Length; i++)
 				{
 					this.left_Rotational_Thruster_Emissions[i].enabled = true;
@@ -548,16 +556,17 @@ public class Ship_Controls : MonoBehaviour
 				}
 			}
 			//Right Rotational Thrusters- adds a negative torque equal to the negative rate_Of_Rotational_Acceleration to the object but caps the velocity up to the negative of its maximum_Rotational_Velocity; also activates the back-left and front-right thrusters
-			if(Input.GetAxis("Turn") > 0)
+			else if(Input.GetAxis("Turn") > 0)
 			{
-				if(this.rigid_Body_2D.angularVelocity > -this.maximum_Ship_Rotational_Velocity)
+				this.rigid_Body_2D.angularVelocity = -this.right_Rotational_Thrusters.rotational_Velocity;
+/*				if(this.rigid_Body_2D.angularVelocity > -this.maximum_Ship_Rotational_Velocity)
 				{
 					this.rigid_Body_2D.AddTorque(-this.right_Rotational_Thrusters.rate_Of_Acceleration * this.rigid_Body_2D.mass);
 				}
 				else
 				{
 					this.rigid_Body_2D.angularVelocity = -this.maximum_Ship_Rotational_Velocity;
-				}
+				}*/
 				for(int i = 0; i < this.right_Rotational_Thruster_Emissions.Length; i++)
 				{
 					this.right_Rotational_Thruster_Emissions[i].enabled = true;
@@ -566,6 +575,10 @@ public class Ship_Controls : MonoBehaviour
 				{
 					this.right_Rotational_Thruster_Audio_Sources[i].volume = 1.0f;
 				}
+			}
+			else
+			{
+				this.rigid_Body_2D.angularVelocity = 0.0f;
 			}
 		}
     }
