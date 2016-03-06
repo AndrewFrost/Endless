@@ -355,7 +355,7 @@ public class Ship_Controls : MonoBehaviour
 			}
 
 			//Primary weapon fire- creates the object placed in the primary_Projectile_Settings.projectile field at a number of positions in the primary_Projectile_Settings.projectile_Locations_And_Effects array based on a combination of the primary_Projectile_Settings.projectile_Sequence_Number, projectiles_Per_Burst, and  with an initial velocity and direction equal to the ship's rigid body and transforms with the addition of a forward velocity of the value in the primary_Projectile_Settings.projectile_Initial_Velocity public field
-			if(Input.GetKey("w"))
+			if(Input.GetButton("Fire1"))
 			{
 				if(this.primary_Projectile_Settings.time_Of_Last_Burst_Fired + this.primary_Projectile_Settings.projectile_Burst_Delay < Time.fixedTime)
 				{
@@ -407,7 +407,7 @@ public class Ship_Controls : MonoBehaviour
 				}
 			}
 			//Secondary weapon fire- creates the object placed in the secondary_Projectile public field at the primary_Projectile_Weapon_Location with an initial velocity and direction equal to the ship's rigid body and transforms with the addition of a forward velocity of the value in the primary_Projectile_Settings.projectile_Initial_Velocity public field
-			if(Input.GetKey("r"))
+			if(Input.GetButton("Fire2"))
 			{
 				if(this.secondary_Projectile_Settings.time_Of_Last_Burst_Fired + this.secondary_Projectile_Settings.projectile_Burst_Delay < Time.fixedTime)
 				{
@@ -460,7 +460,7 @@ public class Ship_Controls : MonoBehaviour
 			}
 
 			//Forward Thrusters- accelerates the ship forward and activates all of the thrusters on the back
-			if(Input.GetKey("e"))
+			if(Input.GetAxis("Vertical") > 0)
 			{
 	//			Debug.Log(this.transform.InverseTransformDirection(rigid_Body_2D.velocity));
 	//			if(this.transform.InverseTransformDirection(this.rigid_Body_2D.velocity).y < 0 || this.rigid_Body_2D.velocity.sqrMagnitude < this.forward_Thrusters.maximum_Velocity_Squared)
@@ -481,7 +481,7 @@ public class Ship_Controls : MonoBehaviour
 				}
 			}
 			//Backward Thrusters- accelerates the ship forward and activates all of the thrusters on the front
-			if(Input.GetKey("d"))
+			if(Input.GetAxis("Vertical") < 0)
 			{
 				this.rigid_Body_2D.AddForce(-(Vector2)this.transform.up * this.backward_Thrusters.rate_Of_Acceleration * this.rigid_Body_2D.mass);
 				for(int i = 0; i < this.backward_Thruster_Emissions.Length; i++)
@@ -494,7 +494,7 @@ public class Ship_Controls : MonoBehaviour
 				}
 			}
 			//Left Side Thrusters- accelerates the ship left and activates all of the thrusters on the right
-			if(Input.GetKey("a"))
+			if(Input.GetAxis("Horizontal") < 0)
 			{
 				this.rigid_Body_2D.AddForce(-(Vector2)this.transform.right * this.leftward_Thrusters.rate_Of_Acceleration * this.rigid_Body_2D.mass);
 				for(int i = 0; i < this.leftward_Thruster_Emissions.Length; i++)
@@ -507,7 +507,7 @@ public class Ship_Controls : MonoBehaviour
 				}
 			}
 			//Right Side Thrusters- accelerates the ship right and activates all of the thrusters on the left
-			if(Input.GetKey("g"))
+			if(Input.GetAxis("Horizontal") > 0)
 			{
 				this.rigid_Body_2D.AddForce((Vector2)this.transform.right * this.rightward_Thrusters.rate_Of_Acceleration * this.rigid_Body_2D.mass);
 				for(int i = 0; i < this.rightward_Thruster_Emissions.Length; i++)
@@ -528,7 +528,7 @@ public class Ship_Controls : MonoBehaviour
 			}
 
 			//Left Rotational Thrusters- adds a positive torque equal to the rate_Of_Rotational_Acceleration to the object but caps the velocity up to its maximum_Rotational_Velocity; also activates the back-right and front-left thrusters
-			if(Input.GetKey("s"))
+			if(Input.GetAxis("Turn") < 0)
 			{
 				if(this.rigid_Body_2D.angularVelocity < this.maximum_Ship_Rotational_Velocity)
 				{
@@ -548,7 +548,7 @@ public class Ship_Controls : MonoBehaviour
 				}
 			}
 			//Right Rotational Thrusters- adds a negative torque equal to the negative rate_Of_Rotational_Acceleration to the object but caps the velocity up to the negative of its maximum_Rotational_Velocity; also activates the back-left and front-right thrusters
-			if(Input.GetKey("f"))
+			if(Input.GetAxis("Turn") > 0)
 			{
 				if(this.rigid_Body_2D.angularVelocity > -this.maximum_Ship_Rotational_Velocity)
 				{
