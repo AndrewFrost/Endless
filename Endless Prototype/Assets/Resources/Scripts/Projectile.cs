@@ -15,7 +15,7 @@ public class Projectile : MonoBehaviour
 
 	private void OnCollisionEnter2D(Collision2D collision)
 	{
-		if(collision.gameObject.tag == "Ship")
+/*		if(collision.gameObject.tag == "Ship")
 		{
 			Health_Statistics ship = collision.gameObject.GetComponent<Health_Statistics>();
 			if(ship.shield_Strength < this.damage)
@@ -32,7 +32,7 @@ public class Projectile : MonoBehaviour
 						{
 							collision.gameObject.GetComponentInChildren<Camera>().transform.parent = null;
 						}
-						/*GameObject dying_Ship = (GameObject)*/Object.Instantiate(Resources.Load("Explosion"), collision.gameObject.transform.position, collision.gameObject.transform.rotation);
+						/*GameObject dying_Ship = (GameObject)*//*Object.Instantiate(Resources.Load("Explosion"), collision.gameObject.transform.position, collision.gameObject.transform.rotation);
 						if(ship.respawn_On_Death == true)
 						{
 							Ship_Generator ship_Generator = ((GameObject)Object.Instantiate(Resources.Load("Ship Generator"), Ship_Controls.zero_Vector3, Ship_Controls.zero_Quaternion)).GetComponent<Ship_Generator>();
@@ -49,7 +49,7 @@ public class Projectile : MonoBehaviour
 			{
 				ship.shield_Strength = ship.shield_Strength - this.damage;
 			}
-		}
+		}*/
 		GameObject audio_Container = new GameObject();
 		AudioSource original_Audio_Source_Properties = this.GetComponent<AudioSource>();
 		AudioSource temporary_Audio_Source_Properties = audio_Container.AddComponent<AudioSource>();

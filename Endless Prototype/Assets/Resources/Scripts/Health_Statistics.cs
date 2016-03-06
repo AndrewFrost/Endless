@@ -23,4 +23,88 @@ public class Health_Statistics : MonoBehaviour
 	public bool is_Alive = true;
 //	[HideInInspector]
 //	public float time_Of_Last_Death;
+
+	private void FixedUpdate()
+	{
+		this.shield_Strength = Mathf.Min(this.shield_Strength + this.shield_Regeneration_Rate * Time.fixedDeltaTime, this.maximum_Shield_Strength);
+	}
+
+	private void OnCollisionEnter2D(Collision2D collision)
+	{
+		if(collision.gameObject.tag != "Bullet" && collision.gameObject.tag != "Laser" && collision.gameObject.tag != "Rocket")
+		{
+			float relative_Velocity_Magnitude = collision.relativeVelocity.magnitude;
+			float inverse_Relative_Mass = 1.0f;		//Used to reduce damage on heavy objects, but is capped at 1 to avoid dealing extra damage to the lighter object. If no rigid body is present in either object, a value of 1 is used.
+
+			if(collision.gameObject.GetComponentInParent<Rigidbody2D>() != null && this.gameObject.GetComponentInParent<Rigidbody2D>() != null)
+			{
+				inverse_Relative_Mass = Mathf.Min(collision.gameObject.GetComponentInParent<Rigidbody2D>().mass / this.gameObject.GetComponentInParent<Rigidbody2D>().mass, 1.0f);
+			}
+
+			if(this.shield_Strength < relative_Velocity_Magnitude * inverse_Relative_Mass)
+			{
+				this.hull_Integrity = this.hull_Integrity - relative_Velocity_Magnitude * inverse_Relative_Mass + this.shield_Strength;
+				this.shield_Strength = 0;
+				if(this.hull_Integrity <= 0)
+				{
+					if(this.is_Alive == true)
+					{
+						this.is_Alive = false;
+						if(this.gameObject.GetComponentInChildren<Camera>() != null)
+						{
+							this.gameObject.GetComponentInChildren<Camera>().transform.parent = null;
+						}
+						/*GameObject dying_Ship = (GameObject)*/Object.Instantiate(Resources.Load("Explosion"), this.transform.position, this.transform.rotation);
+						if(this.respawn_On_Death == true)
+						{
+							Ship_Generator ship_Generator = ((GameObject)Object.Instantiate(Resources.Load("Ship Generator"), Ship_Controls.zero_Vector3, Ship_Controls.zero_Quaternion)).GetComponent<Ship_Generator>();
+							ship_Generator.ship_To_Instantiate = this.derived_From_Prefab;
+							ship_Generator.time_To_Generate_Ship = Time.fixedTime + this.respawn_Delay;
+							ship_Generator.owner = this.owner;
+						}
+						Object.Destroy(this.gameObject);
+					}
+				}
+			}
+			else
+			{
+				this.shield_Strength = this.shield_Strength - relative_Velocity_Magnitude * inverse_Relative_Mass;
+			}
+		}
+		else
+		{
+			Projectile projectile = collision.gameObject.GetComponent<Projectile>();
+			if(this.shield_Strength < projectile.damage)
+			{
+				this.hull_Integrity = this.hull_Integrity - projectile.damage + this.shield_Strength;
+				this.shield_Strength = 0;
+				if(this.hull_Integrity <= 0)
+				{
+					if(this.is_Alive == true)
+					{
+						this.is_Alive = false;
+					//	this.time_Of_Last_Death = Time.fixedTime;
+						if(collision.gameObject.GetComponentInChildren<Camera>() != null)
+						{
+							collision.gameObject.GetComponentInChildren<Camera>().transform.parent = null;
+						}
+						/*GameObject dying_Ship = (GameObject)*/Object.Instantiate(Resources.Load("Explosion"), collision.gameObject.transform.position, collision.gameObject.transform.rotation);
+						if(this.respawn_On_Death == true)
+						{
+							Ship_Generator ship_Generator = ((GameObject)Object.Instantiate(Resources.Load("Ship Generator"), Ship_Controls.zero_Vector3, Ship_Controls.zero_Quaternion)).GetComponent<Ship_Generator>();
+							ship_Generator.ship_To_Instantiate = this.derived_From_Prefab;
+							ship_Generator.time_To_Generate_Ship = Time.fixedTime + this.respawn_Delay;
+							ship_Generator.owner = this.owner;
+							
+						}
+						Object.Destroy(this.gameObject);
+					}
+				}
+			}
+			else
+			{
+				this.shield_Strength = this.shield_Strength - projectile.damage;
+			}
+		}
+	}
 }
