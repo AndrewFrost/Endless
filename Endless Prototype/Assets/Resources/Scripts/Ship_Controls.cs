@@ -123,13 +123,13 @@ public class Ship_Controls : MonoBehaviour
 	private ParticleSystem.EmissionModule[] right_Rotational_Thruster_Emissions;
 	private AudioSource[] right_Rotational_Thruster_Audio_Sources;
 
-	private ParticleSystem[] on_Shield_Hit_Particle_Systems;
-	private ParticleSystem.EmissionModule[] on_Shield_Hit_Emissions;
-	private AudioSource[] on_Shield_Hit_Audio_Sources;
+//	private ParticleSystem[] on_Shield_Hit_Particle_Systems;
+//	private ParticleSystem.EmissionModule[] on_Shield_Hit_Emissions;
+//	private AudioSource[] on_Shield_Hit_Audio_Sources;
 
-	private ParticleSystem[] on_Hull_Hit_Particle_Systems;
-	private ParticleSystem.EmissionModule[] on_Hull_Hit_Emissions;
-	private AudioSource[] on_Hull_Hit_Audio_Sources;
+//	private ParticleSystem[] on_Hull_Hit_Particle_Systems;
+//	private ParticleSystem.EmissionModule[] on_Hull_Hit_Emissions;
+//	private AudioSource[] on_Hull_Hit_Audio_Sources;
 
 	//May need to change to public and just hide in editor so changes in maximum velocity can be updated or add a setter tied to Velocity and Velocity_Squared
 	private float maximum_Ship_Velocity_Squared;

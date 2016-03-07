@@ -10,8 +10,16 @@ public class Health_Statistics : MonoBehaviour
 	public float shield_Regeneration_Rate;
 
 	[Header("On-hit particle and sound effects")]
+	public GameObject[] shield_Active_Effects;
+	public GameObject[] on_Shield_Regenerating_Effects;
+	public GameObject[] on_Shield_Reached_Max_Effects;
 	public GameObject[] on_Shield_Hit_Effects;
+	public GameObject[] on_Shield_Depleted_Effects;
+	public GameObject[] on_Shield_Beginning_Regeneration_Effects;
 	public GameObject[] on_Hull_Hit_Effects;
+	public GameObject[] on_Hull_Minor_Damage_Effects;
+	public GameObject[] on_Hull_Major_Damage_Effects;
+
 
 	[Header("Other")]
 	public string derived_From_Prefab;	//Temporarily being used for ship respawning- ensure the string stored here refers to a valid prefabricated object. A menu for selecting your next ship will be used instead.
