@@ -4,11 +4,18 @@ public class Gravity : MonoBehaviour
 {
 	public float mass;
 
+	private Rigidbody2D rigid_Body_2D;
+
 	public static System.Collections.Generic.List<Rigidbody2D> affected_Rigid_Bodies_List;
 
 	static Gravity()
 	{
 		affected_Rigid_Bodies_List = new System.Collections.Generic.List<Rigidbody2D>();
+	}
+
+	private void Start()
+	{
+		rigid_Body_2D = this.gameObject.GetComponentInParent<Rigidbody2D>();
 	}
 
 	private void FixedUpdate()
@@ -17,7 +24,10 @@ public class Gravity : MonoBehaviour
 		{
 			if(affected_Rigid_Bodies_List[i] != null)
 			{
-				affected_Rigid_Bodies_List[i].AddForce((0.00000000006674f * ((this.mass * affected_Rigid_Bodies_List[i].mass) / (this.gameObject.transform.position - affected_Rigid_Bodies_List[i].gameObject.transform.position).sqrMagnitude)) *  (this.gameObject.transform.position - affected_Rigid_Bodies_List[i].gameObject.transform.position).normalized);	//Could use doubles during intermediary calculations and convert to a float at the end for more precision
+				if(affected_Rigid_Bodies_List[i] != this.rigid_Body_2D)
+				{
+					affected_Rigid_Bodies_List[i].AddForce((0.00000000006674f * ((this.mass * affected_Rigid_Bodies_List[i].mass) / (this.gameObject.transform.position - affected_Rigid_Bodies_List[i].gameObject.transform.position).sqrMagnitude)) *  (this.gameObject.transform.position - affected_Rigid_Bodies_List[i].gameObject.transform.position).normalized);    //Could use doubles during intermediary calculations and convert to a float at the end for more precision
+				}
 			}
 			else
 			{

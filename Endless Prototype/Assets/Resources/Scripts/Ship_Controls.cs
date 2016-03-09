@@ -63,6 +63,7 @@ public class Ship_Controls : MonoBehaviour
 {
 	public static readonly Vector3 zero_Vector3 = new Vector3(0.0f, 0.0f, 0.0f);
 	public static readonly Quaternion zero_Quaternion = new Quaternion(0.0f, 0.0f, 0.0f, 0.0f);
+	public static readonly Vector3 respawn_Location = new Vector3(1300.0f, 0.0f, 0.0f);
 
 	[Header("Projectile Settings")]
 	public Projectile_Settings primary_Projectile_Settings;
@@ -80,6 +81,7 @@ public class Ship_Controls : MonoBehaviour
 	public Rotational_Thruster_Settings right_Rotational_Thrusters;
 
 	[Header("Other")]
+	public Camera player_Camera;
 	public Transform center_Of_Mass;
 	public bool player_Controlled;
 
@@ -140,6 +142,7 @@ public class Ship_Controls : MonoBehaviour
 
 	private void Start()
 	{
+		this.player_Camera.transform.parent = this.gameObject.transform;
 //		this.alive = true;
 		this.health_Statistics = this.GetComponent<Health_Statistics>();
 		this.rigid_Body_2D = this.GetComponent<Rigidbody2D>();
@@ -254,35 +257,35 @@ public class Ship_Controls : MonoBehaviour
 		if(this.player_Controlled == true)
 		{
 			//Toggles the camera between centering above and attaching to the player transform and detaching from the player
-			if(Input.GetKeyDown("space"))
-			{
-				if(Camera.main.transform.parent == null)
-				{
-					Camera.main.transform.parent = this.transform;
-					Camera.main.transform.localPosition = Ship_Controls.zero_Vector3;
-				}
-				else
-				{
-					Camera.main.transform.position = this.transform.position + Ship_Controls.zero_Vector3;
-					Camera.main.transform.parent = null;
-				}
-			}
-			Camera.main.orthographicSize = Camera.main.orthographicSize + (Input.GetAxis("Mouse ScrollWheel") * -20);
-			Camera.main.transform.localPosition = new Vector3(Camera.main.transform.localPosition.x, Camera.main.transform.localPosition.y, -Camera.main.orthographicSize);	//Set the physical location of the camera to represent the zoom-level
+//			if(Input.GetKeyDown("space"))
+//			{
+//				if(this.player_Camera.transform.parent == null)
+//				{
+//					this.player_Camera.transform.parent = this.transform;
+//					this.player_Camera.transform.localPosition = Ship_Controls.zero_Vector3;
+//				}
+//				else
+//				{
+					this.player_Camera.transform.position = this.transform.position + Ship_Controls.zero_Vector3;
+					this.player_Camera.transform.parent = null;
+//				}
+//			}
+			this.player_Camera.orthographicSize = Mathf.Clamp(this.player_Camera.orthographicSize + (Input.GetButton(this.health_Statistics.owner + "Zoom Out") ? this.player_Camera.orthographicSize * -0.05f : Input.GetButton(this.health_Statistics.owner + "Zoom In") ? this.player_Camera.orthographicSize * 0.05f : 0), 20.0f, 500.0f);
+			this.player_Camera.transform.localPosition = new Vector3(this.player_Camera.transform.localPosition.x, this.player_Camera.transform.localPosition.y, -this.player_Camera.orthographicSize);	//Set the physical location of the camera to represent the zoom-level
 			}
 		}
 
-		private void LateUpdate()
+	private void LateUpdate()
+	{
+		if(this.player_Controlled == true)
 		{
-			if(this.player_Controlled == true)
+			if(this.player_Camera.transform.parent == this.transform)
 			{
-			if(Camera.main.transform.parent == this.transform)
-			{
-				Camera.main.transform.localEulerAngles = this.transform.localEulerAngles * -1.0f;
+				this.player_Camera.transform.localEulerAngles = this.transform.localEulerAngles * -1.0f;
 			}
 			else
 			{
-				Camera.main.transform.rotation = Ship_Controls.zero_Quaternion;
+				this.player_Camera.transform.rotation = Ship_Controls.zero_Quaternion;
 			}
 		}
 	}
@@ -297,6 +300,8 @@ public class Ship_Controls : MonoBehaviour
 		//Test: Add Force instead of direct Velocity on Projectile creation
 		if(this.player_Controlled == true)
 		{
+//		if(this.health_Statistics.owner == "1")
+//		{
 			//Disables the particle systems for the projectiles and thrusters- they are activated depending on controls used
 			for(int i = 0; i < this.primary_Projectile_Emissions.Length; i++)
 			{
@@ -362,7 +367,8 @@ public class Ship_Controls : MonoBehaviour
 			}
 
 			//Primary weapon fire- creates the object placed in the primary_Projectile_Settings.projectile field at a number of positions in the primary_Projectile_Settings.projectile_Locations_And_Effects array based on a combination of the primary_Projectile_Settings.projectile_Sequence_Number, projectiles_Per_Burst, and  with an initial velocity and direction equal to the ship's rigid body and transforms with the addition of a forward velocity of the value in the primary_Projectile_Settings.projectile_Initial_Velocity public field
-			if(Input.GetButton("Fire1"))
+//			if(Input.GetButton("Fire1"))
+			if(Input.GetAxis(this.health_Statistics.owner + "Fire1") > 0)
 			{
 				if(this.primary_Projectile_Settings.time_Of_Last_Burst_Fired + this.primary_Projectile_Settings.projectile_Burst_Delay < Time.fixedTime)
 				{
@@ -414,7 +420,8 @@ public class Ship_Controls : MonoBehaviour
 				}
 			}
 			//Secondary weapon fire- creates the object placed in the secondary_Projectile public field at the primary_Projectile_Weapon_Location with an initial velocity and direction equal to the ship's rigid body and transforms with the addition of a forward velocity of the value in the primary_Projectile_Settings.projectile_Initial_Velocity public field
-			if(Input.GetButton("Fire2"))
+//			if(Input.GetButton("Fire2"))
+			if(Input.GetAxis(this.health_Statistics.owner + "Fire2") > 0)
 			{
 				if(this.secondary_Projectile_Settings.time_Of_Last_Burst_Fired + this.secondary_Projectile_Settings.projectile_Burst_Delay < Time.fixedTime)
 				{
@@ -467,7 +474,7 @@ public class Ship_Controls : MonoBehaviour
 			}
 
 			//Forward Thrusters- accelerates the ship forward and activates all of the thrusters on the back
-			if(Input.GetAxis("Vertical") > 0)
+			if(Input.GetAxis(this.health_Statistics.owner + "Vertical") > 0)
 			{
 	//			Debug.Log(this.transform.InverseTransformDirection(rigid_Body_2D.velocity));
 	//			if(this.transform.InverseTransformDirection(this.rigid_Body_2D.velocity).y < 0 || this.rigid_Body_2D.velocity.sqrMagnitude < this.forward_Thrusters.maximum_Velocity_Squared)
@@ -488,7 +495,7 @@ public class Ship_Controls : MonoBehaviour
 				}
 			}
 			//Backward Thrusters- accelerates the ship forward and activates all of the thrusters on the front
-			if(Input.GetAxis("Vertical") < 0)
+			if(Input.GetAxis(this.health_Statistics.owner + "Vertical") < 0)
 			{
 				this.rigid_Body_2D.AddForce(-(Vector2)this.transform.up * this.backward_Thrusters.rate_Of_Acceleration * this.rigid_Body_2D.mass);
 				for(int i = 0; i < this.backward_Thruster_Emissions.Length; i++)
@@ -501,7 +508,7 @@ public class Ship_Controls : MonoBehaviour
 				}
 			}
 			//Left Side Thrusters- accelerates the ship left and activates all of the thrusters on the right
-			if(Input.GetAxis("Horizontal") < 0)
+			if(Input.GetAxis(this.health_Statistics.owner + "Horizontal") < 0)
 			{
 				this.rigid_Body_2D.AddForce(-(Vector2)this.transform.right * this.leftward_Thrusters.rate_Of_Acceleration * this.rigid_Body_2D.mass);
 				for(int i = 0; i < this.leftward_Thruster_Emissions.Length; i++)
@@ -514,7 +521,7 @@ public class Ship_Controls : MonoBehaviour
 				}
 			}
 			//Right Side Thrusters- accelerates the ship right and activates all of the thrusters on the left
-			if(Input.GetAxis("Horizontal") > 0)
+			if(Input.GetAxis(this.health_Statistics.owner + "Horizontal") > 0)
 			{
 				this.rigid_Body_2D.AddForce((Vector2)this.transform.right * this.rightward_Thrusters.rate_Of_Acceleration * this.rigid_Body_2D.mass);
 				for(int i = 0; i < this.rightward_Thruster_Emissions.Length; i++)
@@ -535,7 +542,8 @@ public class Ship_Controls : MonoBehaviour
 			}
 
 			//Left Rotational Thrusters- adds a positive torque equal to the rate_Of_Rotational_Acceleration to the object but caps the velocity up to its maximum_Rotational_Velocity; also activates the back-right and front-left thrusters
-			if(Input.GetAxis("Turn") < 0)
+//			Debug.Log(Input.GetAxis("Turn"));
+			if(Input.GetAxis(this.health_Statistics.owner + "Turn") < 0)
 			{
 				this.rigid_Body_2D.angularVelocity = this.left_Rotational_Thrusters.rotational_Velocity;
 /*				if(this.rigid_Body_2D.angularVelocity < this.maximum_Ship_Rotational_Velocity)
@@ -556,7 +564,7 @@ public class Ship_Controls : MonoBehaviour
 				}
 			}
 			//Right Rotational Thrusters- adds a negative torque equal to the negative rate_Of_Rotational_Acceleration to the object but caps the velocity up to the negative of its maximum_Rotational_Velocity; also activates the back-left and front-right thrusters
-			else if(Input.GetAxis("Turn") > 0)
+			else if(Input.GetAxis(this.health_Statistics.owner + "Turn") > 0)
 			{
 				this.rigid_Body_2D.angularVelocity = -this.right_Rotational_Thrusters.rotational_Velocity;
 /*				if(this.rigid_Body_2D.angularVelocity > -this.maximum_Ship_Rotational_Velocity)

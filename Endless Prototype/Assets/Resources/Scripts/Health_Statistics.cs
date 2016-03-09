@@ -69,6 +69,7 @@ public class Health_Statistics : MonoBehaviour
 							ship_Generator.ship_To_Instantiate = this.derived_From_Prefab;
 							ship_Generator.time_To_Generate_Ship = Time.fixedTime + this.respawn_Delay;
 							ship_Generator.owner = this.owner;
+							ship_Generator.owner_Camera = this.GetComponent<Ship_Controls>().player_Camera;
 						}
 						Object.Destroy(this.gameObject);
 					}
@@ -103,7 +104,7 @@ public class Health_Statistics : MonoBehaviour
 							ship_Generator.ship_To_Instantiate = this.derived_From_Prefab;
 							ship_Generator.time_To_Generate_Ship = Time.fixedTime + this.respawn_Delay;
 							ship_Generator.owner = this.owner;
-							
+							ship_Generator.owner_Camera = this.GetComponent<Ship_Controls>().player_Camera;
 						}
 						Object.Destroy(this.gameObject);
 					}
