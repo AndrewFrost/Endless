@@ -52,6 +52,7 @@
      <Compile Include="Assets\Resources\Scripts\Projectile.cs" />
      <Compile Include="Assets\Resources\Scripts\Ship_Controls.cs" />
      <Compile Include="Assets\Resources\Scripts\Ship_Generator.cs" />
+     <Compile Include="Assets\Rotate.cs" />
      <Compile Include="Assets\Tiled2Unity\Scripts\Runtime\ImportBehaviour.cs" />
      <Compile Include="Assets\Tiled2Unity\Scripts\Runtime\SortingLayerExposed.cs" />
      <Compile Include="Assets\Tiled2Unity\Scripts\Runtime\TileAnimator.cs" />
