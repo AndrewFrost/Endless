@@ -2,6 +2,11 @@
 
 public class Health_Statistics : MonoBehaviour
 {
+    [Header("Damage Modifiers")]
+    public float shield_Damage_Resistance;
+    public float hull_Damage_Resistance;
+    private float projectile_Damage_Modifier;
+
 	[Header("Health Settings")]
 	public float maximum_Hull_Integrity;
 	public float hull_Integrity;
@@ -83,9 +88,19 @@ public class Health_Statistics : MonoBehaviour
 		else
 		{
 			Projectile projectile = collision.gameObject.GetComponent<Projectile>();
-			if(this.shield_Strength < projectile.damage)
+
+			if(projectile.tag == "Bullet" || this.shield_Strength < projectile.damage - projectile.damage * this.shield_Damage_Resistance)
 			{
-				this.hull_Integrity = this.hull_Integrity - projectile.damage + this.shield_Strength;
+                float hull_Damage_Suffered;
+                if (projectile.tag == "Bullet")
+                {
+                    hull_Damage_Suffered = projectile.damage;
+                }
+                else
+                {
+                    hull_Damage_Suffered = (projectile.damage - projectile.damage * this.shield_Damage_Resistance) - this.shield_Strength;
+                }
+                this.hull_Integrity = this.hull_Integrity - (hull_Damage_Suffered - hull_Damage_Suffered * hull_Damage_Resistance);
 				this.shield_Strength = 0;
 				if(this.hull_Integrity <= 0)
 				{
@@ -112,7 +127,16 @@ public class Health_Statistics : MonoBehaviour
 			}
 			else
 			{
-				this.shield_Strength = this.shield_Strength - projectile.damage;
+                if(projectile.tag == "Plasma")
+                {
+                    this.projectile_Damage_Modifier = .25f;
+                }
+                else if(projectile.tag == "Explosive")
+                {
+                    this.projectile_Damage_Modifier = -.75f;
+                }
+				this.shield_Strength = this.shield_Strength - (projectile.damage - projectile.damage * this.shield_Damage_Resistance + projectile.damage * this.projectile_Damage_Modifier);
+                this.projectile_Damage_Modifier = 0;
 			}
 		}
 	}
