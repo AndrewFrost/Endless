@@ -1,0 +1,52 @@
+﻿using UnityEngine;
+using System.Collections;
+
+
+public class LoginClick : MonoBehaviour {
+
+
+  
+
+	
+    ///
+    /// Handles Connection to Photon Server
+    /// 
+    public void OnClick()
+    {
+        ///connect to cloud service
+        PhotonNetwork.ConnectUsingSettings("v4.2");
+        //PhotonNetwork.autoJoinLobby = true;
+
+        ///display log for debugging
+        switch (PhotonNetwork.connectionState)
+        {
+            case ConnectionState.Disconnected:
+                Debug.Log("Not Connected");
+                break;
+            default:
+                Debug.Log("Connecting.." + PhotonNetwork.connectionStateDetailed);
+                break;
+        }
+
+        PhotonNetwork.player.SetCustomProperties(new ExitGames.Client.Photon.Hashtable()
+        {
+            
+            {"Ready", false}
+        
+        });
+
+
+    }
+
+    /// <summary>
+    /// Exit Application in Build 
+    /// </summary>
+    public void OnExitClick()
+    {
+
+        Application.Quit();
+    
+    }
+
+
+}

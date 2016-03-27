@@ -1,0 +1,319 @@
+﻿using UnityEngine;
+using System.Collections;
+using UnityEngine.UI;
+
+
+public class PreGameLobbyScript : MonoBehaviour 
+{
+
+    //object instance variabtles -> basically grabs objects information and sets them and manipulates them
+    //this is for setting up the lobby information
+    private GameObject GameMenuManager;
+    private GameObject MatchActionButton;
+    private MatchMakingClicks GrabThatScript;
+    private GameManager scriptFinder;
+    public Text GameType;
+    public Text RoomWeAreIn;
+    public Text NumerOfPlayersInRoom;
+    public Text PlayerName;
+    private PhotonPlayer[] playerlist;
+
+    ///buttons
+    public Button MasterLaunch;
+    public Button ImReady;
+    private int finalLauncher;
+
+
+    public Button butt;
+
+    
+
+    //sets up the lobby for the player
+    public void OnLoad()
+    {
+        this.finalLauncher = 0;
+
+        //set the button to false to determine if client is the master or not
+        MasterLaunch.gameObject.SetActive(false);
+        ImReady.gameObject.SetActive(false);
+
+        //gamemanager
+        GameMenuManager = GameObject.Find("GameMenuManager");
+        scriptFinder = GameMenuManager.GetComponent<GameManager>();
+
+        //matchmaking
+        MatchActionButton = GameObject.Find("ButtonActionObject");
+        GrabThatScript = MatchActionButton.GetComponent<MatchMakingClicks>();
+
+        //programmer debugging
+        Debug.Log("Beginning of on load " + GrabThatScript.ReturnRoom());
+
+        //just checks before starting room
+        if(GrabThatScript.ReturnRoom() != "")
+        {
+           
+
+            Debug.Log("GameType " + scriptFinder.returnGameType());
+
+            //get the gametype we are in
+            GameType.GetComponentInChildren<Text>().text = "Game Type: " + scriptFinder.returnGameType();
+            //wait for the lobby to load
+            StartCoroutine(Order());
+            scriptFinder.SetInRoomTrue();
+
+        }
+        else
+        {
+            GUI.color = new Color(1f, 1f, 1f, Mathf.Sin(Time.realtimeSinceStartup * 4f) * 0.4f + 0.6f);
+
+            GameType.GetComponentInChildren<Text>().text = "Game Type: " + scriptFinder.returnGameType();
+            NumerOfPlayersInRoom.GetComponentInChildren<Text>().text = "Number of Players: Error";
+            RoomWeAreIn.GetComponentInChildren<Text>().text = "Shuttle Name: Failed to Join Shuttle/Room";
+            PlayerName.GetComponentInChildren<Text>().text = "Logged in as: " + PhotonNetwork.player.name;
+
+        }
+
+      
+
+
+        
+
+
+      
+
+        
+    }
+
+	
+	// Update is called once per frame
+	void Update () 
+    {
+
+        //Debug.Log("FinalLauncher is set to " + finalLauncher);
+
+        //update lobby count
+        if (PhotonNetwork.room != null)
+        {
+            NumerOfPlayersInRoom.GetComponentInChildren<Text>().text = "Number of Players: " + PhotonNetwork.room.playerCount;
+        }
+
+        if (playerlist != null)
+        {
+            //Debug.Log("Playerlist is " + playerlist.Length);
+
+            if (finalLauncher == playerlist.Length)
+            {
+                MasterLaunch.gameObject.SetActive(true);
+            }
+        }
+       
+
+  
+	}
+    IEnumerator CheckStatus()
+    {
+        yield return new WaitForSeconds(3.0f);
+
+        if (scriptFinder != null)
+        {
+            if (scriptFinder.inRoom == true)
+            {
+                if (!PhotonNetwork.inRoom)
+                {
+                    if (butt != null)
+                    {
+                        if (butt.GetComponentInChildren<Text>().text == "Cancel")
+                        {
+                            butt.onClick.Invoke();
+
+                        }
+                    }
+                }
+            }
+        }
+
+
+    }
+
+    ///wait for user to join lobby then run the function
+    IEnumerator Order()
+    {
+
+        yield return new WaitForSeconds(5.0f);
+
+        Debug.Log("Master Client is " + PhotonNetwork.isMasterClient);
+        Debug.Log("Master Client name is " + PhotonNetwork.masterClient);
+        
+
+        //make buttons visible or not
+        if (PhotonNetwork.isMasterClient)
+        {
+            MasterLaunch.gameObject.SetActive(true);
+            ImReady.gameObject.SetActive(false);
+           
+            PhotonNetwork.player.SetCustomProperties(new ExitGames.Client.Photon.Hashtable()
+            {      
+            {"Ready", true}
+            });
+
+        }
+        else
+        {
+            MasterLaunch.gameObject.SetActive(false);
+            ImReady.gameObject.SetActive(true);
+        }
+
+        //set player name in room and check if it conflicts with others -> if so, then change
+        setName();
+
+        ///check room we are in       
+        if (PhotonNetwork.room != null)
+        {
+            RoomWeAreIn.GetComponentInChildren<Text>().text = "Shuttle Name: " + PhotonNetwork.room.name;
+            NumerOfPlayersInRoom.GetComponentInChildren<Text>().text = "Number of Players: " + PhotonNetwork.room.playerCount;
+            PlayerName.GetComponentInChildren<Text>().text = "Logged in as: " + PhotonNetwork.player.name;
+            
+        }
+        else
+        {   //give the network time to grab the room
+            RoomWeAreIn.GetComponentInChildren<Text>().text = "Shuttle Name: Generating...";
+        }
+    }
+
+    //sets the name of player in room and handles all conflicts
+    public void setName()
+    {   
+        //algo breakdown->
+        //set username when going into the room
+        //integer hitlist determines if there is more than one hit against the same name
+        //if so -> generate random number 
+        //to string that bitch
+        //and set the new username (original + random #) in menumanager object, and photo username as well :)
+
+        PhotonNetwork.player.name = scriptFinder.returnUserName();
+        playerlist = PhotonNetwork.playerList;
+        int hitlist = 0;
+
+        Debug.Log("Size is " + playerlist.Length);
+        if(playerlist.Length > 0)
+        {
+        for (int i = 0; i < playerlist.Length; i++)
+        {
+        
+            if(PhotonNetwork.player.name == playerlist[i].name)
+            {
+              
+                hitlist++;
+            }
+
+       
+        }
+
+        }
+
+
+        if(hitlist >= 2)
+        {
+            string name = scriptFinder.returnUserName();
+            int rndvlue = Random.Range(10, 50);
+            scriptFinder.setUsername(name + rndvlue.ToString());
+            Debug.Log("New Name is " + (name + rndvlue.ToString()));
+            PhotonNetwork.player.name = scriptFinder.returnUserName();
+            Debug.Log("Changed the Name");
+        }
+
+  
+    }
+
+    
+    /// leave room
+    public void LeaveRoom()
+    {
+        if (PhotonNetwork.inRoom)
+        {
+            PhotonNetwork.LeaveRoom();
+            scriptFinder.SetInRoomFalse();
+        }
+
+        scriptFinder.SetInRoomFalse();
+
+    }
+
+    //ready for shuttle launch each user hits the im ready button
+    public void EndlessFighterReady()
+    {
+
+        PhotonNetwork.player.SetCustomProperties(new ExitGames.Client.Photon.Hashtable()
+        {
+            
+            {"Ready", true}
+        
+        });
+
+        
+
+    }
+
+    /// LAUNCH LEVEL
+    public void MasterClientLaunch()
+    {
+
+        playerlist = PhotonNetwork.playerList;
+        Debug.Log("FinalLauncher is set to " + finalLauncher);
+
+        if (playerlist.Length > 0)
+        {
+            for (int i = 0; i < playerlist.Length; i++)
+            {
+                if ((bool)playerlist[i].customProperties["Ready"] == true)
+                {
+                    finalLauncher++;
+                }
+                
+
+
+            }
+        }
+
+
+        if(finalLauncher == playerlist.Length)
+        {
+            //DO COUNTDOWN AND LAUNCH
+
+            Debug.Log("FUCKING LAUNCH IT BEBEB");
+
+        }
+        else
+        {
+            finalLauncher = 0;
+            Debug.Log("Not Launching");
+        }
+
+
+
+
+
+        
+    }
+
+
+    //ready for shuttle launch no ready
+    public void EndlessFighterNotReady()
+    {
+
+        PhotonNetwork.player.SetCustomProperties(new ExitGames.Client.Photon.Hashtable()
+        {
+            
+            {"Ready", false}
+        
+        });
+
+      
+
+    }
+
+    
+ 
+
+
+}
