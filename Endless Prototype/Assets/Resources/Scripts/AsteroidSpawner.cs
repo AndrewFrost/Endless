@@ -5,7 +5,7 @@ public class AsteroidSpawner : MonoBehaviour {
 
     public GameObject Asteroid;
 
-    float maxSpawnRateinSeconds = 10f;
+    public float maxSpawnRateinSeconds = 10f;
 
 	// Use this for initialization
 	void Start () {

@@ -3,11 +3,12 @@ using System.Collections;
 
 public class AsteroidController : MonoBehaviour {
 
-    float speed;  //for asteroid speed
+    public float maxspeed;  //for asteroid speed
+    public float minspeed;
 
 	// Use this for initialization
 	void Start () {
-        speed = 2f; //set speed
+
 	}
 	
 	// Update is called once per frame
@@ -16,7 +17,7 @@ public class AsteroidController : MonoBehaviour {
         Vector2 position = transform.position;
 
         //compute the asteroid position
-        position = new Vector2(position.x - speed * Time.deltaTime, position.y);
+        position = new Vector2(position.x - Random.Range(minspeed, maxspeed) * Time.deltaTime, position.y);
 
         //update asteroid position
         transform.position = position;
