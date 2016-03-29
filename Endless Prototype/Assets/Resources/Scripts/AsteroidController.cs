@@ -5,6 +5,8 @@ public class AsteroidController : MonoBehaviour {
 
     public float maxspeed;  //for asteroid speed
     public float minspeed;
+	public float minimum_Angle;
+	public float maximum_Angle;	
 
 	// Use this for initialization
 	void Start () {
@@ -14,16 +16,16 @@ public class AsteroidController : MonoBehaviour {
 	// Update is called once per frame
 	void Update () {
         //get the asteroid position
-        Vector2 position = transform.position;
-
+//        Vector2 position = transform.position;
+			
         //compute the asteroid position
-        position = new Vector2(position.x - Random.Range(minspeed, maxspeed) * Time.deltaTime, position.y);
+//        position = new Vector2(position.x - Random.Range(minspeed, maxspeed) * Time.deltaTime, position.y);
 
         //update asteroid position
-        transform.position = position;
+//        transform.position = position;
 
         //this is the bottom-left point of the screen
-        Vector2 min = new Vector2(-20, 0);
+        Vector2 min = new Vector2(-2000, 0);
 
         //if the asteroid goes outside the map then destroy it
         if(transform.position.x < min.x)

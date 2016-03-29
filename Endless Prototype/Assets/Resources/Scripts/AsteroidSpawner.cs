@@ -23,14 +23,16 @@ public class AsteroidSpawner : MonoBehaviour {
     void SpawnAsteroid()
     {
         //Vector2 min = Camera.main.ViewportToWorldPoint ( new Vector2 (0, 0));
-        Vector2 min = new Vector2(20, -10);
+        Vector2 min = new Vector2(2000, -1000);
         //Vector2 max = Camera.main.ViewportToWorldPoint ( new Vector2 (1, 1));
-        Vector2 max = new Vector2(20, 10);
-
+        Vector2 max = new Vector2(2000, 1000);
+	
 
         //instantiate asteroid
         GameObject anAsteroid = (GameObject)Instantiate(Asteroid);
         anAsteroid.transform.position = new Vector2(max.x, Random.Range(min.y, max.y));
+		anAsteroid.GetComponent<Dynamic_Object>().initial_Angular_Velocity = Random.Range(anAsteroid.GetComponent<AsteroidController>().minimum_Angle, anAsteroid.GetComponent<AsteroidController>().maximum_Angle);
+		anAsteroid.GetComponent<Dynamic_Object>().initial_Velocity.x = Random.Range(anAsteroid.GetComponent<AsteroidController>().minspeed, anAsteroid.GetComponent<AsteroidController>().maxspeed);
 
         //when to spaen next asteroid
         spawnNextAsteroid();

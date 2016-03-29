@@ -116,14 +116,16 @@
      <Compile Include="Assets\Photon Unity Networking\UtilityScripts\SmoothSyncMovement.cs" />
      <Compile Include="Assets\Photon Unity Networking\UtilityScripts\SupportLogger.cs" />
      <Compile Include="Assets\Photon Unity Networking\UtilityScripts\TimeKeeper.cs" />
+     <Compile Include="Assets\Resources\Scripts\AsteroidController.cs" />
+     <Compile Include="Assets\Resources\Scripts\AsteroidSpawner.cs" />
      <Compile Include="Assets\Resources\Scripts\Destroy_After_Time.cs" />
      <Compile Include="Assets\Resources\Scripts\Dynamic_Object.cs" />
-     <Compile Include="Assets\Resources\Scripts\GameController.cs" />
      <Compile Include="Assets\Resources\Scripts\Gravity.cs" />
      <Compile Include="Assets\Resources\Scripts\Health_Statistics.cs" />
      <Compile Include="Assets\Resources\Scripts\Projectile.cs" />
      <Compile Include="Assets\Resources\Scripts\RandomRotator.cs" />
      <Compile Include="Assets\Resources\Scripts\Rotate.cs" />
+     <Compile Include="Assets\Resources\Scripts\Scene_Manager.cs" />
      <Compile Include="Assets\Resources\Scripts\Ship_Controls.cs" />
      <Compile Include="Assets\Resources\Scripts\Ship_Generator.cs" />
      <Compile Include="Assets\Tiled2Unity\Scripts\Runtime\ImportBehaviour.cs" />
