@@ -57,6 +57,7 @@
      <Compile Include="Assets\Menu Assets\MenuScripts\ModeClicked.cs" />
      <Compile Include="Assets\Menu Assets\MenuScripts\PreGameLobbyScript.cs" />
      <Compile Include="Assets\Menu Assets\MenuScripts\Utility.cs" />
+     <Compile Include="Assets\Particles\ParticlesOnOff.cs" />
      <Compile Include="Assets\Photon Unity Networking\Plugins\PhotonNetwork\CustomTypes.cs" />
      <Compile Include="Assets\Photon Unity Networking\Plugins\PhotonNetwork\Enums.cs" />
      <Compile Include="Assets\Photon Unity Networking\Plugins\PhotonNetwork\Extensions.cs" />
