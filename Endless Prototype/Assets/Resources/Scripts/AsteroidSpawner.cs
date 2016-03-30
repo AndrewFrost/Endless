@@ -20,17 +20,22 @@ public class AsteroidSpawner : MonoBehaviour {
 	
 	}
 
+	public Vector2 location = new Vector2 (2000, -400);
+	public Vector2 min = new Vector2(-50, -100);
+	//Vector2 max = Camera.main.ViewportToWorldPoint ( new Vector2 (1, 1));
+	public Vector2 max = new Vector2(50, 100);
     void SpawnAsteroid()
     {
         //Vector2 min = Camera.main.ViewportToWorldPoint ( new Vector2 (0, 0));
-        Vector2 min = new Vector2(2000, -100);
-        //Vector2 max = Camera.main.ViewportToWorldPoint ( new Vector2 (1, 1));
-        Vector2 max = new Vector2(3000, 100);
-	
+        
 
-        //instantiate asteroid
+	
+		//public void Translate(float x, float y, float z, Space relativeTo = Space.Self);
+        
+		//instantiate asteroid
         GameObject anAsteroid = (GameObject)Instantiate(Asteroid);
-		anAsteroid.transform.position = new Vector2(Random.Range(min.x, max.x), Random.Range(min.y, max.y));
+		anAsteroid.transform.position = new Vector2(location.x + Random.Range(min.x, max.x), location.y + Random.Range(min.y, max.y));
+		//anAsteroid.transform.Translate(Random.Range(min.x, max.x), Random.Range(min.y, max.y), 0, Space.Self);
 		anAsteroid.GetComponent<Dynamic_Object>().initial_Angular_Velocity = Random.Range(anAsteroid.GetComponent<AsteroidController>().minimum_Angle, anAsteroid.GetComponent<AsteroidController>().maximum_Angle);
 		anAsteroid.GetComponent<Dynamic_Object>().initial_Velocity.x = Random.Range(anAsteroid.GetComponent<AsteroidController>().minspeed, anAsteroid.GetComponent<AsteroidController>().maxspeed);
 

@@ -25,12 +25,15 @@ public class AsteroidController : MonoBehaviour {
 //        transform.position = position;
 
         //this is the bottom-left point of the screen
-        Vector2 min = new Vector2(-2000, 0);
+        Vector2 min = new Vector2(-500, 0);
 
         //if the asteroid goes outside the map then destroy it
-        if(transform.position.x < min.x)
+        
+		if(transform.position.x < min.x)
         {
             Destroy(gameObject);
         }
+
 	}
+
 }
