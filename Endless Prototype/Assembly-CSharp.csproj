@@ -57,7 +57,6 @@
      <Compile Include="Assets\Menu Assets\MenuScripts\ModeClicked.cs" />
      <Compile Include="Assets\Menu Assets\MenuScripts\PreGameLobbyScript.cs" />
      <Compile Include="Assets\Menu Assets\MenuScripts\Utility.cs" />
-     <Compile Include="Assets\Particles\ParticlesOnOff.cs" />
      <Compile Include="Assets\Photon Unity Networking\Plugins\PhotonNetwork\CustomTypes.cs" />
      <Compile Include="Assets\Photon Unity Networking\Plugins\PhotonNetwork\Enums.cs" />
      <Compile Include="Assets\Photon Unity Networking\Plugins\PhotonNetwork\Extensions.cs" />
@@ -117,6 +116,7 @@
      <Compile Include="Assets\Photon Unity Networking\UtilityScripts\SmoothSyncMovement.cs" />
      <Compile Include="Assets\Photon Unity Networking\UtilityScripts\SupportLogger.cs" />
      <Compile Include="Assets\Photon Unity Networking\UtilityScripts\TimeKeeper.cs" />
+     <Compile Include="Assets\Resources\Particles\Scripted\ParticlesOnOff.cs" />
      <Compile Include="Assets\Resources\Scripts\AsteroidController.cs" />
      <Compile Include="Assets\Resources\Scripts\AsteroidSpawner.cs" />
      <Compile Include="Assets\Resources\Scripts\Destroy_After_Time.cs" />
