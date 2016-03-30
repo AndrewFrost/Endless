@@ -89,7 +89,7 @@ public class Ship_Controls : MonoBehaviour
 
 	private Health_Statistics health_Statistics;
 
-	private ParticleSystem[] primary_Projectile_Particle_Systems;
+	public ParticleSystem[] primary_Projectile_Particle_Systems;
 	private ParticleSystem.EmissionModule[] primary_Projectile_Emissions;
 	private AudioSource[] primary_Projectile_Audio_Sources;
 
