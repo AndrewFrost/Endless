@@ -57,10 +57,7 @@ public class Health_Statistics : MonoBehaviour
                 float hull_Damage_Suffered;
                 hull_Damage_Suffered = projectile.damage;
                 this.hull_Integrity = this.hull_Integrity - (hull_Damage_Suffered - hull_Damage_Suffered * hull_Damage_Resistance);
-            }
-            if (this.hull_Integrity <= 0)
-            {
-                if (this.is_Alive == true)
+
                 {
                     this.is_Alive = false;
                     //	this.time_Of_Last_Death = Time.fixedTime;

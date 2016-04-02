@@ -4,7 +4,7 @@ using System.Collections;
 public class AsteroidSpawner : MonoBehaviour {
 
     public GameObject Asteroid;
-
+	public int maxSpawnCount;
     public float maxSpawnRateinSeconds = 10f;
 
 	// Use this for initialization
@@ -29,18 +29,20 @@ public class AsteroidSpawner : MonoBehaviour {
         //Vector2 min = Camera.main.ViewportToWorldPoint ( new Vector2 (0, 0));
         
 
-	
+
 		//public void Translate(float x, float y, float z, Space relativeTo = Space.Self);
         
+	
 		//instantiate asteroid
-        GameObject anAsteroid = (GameObject)Instantiate(Asteroid);
-		anAsteroid.transform.position = new Vector2(location.x + Random.Range(min.x, max.x), location.y + Random.Range(min.y, max.y));
+		GameObject anAsteroid = (GameObject)Instantiate (Asteroid);
+		anAsteroid.transform.position = new Vector2 (location.x + Random.Range (min.x, max.x), location.y + Random.Range (min.y, max.y));
 		//anAsteroid.transform.Translate(Random.Range(min.x, max.x), Random.Range(min.y, max.y), 0, Space.Self);
-		anAsteroid.GetComponent<Dynamic_Object>().initial_Angular_Velocity = Random.Range(anAsteroid.GetComponent<AsteroidController>().minimum_Angle, anAsteroid.GetComponent<AsteroidController>().maximum_Angle);
-		anAsteroid.GetComponent<Dynamic_Object>().initial_Velocity.x = Random.Range(anAsteroid.GetComponent<AsteroidController>().minspeed, anAsteroid.GetComponent<AsteroidController>().maxspeed);
+		anAsteroid.GetComponent<Dynamic_Object> ().initial_Angular_Velocity = Random.Range (anAsteroid.GetComponent<AsteroidController> ().minimum_Angle, anAsteroid.GetComponent<AsteroidController> ().maximum_Angle);
+		anAsteroid.GetComponent<Dynamic_Object> ().initial_Velocity.x = Random.Range (anAsteroid.GetComponent<AsteroidController> ().minspeed, anAsteroid.GetComponent<AsteroidController> ().maxspeed);
 
-        //when to spaen next asteroid
-        spawnNextAsteroid();
+		//when to spaen next asteroid
+		spawnNextAsteroid ();
+
     }
 
     void spawnNextAsteroid()
