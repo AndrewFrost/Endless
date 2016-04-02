@@ -10,11 +10,11 @@ public class ParticlesOnOff : MonoBehaviour {
 	public ParticleSystem shieldLvl1, shieldLvl2, shieldLvl3, shieldLvl4;
 
 	public ParticleSystem DamageBurst1, DamageBurst2, DamageBurst3;
-	//Damage Burst has varied intensities depending on how long it plays.
-	//At 0.0 500 particles 0.15 1k particles 0.30 2k particles
-	//Each teir is used together for different severities of hit.
+    //Damage Burst has varied intensities depending on how long it plays.
+    //At 0.0 500 particles 0.15 1k particles 0.30 2k particles
+    //Each teir is used together for different severities of hit.
 
-	float shieldPercentage;
+    public Shield_Statistics shieldStats;
 
 	public void Start(){
 		
@@ -22,6 +22,7 @@ public class ParticlesOnOff : MonoBehaviour {
 
 	public void Update()
 	{
+        shieldStats = (Shield_Statistics)GetComponent("Shield_Statistics");
 
 		print (Time.deltaTime*10);
 
@@ -30,27 +31,17 @@ public class ParticlesOnOff : MonoBehaviour {
 			letPlay = !letPlay;
 		}
 
-		if(letPlay)
-		{
-			if (shieldPercentage < 100)
-				shieldPercentage = shieldPercentage + Time.deltaTime * 3;
-			else {
-				shieldPercentage = 100;
-			}
-		}else{
-			if(shieldPercentage > 0)
-				shieldPercentage = shieldPercentage - Time.deltaTime * 3;
-			if (shieldPercentage < 0)
-				shieldPercentage = 0;
-		}
+        float shieldPercentage = (float)shieldStats.shield_Strength / (float)shieldStats.maximum_Shield_Strength * 100.0f;
 
-		sheilds (shieldPercentage);
+
+		shields (shieldPercentage);
 	}
 
-	public void sheilds(float precentage)
+	public void shields(float precentage)
 	{
 		int level = 0;
-		print (precentage);
+        
+        print (precentage);
 
 		float delay = 0;
 		if (precentage < 33) {
