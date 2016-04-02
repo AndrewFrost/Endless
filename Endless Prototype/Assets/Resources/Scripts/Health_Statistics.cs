@@ -112,7 +112,7 @@ public class Health_Statistics : MonoBehaviour
 						{
 							collision.gameObject.GetComponentInChildren<Camera>().transform.parent = null;
 						}
-						/*GameObject dying_Ship = (GameObject)*/Object.Instantiate(Resources.Load("Explosion"), collision.gameObject.transform.position, collision.gameObject.transform.rotation);
+						/*GameObject dying_Ship = (GameObject)*/Object.Instantiate(Resources.Load("Smoke 1"), collision.gameObject.transform.position, collision.gameObject.transform.rotation);
 						if(this.respawn_On_Death == true)
 						{
 							Ship_Generator ship_Generator = ((GameObject)Object.Instantiate(Resources.Load("Ship Generator"), Ship_Controls.zero_Vector3, Ship_Controls.zero_Quaternion)).GetComponent<Ship_Generator>();
