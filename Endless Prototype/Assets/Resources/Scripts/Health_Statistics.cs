@@ -49,6 +49,29 @@ public class Health_Statistics : MonoBehaviour
                 }
 
                 this.hull_Integrity = this.hull_Integrity - relative_Velocity_Magnitude * inverse_Relative_Mass;
+
+                if (this.hull_Integrity <= 0)
+                {
+                    if (this.is_Alive == true)
+                    {
+                        this.is_Alive = false;
+                        if (this.gameObject.GetComponentInChildren<Camera>() != null)
+                        {
+                            this.gameObject.GetComponentInChildren<Camera>().transform.parent = null;
+                        }
+                        /*GameObject dying_Ship = (GameObject)*/
+                        Object.Instantiate(Resources.Load("Explosion 1"), this.transform.position, this.transform.rotation);
+                        if (this.respawn_On_Death == true)
+                        {
+                            Ship_Generator ship_Generator = ((GameObject)Object.Instantiate(Resources.Load("Ship Generator"), Ship_Controls.zero_Vector3, Ship_Controls.zero_Quaternion)).GetComponent<Ship_Generator>();
+                            ship_Generator.ship_To_Instantiate = this.derived_From_Prefab;
+                            ship_Generator.time_To_Generate_Ship = Time.fixedTime + this.respawn_Delay;
+                            ship_Generator.owner = this.owner;
+                            ship_Generator.owner_Camera = this.GetComponent<Ship_Controls>().player_Camera;
+                        }
+                        Object.Destroy(this.gameObject);
+                    }
+                }
             }
             else
             {
@@ -58,6 +81,7 @@ public class Health_Statistics : MonoBehaviour
                 hull_Damage_Suffered = projectile.damage;
                 this.hull_Integrity = this.hull_Integrity - (hull_Damage_Suffered - hull_Damage_Suffered * hull_Damage_Resistance);
 
+                if(this.hull_Integrity <= 0)
                 {
                     this.is_Alive = false;
                     //	this.time_Of_Last_Death = Time.fixedTime;
