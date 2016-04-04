@@ -39,23 +39,24 @@ public class ParticlesOnOff : MonoBehaviour {
 
 	public void damageCheck()
 	{
-		//print ("Damage Check");
+		
 		if ((shieldPercentage + 5) < shieldPercentageLast) {
 			print ("Major Damage 1!");
-			if (DamageBurst1.isStopped)
-				DamageBurst1.Play ();
+			/*if (DamageBurst1.isStopped)
+				DamageBurst1.Play ();*/
+				
 			
 		}
 		if ((shieldPercentage + 10) < shieldPercentageLast) {
 			print ("Major Damage2!");
-			if (DamageBurst2.isStopped)
-				DamageBurst2.Play ();
+			/*if (DamageBurst2.isStopped)
+				DamageBurst2.Play ();*/
 
 		}
 		if ((shieldPercentage + 15) < shieldPercentageLast) {
 			print ("Major Damage3!");
-			if (DamageBurst3.isStopped)
-				DamageBurst3.Play ();
+			/*if (DamageBurst3.isStopped)
+				DamageBurst3.Play ();*/
 
 		}
 
@@ -92,38 +93,18 @@ public class ParticlesOnOff : MonoBehaviour {
 		if (precentage < 25 && precentage >= 10) {
 			level = 1;
 		}
-		/*if(precentage < 27 && precentage >= 25){
-			//Shield Burst
-			if (DamageBurst1.isStopped)
-				DamageBurst1.Play ();
-		}*/
 		if (precentage < 50 && precentage >= 25) {
 			level = 2;
 		}
-		/*if (precentage < 52 && precentage >= 50) {
-			//Shield Burst
-			if (DamageBurst2.isStopped)
-				DamageBurst2.Play ();
-		}*/
-		if (precentage < 75 && precentage >= 52) {
+		if (precentage < 75 && precentage >= 50) {
 			level = 3;
 		}
-		/*if (precentage < 77 && precentage > 75) {
-			//Shield Burst
-			if (DamageBurst3.isStopped)
-				DamageBurst3.Play ();
-		}*/
 		if (precentage <= 100 && precentage >= 75) {
 			level = 4;
 		}
 
 		displayShields (level);
 
-	}
-
-	public void shieldBurst()
-	{
-		
 	}
 
 	public void rechargerSpeed(float delay, float precentage)
@@ -155,7 +136,6 @@ public class ParticlesOnOff : MonoBehaviour {
 		case 1:
 			if (shieldLvl1.isStopped)
 				shieldLvl1.Play ();
-
 			if(shieldLvl2.isPlaying)
 				shieldLvl2.Stop ();
 			if(shieldLvl3.isPlaying)
@@ -168,7 +148,6 @@ public class ParticlesOnOff : MonoBehaviour {
 				shieldLvl1.Play ();
 			if (shieldLvl2.isStopped)
 				shieldLvl2.Play ();
-			
 			if(shieldLvl3.isPlaying)
 				shieldLvl3.Stop ();
 			if(shieldLvl4.isPlaying)
@@ -181,7 +160,6 @@ public class ParticlesOnOff : MonoBehaviour {
 				shieldLvl2.Play ();
 			if (shieldLvl3.isStopped)
 				shieldLvl3.Play ();
-
 			if(shieldLvl4.isPlaying)
 				shieldLvl4.Stop ();
 			break;
