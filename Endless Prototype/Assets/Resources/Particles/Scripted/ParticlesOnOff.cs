@@ -16,7 +16,11 @@ public class ParticlesOnOff : MonoBehaviour {
 
     public Shield_Statistics shieldStats;
 
+	float shieldPercentageLast;
+	float shieldPercentage;
+
 	public void Start(){
+		
 		
 	}
 
@@ -24,17 +28,39 @@ public class ParticlesOnOff : MonoBehaviour {
 	{
         shieldStats = (Shield_Statistics)GetComponent("Shield_Statistics");
 
-		print (Time.deltaTime*10);
+        shieldPercentage = (float)shieldStats.shield_Strength / (float)shieldStats.maximum_Shield_Strength * 100.0f;
 
-		if(Input.GetKeyDown(KeyCode.P))
-		{
-			letPlay = !letPlay;
-		}
 
-        float shieldPercentage = (float)shieldStats.shield_Strength / (float)shieldStats.maximum_Shield_Strength * 100.0f;
+		InvokeRepeating ("damageCheck", .2f, 1f);
 
 
 		shields (shieldPercentage);
+	}
+
+	public void damageCheck()
+	{
+		//print ("Damage Check");
+		if ((shieldPercentage + 5) < shieldPercentageLast) {
+			print ("Major Damage 1!");
+			if (DamageBurst1.isStopped)
+				DamageBurst1.Play ();
+			
+		}
+		if ((shieldPercentage + 10) < shieldPercentageLast) {
+			print ("Major Damage2!");
+			if (DamageBurst2.isStopped)
+				DamageBurst2.Play ();
+
+		}
+		if ((shieldPercentage + 15) < shieldPercentageLast) {
+			print ("Major Damage3!");
+			if (DamageBurst3.isStopped)
+				DamageBurst3.Play ();
+
+		}
+
+
+		shieldPercentageLast = shieldPercentage;
 	}
 
 	public void shields(float precentage)
@@ -63,31 +89,31 @@ public class ParticlesOnOff : MonoBehaviour {
 		if (precentage < 10 && precentage > 0) {
 			level = 0;
 		}
-		if (precentage < 25 && precentage >= 11) {
+		if (precentage < 25 && precentage >= 10) {
 			level = 1;
 		}
-		if(precentage < 27 && precentage >= 25){
+		/*if(precentage < 27 && precentage >= 25){
 			//Shield Burst
 			if (DamageBurst1.isStopped)
 				DamageBurst1.Play ();
-		}
-		if (precentage < 50 && precentage >= 27) {
+		}*/
+		if (precentage < 50 && precentage >= 25) {
 			level = 2;
 		}
-		if (precentage < 52 && precentage >= 50) {
+		/*if (precentage < 52 && precentage >= 50) {
 			//Shield Burst
 			if (DamageBurst2.isStopped)
 				DamageBurst2.Play ();
-		}
+		}*/
 		if (precentage < 75 && precentage >= 52) {
 			level = 3;
 		}
-		if (precentage < 77 && precentage > 75) {
+		/*if (precentage < 77 && precentage > 75) {
 			//Shield Burst
 			if (DamageBurst3.isStopped)
 				DamageBurst3.Play ();
-		}
-		if (precentage < 101 && precentage >= 77) {
+		}*/
+		if (precentage <= 100 && precentage >= 75) {
 			level = 4;
 		}
 
