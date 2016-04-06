@@ -117,6 +117,7 @@
      <Compile Include="Assets\Photon Unity Networking\UtilityScripts\SmoothSyncMovement.cs" />
      <Compile Include="Assets\Photon Unity Networking\UtilityScripts\SupportLogger.cs" />
      <Compile Include="Assets\Photon Unity Networking\UtilityScripts\TimeKeeper.cs" />
+     <Compile Include="Assets\Resources\Particles\FlowFlux.cs" />
      <Compile Include="Assets\Resources\Particles\Scripted\ParticlesOnOff.cs" />
      <Compile Include="Assets\Resources\Particles\Scripted\Shield_Statistics.cs" />
      <Compile Include="Assets\Resources\Scripts\AsteroidController.cs" />
