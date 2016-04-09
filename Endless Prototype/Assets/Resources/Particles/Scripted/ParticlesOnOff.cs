@@ -68,7 +68,7 @@ public class ParticlesOnOff : MonoBehaviour {
 	{
 		int level = 0;
         
-        print (precentage);
+        //print (precentage);
 
 		float delay = 0;
 		if (precentage < 33) {
