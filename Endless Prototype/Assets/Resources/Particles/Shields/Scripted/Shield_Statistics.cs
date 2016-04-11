@@ -19,6 +19,10 @@ public class Shield_Statistics : MonoBehaviour {
     public GameObject[] on_Shield_Depleted_Effects;
     public GameObject[] on_Shield_Beginning_Regeneration_Effects;
 
+    [Header("Time handlers")]
+    public float shield_Regeneration_Delay;
+    private float shield_Last_Collision_Time;
+
     public bool regenActive = true;
 
     private void FixedUpdate()
@@ -27,10 +31,18 @@ public class Shield_Statistics : MonoBehaviour {
         {
             this.shield_Strength = Mathf.Min(this.shield_Strength + this.shield_Regeneration_Rate * Time.fixedDeltaTime, this.maximum_Shield_Strength);
         }
+        else if (!regenActive)
+        {
+            if (shield_Last_Collision_Time + shield_Regeneration_Delay >= Time.fixedTime)
+            {
+                regenActive = true;
+            }
+        }
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        shield_Last_Collision_Time = Time.fixedTime;
         regenActive = false;
         if (collision.gameObject.tag != "Bullet" && collision.gameObject.tag != "Plasma" && collision.gameObject.tag != "Explosive")
         {

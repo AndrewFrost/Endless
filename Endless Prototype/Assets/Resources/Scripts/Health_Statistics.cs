@@ -36,7 +36,7 @@ public class Health_Statistics : MonoBehaviour
         print("Shield Strength = " + shieldStats.shield_Strength);
         print("Hull Strength = " + this.hull_Integrity);
 
-        if (shieldStats.shield_Strength == 0)
+        if (shieldStats.shield_Strength == 0 || shieldStats == null)
         {
             if (collision.gameObject.tag != "Bullet" && collision.gameObject.tag != "Plasma" && collision.gameObject.tag != "Explosive")
             {
