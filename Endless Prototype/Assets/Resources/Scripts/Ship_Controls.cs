@@ -1,5 +1,15 @@
 ﻿using UnityEngine;
 
+//public enum Projectile_Distribution
+//{
+//	Pseudorandom,
+//	Iterative,
+//	skip_1 = 2,
+//	skip_2 = 3,
+//	skip_3 = 4,
+//	skip_4 = 5,
+//}
+
 [System.Serializable]
 public struct Projectile_Settings
 {
@@ -17,6 +27,8 @@ public struct Projectile_Settings
 	public float projectile_Duration;
 	[Tooltip("Whether or not to attach the created projectile to the ship's transform hierarchy and remove the RigidBody2D from the projectile after creation.")]
 	public bool projectile_Use_Ship_Transform;
+//	[Tooltip("The type of pattern that will be used to determine the location of projectiles produced from the corresponding fire action from the available projectile locations.")]
+//	public Projectile_Distribution projectile_Distribution;
 	[Tooltip("The areas where projectiles will be instantiated at along with any Particle Systems and Audio Sources that should be activated for each location's successful fire action.")]
 	public GameObject[] projectile_Locations_And_Effects;
 
@@ -118,6 +130,7 @@ public class Ship_Controls : MonoBehaviour
     [HideInInspector]
     public float maximum_Ship_Velocity_Squared;
 
+
     private void Awake()
     {
     }
@@ -125,6 +138,7 @@ public class Ship_Controls : MonoBehaviour
 	private void Start()
 	{
 		this.player_Camera.transform.parent = this.gameObject.transform;
+//		this.alive = true;
 		this.health_Statistics = this.GetComponent<Health_Statistics>();
 		this.rigid_Body_2D = this.GetComponent<Rigidbody2D>();
 
@@ -225,27 +239,12 @@ public class Ship_Controls : MonoBehaviour
 		this.maximum_Ship_Velocity_Squared = this.maximum_Ship_Velocity * this.maximum_Ship_Velocity;
 
 		this.health_Statistics.is_Alive = true;
-
-		if(PhotonNetwork.player == this.gameObject.GetComponent<PhotonView>().owner)
-		{
-			this.player_Controlled = true;
-//			this.health_Statistics.respawn_On_Death = true;
-		}
-		else
-		{
-			this.player_Controlled = false;
-//			this.health_Statistics.respawn_On_Death = false;
-			this.player_Camera.gameObject.SetActive(false);
-		}
 	}
 
 	//Used to allow ships to continue working after a script has been edited and to keep squared velocity in sync with velocity if changed in the editor
 	private void OnValidate()
 	{
-		if(this.gameObject.activeInHierarchy == true)
-		{
-			this.Start();
-		}
+		this.Start();
 	}
 
 	private void Update()
@@ -262,8 +261,8 @@ public class Ship_Controls : MonoBehaviour
 //				}
 //				else
 //				{
-	//				this.player_Camera.transform.position = this.transform.position + Ship_Controls.zero_Vector3;
-	//				this.player_Camera.transform.parent = null;
+					this.player_Camera.transform.position = this.transform.position + Ship_Controls.zero_Vector3;
+					this.player_Camera.transform.parent = null;
 //				}
 //			}
 			this.player_Camera.orthographicSize = Mathf.Clamp(this.player_Camera.orthographicSize + (Input.GetAxis("Zoom Out") > 0.001f ? this.player_Camera.orthographicSize * -0.05f : Input.GetAxis("Zoom In") > 0.001f? this.player_Camera.orthographicSize * 0.05f : 0), 20.0f, 500.0f);

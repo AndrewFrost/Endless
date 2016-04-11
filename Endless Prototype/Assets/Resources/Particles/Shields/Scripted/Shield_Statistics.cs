@@ -31,20 +31,24 @@ public class Shield_Statistics : MonoBehaviour {
         {
             this.shield_Strength = Mathf.Min(this.shield_Strength + this.shield_Regeneration_Rate * Time.fixedDeltaTime, this.maximum_Shield_Strength);
         }
+
         else if (!regenActive)
         {
             if (Time.fixedTime >= shield_Next_Collision_Time)
             {
-                print(shield_Next_Collision_Time);
-                print(Time.fixedTime);
+                //print(shield_Next_Collision_Time);
+                //print(Time.fixedTime);
                 regenActive = true;
             }
         }
+
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
+
         shield_Next_Collision_Time = Time.fixedTime + shield_Regeneration_Delay;
+
         regenActive = false;
         if (collision.gameObject.tag != "Bullet" && collision.gameObject.tag != "Plasma" && collision.gameObject.tag != "Explosive")
         {

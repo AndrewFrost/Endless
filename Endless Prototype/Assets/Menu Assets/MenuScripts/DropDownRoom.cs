@@ -36,8 +36,10 @@ public class DropDownRoom : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     {
         
         container = transform.FindChild("Container").GetComponent<RectTransform>();
-        isOpen = false;
+        isOpen = true;
         this.children = new System.Collections.Generic.List<DropdownChild>();
+
+        InvokeRepeating("CheckThemRooms", 2, 3.0f);
             
 	}
 	
@@ -47,21 +49,26 @@ public class DropDownRoom : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
             Vector3 scale = container.localScale;
             scale.y = Mathf.Lerp(scale.y, isOpen ? 1 : 0, Time.deltaTime * 12);
             container.localScale = scale;
+
+            
           
 	}
     //scroll over even grab the rooms
     public void OnPointerEnter(PointerEventData eventData)
     {
-        UpdateIt();
-        getRooms();
-        isOpen = true;
+        //getRooms();
+        //UpdateIt();
+        //isOpen = true;
+     
+
+        //InvokeRepeating("CheckThemRooms", 1, 3.0f);
         
     }
     ///scroll over event
     public void OnPointerExit(PointerEventData eventData)
     {
-        Clean();
-        isOpen = false;
+        //Clean();
+        //isOpen = false;
        
     }
     ///adds a childdropdown button as a room for user
@@ -84,7 +91,7 @@ public class DropDownRoom : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
        
         roomsList = PhotonNetwork.GetRoomList();
 
-        Debug.Log("roomslistcount is " + roomsList.Length);
+        //Debug.Log("roomslistcount is " + roomsList.Length);
 
             if (roomsList.Length > 0)
             {
@@ -116,6 +123,7 @@ public class DropDownRoom : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
                 {
                    
                     this.children.RemoveAt(z);
+                    
 
                 }
 
@@ -142,6 +150,18 @@ public class DropDownRoom : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         }
 
 
+    }
+    ///wait for user to join lobby then run the function
+    void CheckThemRooms()
+    {
+        
+        Clean();
+
+        UpdateIt();
+
+        getRooms();
+
+        
     }
 
 
@@ -262,6 +282,7 @@ public class DropdownChild
         grabscript = TextRoom.GetComponent<MatchMakingClicks>();
 
         grabscript.SetRoom(name);
+        grabscript.Selected = true;
         grabscript.RoomNameSelected.GetComponentInChildren<Text>().text = "Shuttle Name: " + name;
         grabscript.RoomPlayersSelected.GetComponentInChildren<Text>().text = "Players Currently in Shuttle: " + currentPlayers;
         grabscript.RoomMaxPlayersSelected.GetComponentInChildren<Text>().text = "Max Amount of Players: " + maxPlayers;

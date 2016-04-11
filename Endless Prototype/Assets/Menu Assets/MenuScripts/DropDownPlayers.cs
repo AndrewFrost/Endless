@@ -39,12 +39,16 @@ public class DropDownPlayers : MonoBehaviour, IPointerEnterHandler, IPointerExit
     {
 
         container = transform.FindChild("Container").GetComponent<RectTransform>();
-        isOpen = false;
+        isOpen = true;
         this.children = new System.Collections.Generic.List<DropDownPlayerChild>();
 
         //gamemanager
         GameMenuManager = GameObject.Find("GameMenuManager");
         scriptFinder = GameMenuManager.GetComponent<GameManager>();
+
+
+
+        InvokeRepeating("CheckThemPlayers", 2, 1.0f);
 
 
     
@@ -57,27 +61,23 @@ public class DropDownPlayers : MonoBehaviour, IPointerEnterHandler, IPointerExit
         Vector3 scale = container.localScale;
         scale.y = Mathf.Lerp(scale.y, isOpen ? 1 : 0, Time.deltaTime * 12);
         container.localScale = scale;
-        UpdateIt();
-
-    
-
-       
+          
     }
     //scroll over 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        DebugCheck();
-        GeneratePlayerList();
-        isOpen = true;
-        CheckDrop();
+        //DebugCheck();
+        //GeneratePlayerList();
+       // isOpen = true;
+       // CheckDrop();
 
     }
     ///scroll out
     public void OnPointerExit(PointerEventData eventData)
     {
-        Clean();
-        isOpen = false;
-        CheckDrop();
+      //  Clean();
+       // isOpen = false;
+        //CheckDrop();
 
     }
     //add children players to array list
@@ -86,13 +86,25 @@ public class DropDownPlayers : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
         playerlist = PhotonNetwork.playerList;
 
+        //Debug.Log("Player List count is " + playerlist.Length);
+
+
         if (playerlist.Length > 0)
         {
             for (int i = 0; i < playerlist.Length; i++)
             {
-                AddPlayer(playerlist[i].name);
+                if(playerlist[i].name != "")
+                {
+                    AddPlayer(playerlist[i].name);
+                    //Debug.Log("Children Created " + playerlist[i].name);
+
+                }
+                
             }
+
         }
+
+
 
 
     }
@@ -112,6 +124,7 @@ public class DropDownPlayers : MonoBehaviour, IPointerEnterHandler, IPointerExit
     //clears the drop down button room list
     public void Clean()
     {
+        //Debug.Log("Children count is " + children.Count);
 
         if (this.children != null)
         {
@@ -141,6 +154,7 @@ public class DropDownPlayers : MonoBehaviour, IPointerEnterHandler, IPointerExit
                 {
 
                     this.children.RemoveAt(z);
+                  
 
                 }
 
@@ -153,17 +167,33 @@ public class DropDownPlayers : MonoBehaviour, IPointerEnterHandler, IPointerExit
     }
     public void DebugCheck()
     {
-        playerlist = PhotonNetwork.playerList;
+       // playerlist = PhotonNetwork.playerList;
 
-        if (playerlist.Length > 0)
-        {
-            for (int i = 0; i < playerlist.Length; i++)
-            {
-                Debug.Log("Iteration " + i);
-                Debug.Log("Player Name: " + playerlist[i].name);
-                Debug.Log("Player ActorID " + playerlist[i].ID);
+       // if (playerlist.Length > 0)
+      //  {
+           // for (int i = 0; i < playerlist.Length; i++)
+           // {
+               // Debug.Log("Iteration " + i);
+               // Debug.Log("Player Name: " + playerlist[i].name);
+               // Debug.Log("Player ActorID " + playerlist[i].ID);
                 //Debug.Log("Player isready = " + playerlist[i].isReady);
                 
+
+            //}
+      //  }
+
+
+       // playerlist = PhotonNetwork.playerList;
+
+        if (children.Count > 0)
+        {
+            for (int i = 0; i < children.Count; i++)
+            {
+                //Debug.Log("Iteration " + i);
+                //Debug.Log("Player Name: " + children[i].returnPlayer());
+                //Debug.Log("Player ActorID " + playerlist[i].ID);
+                //Debug.Log("Player isready = " + playerlist[i].isReady);
+
 
             }
         }
@@ -195,6 +225,27 @@ public class DropDownPlayers : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
 
 
+    }
+    public void CheckThemPlayers()
+    {
+        
+        ///clean the list/ then update it with new players, check for players that have been kicked at iterations of 3 seconds
+        playerlist = PhotonNetwork.playerList;
+
+        if (playerlist.Length > 0)
+        {
+            Clean();
+
+            UpdateIt();
+
+            //Debug.Log("inside");
+            GeneratePlayerList();
+
+            ///this is being ran even before user clicks join room so it kicks player even before joining
+            CheckDrop();
+
+        }
+ 
     }
 
 
@@ -322,23 +373,26 @@ public class DropDownPlayerChild
         childText.color = Color.white;
 
 
-
-
-        for (int i = 0; i < playerlist.Length; i++)
+        if (playerlist.Length > 0)
         {
-            if (playerlist[i].name == this.player)
-            {
-                if ((bool)playerlist[i].customProperties["Ready"] == true)
-                {
-                    //Debug.Log("STUCK IN HERE");
-                    b.normalColor = Color.green;
-                    b.highlightedColor = Color.green;
-                    b.pressedColor = Color.green;
-                    childText.color = Color.red;
 
+            for (int i = 0; i < playerlist.Length; i++)
+            {
+                if (playerlist[i].name == this.player)
+                {
+                    if ((bool)playerlist[i].customProperties["Ready"] == true)
+                    {
+                        //Debug.Log("STUCK IN HERE");
+                        b.normalColor = Color.green;
+                        b.highlightedColor = Color.green;
+                        b.pressedColor = Color.green;
+                        childText.color = Color.red;
+
+                    }
                 }
+
             }
-            
+
         }
 
 

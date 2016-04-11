@@ -20,10 +20,7 @@ public class Health_Statistics : MonoBehaviour
 	public string derived_From_Prefab;	//Temporarily being used for ship respawning- ensure the string stored here refers to a valid prefabricated object. A menu for selecting your next ship will be used instead.
 	public bool respawn_On_Death;
 	public float respawn_Delay;
-	public string death_Explosion_Name;
-//	public string owner;
-//	[HideInInspector]
-//	public PhotonPlayer owner;
+	public string owner;
 
 	[HideInInspector]
 	public bool is_Alive = true;
@@ -35,14 +32,11 @@ public class Health_Statistics : MonoBehaviour
 	private void OnCollisionEnter2D(Collision2D collision)
 	{
         shieldStats = (Shield_Statistics)GetComponent("Shield_Statistics");
-		if(shieldStats != null)
-		{
-	        shieldStats.regenActive = false;
-//			print("Shield Strength = " + shieldStats.shield_Strength);
-		}
- //       print("Hull Strength = " + this.hull_Integrity);
+        shieldStats.regenActive = false;
+        print("Shield Strength = " + shieldStats.shield_Strength);
+        print("Hull Strength = " + this.hull_Integrity);
 
-        if (shieldStats == null || shieldStats.shield_Strength == 0)
+        if (shieldStats.shield_Strength == 0)
         {
             if (collision.gameObject.tag != "Bullet" && collision.gameObject.tag != "Plasma" && collision.gameObject.tag != "Explosive")
             {
@@ -55,31 +49,6 @@ public class Health_Statistics : MonoBehaviour
                 }
 
                 this.hull_Integrity = this.hull_Integrity - relative_Velocity_Magnitude * inverse_Relative_Mass;
-
-                if (this.hull_Integrity <= 0)
-                {
-                    if (this.is_Alive == true)
-                    {
-                        this.is_Alive = false;
-//                        if (this.gameObject.GetComponentInChildren<Camera>() != null)
-//                        {
-//                            this.gameObject.GetComponentInChildren<Camera>().transform.parent = null;
-//                        }
-						if(this.death_Explosion_Name != "")
-						{
-							Object.Instantiate(Resources.Load(this.death_Explosion_Name), this.transform.position, this.transform.rotation);
-						}
-                        if (this.respawn_On_Death == true && (PhotonNetwork.player == this.gameObject.GetComponent<PhotonView>().owner))// && PhotonNetwork.isMasterClient == true)
-                        {
-	                        Ship_Generator ship_Generator = ((GameObject)PhotonNetwork.Instantiate("Ship Generator", Ship_Controls.zero_Vector3, Ship_Controls.zero_Quaternion, 0)).GetComponent<Ship_Generator>();
-                            ship_Generator.ship_To_Instantiate = this.derived_From_Prefab;
-                            ship_Generator.time_To_Generate_Ship = Time.fixedTime + this.respawn_Delay;
-                            ship_Generator.GetComponent<PhotonView>().TransferOwnership(this.gameObject.GetComponent<PhotonView>().owner);
-//                            ship_Generator.owner_Camera = this.GetComponent<Ship_Controls>().player_Camera;
-                        }
-                        PhotonNetwork.Destroy(this.gameObject);
-                    }
-                }
             }
             else
             {
@@ -89,26 +58,24 @@ public class Health_Statistics : MonoBehaviour
                 hull_Damage_Suffered = projectile.damage;
                 this.hull_Integrity = this.hull_Integrity - (hull_Damage_Suffered - hull_Damage_Suffered * hull_Damage_Resistance);
 
-                if(this.hull_Integrity <= 0)
                 {
                     this.is_Alive = false;
-//                    if (collision.gameObject.GetComponentInChildren<Camera>() != null)
-//                    {
-//                        collision.gameObject.GetComponentInChildren<Camera>().transform.parent = null;
-//                    }
-					if(this.death_Explosion_Name != "")
-					{
-						Object.Instantiate(Resources.Load(this.death_Explosion_Name), collision.gameObject.transform.position, collision.gameObject.transform.rotation);
-					}
-                    if (this.respawn_On_Death == true && (PhotonNetwork.player == this.gameObject.GetComponent<PhotonView>().owner))
+                    //	this.time_Of_Last_Death = Time.fixedTime;
+                    if (collision.gameObject.GetComponentInChildren<Camera>() != null)
                     {
-                        Ship_Generator ship_Generator = ((GameObject)PhotonNetwork.Instantiate("Ship Generator", Ship_Controls.zero_Vector3, Ship_Controls.zero_Quaternion, 0)).GetComponent<Ship_Generator>();
+                        collision.gameObject.GetComponentInChildren<Camera>().transform.parent = null;
+                    }
+                    /*GameObject dying_Ship = (GameObject)*/
+                    Object.Instantiate(Resources.Load("Explosion"), collision.gameObject.transform.position, collision.gameObject.transform.rotation);
+                    if (this.respawn_On_Death == true)
+                    {
+                        Ship_Generator ship_Generator = ((GameObject)Object.Instantiate(Resources.Load("Ship Generator"), Ship_Controls.zero_Vector3, Ship_Controls.zero_Quaternion)).GetComponent<Ship_Generator>();
                         ship_Generator.ship_To_Instantiate = this.derived_From_Prefab;
                         ship_Generator.time_To_Generate_Ship = Time.fixedTime + this.respawn_Delay;
-						ship_Generator.GetComponent<PhotonView>().TransferOwnership(this.gameObject.GetComponent<PhotonView>().owner);
-//                        ship_Generator.owner_Camera = this.GetComponent<Ship_Controls>().player_Camera;
+                        ship_Generator.owner = this.owner;
+                        ship_Generator.owner_Camera = this.GetComponent<Ship_Controls>().player_Camera;
                     }
-                    PhotonNetwork.Destroy(this.gameObject);
+                    Object.Destroy(this.gameObject);
                 }
             }
         }

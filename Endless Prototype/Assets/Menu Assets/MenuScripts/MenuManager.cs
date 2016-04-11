@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using System.Collections;
+using UnityEngine.UI;
 
 public class MenuManager : MonoBehaviour 
 {
@@ -7,6 +8,7 @@ public class MenuManager : MonoBehaviour
      
 
     public Menu CurrentMenu;
+    public string currentMenuname;
 
     
     /// shows the current menu uses ShowMenu
@@ -30,7 +32,7 @@ public class MenuManager : MonoBehaviour
         CurrentMenu = menu;
         CurrentMenu.IsOpen = true;
 
-        
+        currentMenuname = CurrentMenu.gameObject.transform.name;
 
     }
 
@@ -39,6 +41,10 @@ public class MenuManager : MonoBehaviour
     {
         GetComponent<AudioSource>().volume = currentVolume;
 
+    }
+    public string returnOpen()
+    {
+        return currentMenuname;
     }
 
     
