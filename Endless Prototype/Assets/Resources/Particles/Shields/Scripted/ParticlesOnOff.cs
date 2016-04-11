@@ -26,7 +26,7 @@ public class ParticlesOnOff : MonoBehaviour {
 
 	public void Update()
 	{
-        shieldStats = (Shield_Statistics)GetComponent("Shield_Statistics");
+//        shieldStats = (Shield_Statistics)GetComponent("Shield_Statistics");
 
         shieldPercentage = (float)shieldStats.shield_Strength / (float)shieldStats.maximum_Shield_Strength * 100.0f;
 

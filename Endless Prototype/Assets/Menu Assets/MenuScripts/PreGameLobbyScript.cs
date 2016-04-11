@@ -31,6 +31,9 @@ public class PreGameLobbyScript : MonoBehaviour
     //sets up the lobby for the player
     public void OnLoad()
     {
+		//Is supposed to pause all clients until everyone has loaded the level, seems to not work properly
+		PhotonNetwork.automaticallySyncScene = true;
+
         this.finalLauncher = 0;
 
         //set the button to false to determine if client is the master or not
@@ -279,6 +282,9 @@ public class PreGameLobbyScript : MonoBehaviour
         if(finalLauncher == playerlist.Length)
         {
             //DO COUNTDOWN AND LAUNCH
+
+			PhotonNetwork.LoadLevel("AsteroidField");
+			Object.FindObjectOfType<Scene_Manager>().test2();
 
             Debug.Log("FUCKING LAUNCH IT BEBEB");
 
