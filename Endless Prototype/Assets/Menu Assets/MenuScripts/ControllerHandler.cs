@@ -263,6 +263,12 @@ public class ControllerHandler : MonoBehaviour
     void Update()
     {
 
+
+
+
+			Debug.Log ("name is " + Input.GetJoystickNames () [0]);
+		
+
         checkCoreRoutine();
         checkwhichScript();
         checkwhichResponse();

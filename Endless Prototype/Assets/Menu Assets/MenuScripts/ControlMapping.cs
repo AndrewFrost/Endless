@@ -176,6 +176,7 @@ public class ControlMapping : MonoBehaviour
     private string xboxOne = "Controller (Xbox One For Windows)";
     private string xbox360 = "Controller (Xbox 360 For Windows)";
     private string ps4name = "Wireless Controller";
+	private string ps4mac = "Unknown Wireless Controller";
     
 
 
@@ -251,7 +252,7 @@ public class ControlMapping : MonoBehaviour
                 Debug.Log(" -- XBOX One -- ");
                 xbox = true;
             }
-            else if (ps4name == Input.GetJoystickNames()[i])
+			else if (ps4name == Input.GetJoystickNames()[i] || ps4mac == Input.GetJoystickNames()[i])
             {
                 Debug.Log("Controller Name: " + Input.GetJoystickNames()[i]);
                 Debug.Log(" -- PS4 -- ");
