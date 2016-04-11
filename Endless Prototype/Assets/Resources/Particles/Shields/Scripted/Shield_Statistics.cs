@@ -21,7 +21,7 @@ public class Shield_Statistics : MonoBehaviour {
 
     [Header("Time handlers")]
     public float shield_Regeneration_Delay;
-    private float shield_Last_Collision_Time;
+    private float shield_Next_Collision_Time;
 
     public bool regenActive = true;
 
@@ -33,8 +33,10 @@ public class Shield_Statistics : MonoBehaviour {
         }
         else if (!regenActive)
         {
-            if (shield_Last_Collision_Time + shield_Regeneration_Delay >= Time.fixedTime)
+            if (Time.fixedTime >= shield_Next_Collision_Time)
             {
+                print(shield_Next_Collision_Time);
+                print(Time.fixedTime);
                 regenActive = true;
             }
         }
@@ -42,7 +44,7 @@ public class Shield_Statistics : MonoBehaviour {
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        shield_Last_Collision_Time = Time.fixedTime;
+        shield_Next_Collision_Time = Time.fixedTime + shield_Regeneration_Delay;
         regenActive = false;
         if (collision.gameObject.tag != "Bullet" && collision.gameObject.tag != "Plasma" && collision.gameObject.tag != "Explosive")
         {
