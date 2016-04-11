@@ -56,12 +56,6 @@
     <Reference Include="UnityEngine.Networking">
       <HintPath>Library\UnityAssemblies\UnityEngine.Networking.dll</HintPath>
     </Reference>
-    <Reference Include="UnityEngine.Networking">
-      <HintPath>Library\UnityAssemblies\UnityEngine.Networking.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.UI">
-      <HintPath>Library\UnityAssemblies\UnityEngine.UI.dll</HintPath>
-    </Reference>
     <Reference Include="UnityEditor">
       <HintPath>Library\UnityAssemblies\UnityEditor.dll</HintPath>
     </Reference>
@@ -160,6 +154,8 @@
     <Compile Include="Assets\Resources\Scripts\Dynamic_Object.cs" />
     <Compile Include="Assets\Resources\Scripts\Gravity.cs" />
     <Compile Include="Assets\Resources\Scripts\Health_Statistics.cs" />
+    <Compile Include="Assets\Resources\Scripts\LockOn_Special.cs" />
+    <Compile Include="Assets\Resources\Scripts\Mecha_Special.cs" />
     <Compile Include="Assets\Resources\Scripts\Projectile.cs" />
     <Compile Include="Assets\Resources\Scripts\RandomRotator.cs" />
     <Compile Include="Assets\Resources\Scripts\Rotate.cs" />

@@ -61,8 +61,8 @@ public class Ship_Controls : MonoBehaviour
 
 	[Header("Thruster Settings")]
 	public float maximum_Ship_Velocity;
-//	public float maximum_Ship_Rotational_Velocity;
-	public Thruster_Settings forward_Thrusters;
+    //	public float maximum_Ship_Rotational_Velocity;
+    public Thruster_Settings forward_Thrusters;
 	public Thruster_Settings backward_Thrusters;
 	public Thruster_Settings leftward_Thrusters;
 	public Thruster_Settings rightward_Thrusters;
@@ -114,8 +114,9 @@ public class Ship_Controls : MonoBehaviour
 	private ParticleSystem.EmissionModule[] right_Rotational_Thruster_Emissions;
 	private AudioSource[] right_Rotational_Thruster_Audio_Sources;
 
-	//May need to change to public and just hide in editor so changes in maximum velocity can be updated or add a setter tied to Velocity and Velocity_Squared
-	private float maximum_Ship_Velocity_Squared;
+    //May need to change to public and just hide in editor so changes in maximum velocity can be updated or add a setter tied to Velocity and Velocity_Squared
+    [HideInInspector]
+    public float maximum_Ship_Velocity_Squared;
 
     private void Awake()
     {
