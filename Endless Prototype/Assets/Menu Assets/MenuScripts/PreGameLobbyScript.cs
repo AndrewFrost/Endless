@@ -25,15 +25,14 @@ public class PreGameLobbyScript : MonoBehaviour
 
 
     public Button butt;
+    public Image ShipImage;
+    public Text ShipName;
 
     
 
     //sets up the lobby for the player
     public void OnLoad()
     {
-		//Is supposed to pause all clients until everyone has loaded the level, seems to not work properly
-		PhotonNetwork.automaticallySyncScene = true;
-
         this.finalLauncher = 0;
 
         //set the button to false to determine if client is the master or not
@@ -47,6 +46,21 @@ public class PreGameLobbyScript : MonoBehaviour
         //matchmaking
         MatchActionButton = GameObject.Find("ButtonActionObject");
         GrabThatScript = MatchActionButton.GetComponent<MatchMakingClicks>();
+
+        //sets the ship name up and sprite of the ship
+        ShipName.GetComponentInChildren<Text>().text = "Ship Selected: " + scriptFinder.returnNameofShip();
+        Sprite theShipImage = Resources.Load<Sprite>(scriptFinder.returnNameofPath());
+        Debug.Log("Ship path is" + scriptFinder.returnNameofPath());
+        Debug.Log("Ship name is " + scriptFinder.returnNameofShip());
+        if (theShipImage)
+        {
+            ShipImage.GetComponentInChildren<Image>().sprite = theShipImage;
+        }
+        else
+        {
+            Debug.LogError("Sprite not found", this);
+
+        }
 
         //programmer debugging
         Debug.Log("Beginning of on load " + GrabThatScript.ReturnRoom());
@@ -62,7 +76,8 @@ public class PreGameLobbyScript : MonoBehaviour
             GameType.GetComponentInChildren<Text>().text = "Game Type: " + scriptFinder.returnGameType();
             //wait for the lobby to load
             StartCoroutine(Order());
-            scriptFinder.SetInRoomTrue();
+
+          
 
         }
         else
@@ -78,13 +93,22 @@ public class PreGameLobbyScript : MonoBehaviour
 
       
 
+        //spin ship
+        if (ShipImage != null)
+        {
+            InvokeRepeating("spinShipImage", 2, 0.05f);
+
+        }
 
         
+    }
+    //rotates the ship sprite
+    public void spinShipImage()
+    {
+        //Vector3 temp = new Vector3(6.103516e-05f, 0.0f, 1.0f + 1.0f);
 
+        ShipImage.transform.Rotate(new Vector3(0.0f, 1.5f, 0.0f));
 
-      
-
-        
     }
 
 	
@@ -143,6 +167,11 @@ public class PreGameLobbyScript : MonoBehaviour
     {
 
         yield return new WaitForSeconds(5.0f);
+
+        if (PhotonNetwork.inRoom)
+        {
+            scriptFinder.SetInRoomTrue();
+        }
 
         Debug.Log("Master Client is " + PhotonNetwork.isMasterClient);
         Debug.Log("Master Client name is " + PhotonNetwork.masterClient);
@@ -238,6 +267,7 @@ public class PreGameLobbyScript : MonoBehaviour
             scriptFinder.SetInRoomFalse();
         }
 
+
         scriptFinder.SetInRoomFalse();
 
     }
@@ -282,9 +312,6 @@ public class PreGameLobbyScript : MonoBehaviour
         if(finalLauncher == playerlist.Length)
         {
             //DO COUNTDOWN AND LAUNCH
-
-			PhotonNetwork.LoadLevel("AsteroidField");
-			Object.FindObjectOfType<Scene_Manager>().test2();
 
             Debug.Log("FUCKING LAUNCH IT BEBEB");
 

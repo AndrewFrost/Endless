@@ -16,59 +16,32 @@ public class ParticlesOnOff : MonoBehaviour {
 
     public Shield_Statistics shieldStats;
 
-	float shieldPercentageLast;
-	float shieldPercentage;
-
 	public void Start(){
-		
 		
 	}
 
 	public void Update()
 	{
-//        shieldStats = (Shield_Statistics)GetComponent("Shield_Statistics");
+        shieldStats = (Shield_Statistics)GetComponent("Shield_Statistics");
 
-        shieldPercentage = (float)shieldStats.shield_Strength / (float)shieldStats.maximum_Shield_Strength * 100.0f;
+		print (Time.deltaTime*10);
 
+		if(Input.GetKeyDown(KeyCode.P))
+		{
+			letPlay = !letPlay;
+		}
 
-		InvokeRepeating ("damageCheck", .2f, 1f);
+        float shieldPercentage = (float)shieldStats.shield_Strength / (float)shieldStats.maximum_Shield_Strength * 100.0f;
 
 
 		shields (shieldPercentage);
-	}
-
-	public void damageCheck()
-	{
-		
-		if ((shieldPercentage + 5) < shieldPercentageLast) {
-			print ("Major Damage 1!");
-			/*if (DamageBurst1.isStopped)
-				DamageBurst1.Play ();*/
-				
-			
-		}
-		if ((shieldPercentage + 10) < shieldPercentageLast) {
-			print ("Major Damage2!");
-			/*if (DamageBurst2.isStopped)
-				DamageBurst2.Play ();*/
-
-		}
-		if ((shieldPercentage + 15) < shieldPercentageLast) {
-			print ("Major Damage3!");
-			/*if (DamageBurst3.isStopped)
-				DamageBurst3.Play ();*/
-
-		}
-
-
-		shieldPercentageLast = shieldPercentage;
 	}
 
 	public void shields(float precentage)
 	{
 		int level = 0;
         
-        //print (precentage);
+        print (precentage);
 
 		float delay = 0;
 		if (precentage < 33) {
@@ -90,21 +63,41 @@ public class ParticlesOnOff : MonoBehaviour {
 		if (precentage < 10 && precentage > 0) {
 			level = 0;
 		}
-		if (precentage < 25 && precentage >= 10) {
+		if (precentage < 25 && precentage >= 11) {
 			level = 1;
 		}
-		if (precentage < 50 && precentage >= 25) {
+		if(precentage < 27 && precentage >= 25){
+			//Shield Burst
+			if (DamageBurst1.isStopped)
+				DamageBurst1.Play ();
+		}
+		if (precentage < 50 && precentage >= 27) {
 			level = 2;
 		}
-		if (precentage < 75 && precentage >= 50) {
+		if (precentage < 52 && precentage >= 50) {
+			//Shield Burst
+			if (DamageBurst2.isStopped)
+				DamageBurst2.Play ();
+		}
+		if (precentage < 75 && precentage >= 52) {
 			level = 3;
 		}
-		if (precentage <= 100 && precentage >= 75) {
+		if (precentage < 77 && precentage > 75) {
+			//Shield Burst
+			if (DamageBurst3.isStopped)
+				DamageBurst3.Play ();
+		}
+		if (precentage < 101 && precentage >= 77) {
 			level = 4;
 		}
 
 		displayShields (level);
 
+	}
+
+	public void shieldBurst()
+	{
+		
 	}
 
 	public void rechargerSpeed(float delay, float precentage)
@@ -136,6 +129,7 @@ public class ParticlesOnOff : MonoBehaviour {
 		case 1:
 			if (shieldLvl1.isStopped)
 				shieldLvl1.Play ();
+
 			if(shieldLvl2.isPlaying)
 				shieldLvl2.Stop ();
 			if(shieldLvl3.isPlaying)
@@ -148,6 +142,7 @@ public class ParticlesOnOff : MonoBehaviour {
 				shieldLvl1.Play ();
 			if (shieldLvl2.isStopped)
 				shieldLvl2.Play ();
+			
 			if(shieldLvl3.isPlaying)
 				shieldLvl3.Stop ();
 			if(shieldLvl4.isPlaying)
@@ -160,6 +155,7 @@ public class ParticlesOnOff : MonoBehaviour {
 				shieldLvl2.Play ();
 			if (shieldLvl3.isStopped)
 				shieldLvl3.Play ();
+
 			if(shieldLvl4.isPlaying)
 				shieldLvl4.Stop ();
 			break;
