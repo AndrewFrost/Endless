@@ -22,9 +22,9 @@ public class ParticlesOnOff : MonoBehaviour {
 
 	public void Update()
 	{
-        shieldStats = (Shield_Statistics)GetComponent("Shield_Statistics");
+//        shieldStats = (Shield_Statistics)GetComponent("Shield_Statistics");
 
-		print (Time.deltaTime*10);
+//		print (Time.deltaTime*10);
 
 		if(Input.GetKeyDown(KeyCode.P))
 		{
@@ -41,7 +41,7 @@ public class ParticlesOnOff : MonoBehaviour {
 	{
 		int level = 0;
         
-        print (precentage);
+//        print (precentage);
 
 		float delay = 0;
 		if (precentage < 33) {

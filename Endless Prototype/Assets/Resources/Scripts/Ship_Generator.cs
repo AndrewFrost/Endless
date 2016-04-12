@@ -6,27 +6,27 @@ public class Ship_Generator : MonoBehaviour
 	public string ship_To_Instantiate;
 	[HideInInspector]
 	public float time_To_Generate_Ship;
-	[HideInInspector]
-	public string owner;
-	[HideInInspector]
-	public Camera owner_Camera;
+//	[HideInInspector]
+//	public string owner;
+//	[HideInInspector]
+//	public PhotonPlayer owner;
+//	[HideInInspector]
+//	public Camera owner_Camera;
+	private PhotonPlayer owner;
 
 	private void Start ()
 	{
+		this.owner = this.gameObject.GetComponent<PhotonView>().owner;
 	}
 
 	private void FixedUpdate ()
 	{
-		if(Time.fixedTime > this.time_To_Generate_Ship)
+		if(this.owner == PhotonNetwork.player && Time.fixedTime > this.time_To_Generate_Ship)
 		{
-			GameObject new_Ship = (GameObject)Object.Instantiate(Resources.Load(this.ship_To_Instantiate), Ship_Controls.respawn_Location, Ship_Controls.zero_Quaternion);
-			if(this.owner != "")
-			{
-				new_Ship.GetComponent<Ship_Controls>().player_Controlled = true;
-				new_Ship.GetComponent<Ship_Controls>().player_Camera = owner_Camera;
-				new_Ship.GetComponent<Health_Statistics>().owner = this.owner;
-			}
-			Object.Destroy(this.gameObject);
+//			Debug.Log("Instantiating a ship for player " + this.owner);
+			GameObject player_Ship = PhotonNetwork.Instantiate(ship_To_Instantiate, new Vector3(0.0f, 0.0f, 0.0f), Quaternion.identity, 0);
+			player_Ship.GetComponent<PhotonView>().TransferOwnership(this.owner);
+			PhotonNetwork.Destroy(this.gameObject);
 		}
 	}
 }

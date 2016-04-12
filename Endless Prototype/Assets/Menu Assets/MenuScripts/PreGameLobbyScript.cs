@@ -313,6 +313,9 @@ public class PreGameLobbyScript : MonoBehaviour
         {
             //DO COUNTDOWN AND LAUNCH
 
+			PhotonNetwork.LoadLevel("AsteroidField");
+			Object.FindObjectOfType<Scene_Manager>().delay_Launch_Level_Public();
+
             Debug.Log("FUCKING LAUNCH IT BEBEB");
 
         }

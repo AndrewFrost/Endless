@@ -239,13 +239,28 @@ public class Ship_Controls : MonoBehaviour
 		this.maximum_Ship_Velocity_Squared = this.maximum_Ship_Velocity * this.maximum_Ship_Velocity;
 
 		this.health_Statistics.is_Alive = true;
+
+		if(PhotonNetwork.player == this.gameObject.GetComponent<PhotonView>().owner)
+		{
+			this.player_Controlled = true;
+//			this.health_Statistics.respawn_On_Death = true;
+		}
+		else
+		{
+			this.player_Controlled = false;
+//			this.health_Statistics.respawn_On_Death = false;
+			this.player_Camera.gameObject.SetActive(false);
+		}
 	}
 
 	//Used to allow ships to continue working after a script has been edited and to keep squared velocity in sync with velocity if changed in the editor
-	private void OnValidate()
-	{
-		this.Start();
-	}
+//	private void OnValidate()
+//	{
+//		if(this.gameObject.activeInHierarchy == true)
+//		{
+//			this.Start();
+//		}
+//	}
 
 	private void Update()
     {
@@ -261,8 +276,8 @@ public class Ship_Controls : MonoBehaviour
 //				}
 //				else
 //				{
-					this.player_Camera.transform.position = this.transform.position + Ship_Controls.zero_Vector3;
-					this.player_Camera.transform.parent = null;
+	//				this.player_Camera.transform.position = this.transform.position + Ship_Controls.zero_Vector3;
+	//				this.player_Camera.transform.parent = null;
 //				}
 //			}
 			this.player_Camera.orthographicSize = Mathf.Clamp(this.player_Camera.orthographicSize + (Input.GetAxis("Zoom Out") > 0.001f ? this.player_Camera.orthographicSize * -0.05f : Input.GetAxis("Zoom In") > 0.001f? this.player_Camera.orthographicSize * 0.05f : 0), 20.0f, 500.0f);
