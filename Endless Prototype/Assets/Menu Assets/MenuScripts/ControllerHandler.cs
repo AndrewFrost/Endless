@@ -266,7 +266,7 @@ public class ControllerHandler : MonoBehaviour
 
 
 
-			Debug.Log ("name is " + Input.GetJoystickNames () [0]);
+			//Debug.Log ("name is " + Input.GetJoystickNames () [0]);
 		
 
         checkCoreRoutine();
