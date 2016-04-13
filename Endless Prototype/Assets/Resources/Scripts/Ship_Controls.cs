@@ -130,6 +130,8 @@ public class Ship_Controls : MonoBehaviour
     [HideInInspector]
     public float maximum_Ship_Velocity_Squared;
 
+    private float next_Fire_Available;
+
 
     private void Awake()
     {
@@ -155,6 +157,7 @@ public class Ship_Controls : MonoBehaviour
 
 		this.primary_Projectile_Settings.time_Of_Last_Burst_Fired = -this.primary_Projectile_Settings.projectile_Burst_Delay;
 		this.secondary_Projectile_Settings.time_Of_Last_Burst_Fired = -this.secondary_Projectile_Settings.projectile_Burst_Delay;
+        next_Fire_Available = 0;
 
 		//Particle Systems and Audio Sources may change to being retrieved from GetComponentsInChildren at a later date- more research and testing is required.
 		this.primary_Projectile_Particle_Systems = get_Valid_Particle_Systems_Array(this.primary_Projectile_Settings.projectile_Locations_And_Effects);
@@ -380,120 +383,106 @@ public class Ship_Controls : MonoBehaviour
 //			if(Input.GetButton("Fire1"))
 			if(Input.GetAxis("Fire1") > 0)
 			{
-				if(this.primary_Projectile_Settings.time_Of_Last_Burst_Fired + this.primary_Projectile_Settings.projectile_Burst_Delay < Time.fixedTime)
+				if(Time.fixedTime > next_Fire_Available)
 				{
-                    if (weaponsCannotFire)
+                    weaponsCannotFire = true;
+                    next_Fire_Available = Time.fixedTime + this.primary_Projectile_Settings.projectile_Burst_Delay;
+                    for (int i = 0; i < this.primary_Projectile_Settings.projectiles_Per_Burst; i++)
                     {
-                        weaponsCannotFire = false;
-                    }
-                    else
-                    {
-                        weaponsCannotFire = true;
-                        this.primary_Projectile_Settings.time_Of_Last_Burst_Fired = Time.fixedTime;
-                        for (int i = 0; i < this.primary_Projectile_Settings.projectiles_Per_Burst; i++)
+                        GameObject primary_Projectile = (GameObject)Object.Instantiate(this.primary_Projectile_Settings.projectile, this.primary_Projectile_Settings.projectile_Locations_And_Effects[this.primary_Projectile_Settings.projectile_Sequence_Number].transform.position, this.primary_Projectile_Settings.projectile_Locations_And_Effects[this.primary_Projectile_Settings.projectile_Sequence_Number].transform.rotation);
+                        primary_Projectile.GetComponent<Rigidbody2D>().velocity = this.rigid_Body_2D.velocity + this.primary_Projectile_Settings.projectile_Initial_Velocity * new Vector2(primary_Projectile.gameObject.transform.up.x, primary_Projectile.gameObject.transform.up.y).normalized;//May be already normalized
+                        primary_Projectile.GetComponent<Projectile>().damage = this.primary_Projectile_Settings.projectile_Damage;
+                        primary_Projectile.GetComponent<Projectile>().duration = this.primary_Projectile_Settings.projectile_Duration;
+                        if (this.primary_Projectile_Settings.projectile_Use_Ship_Transform == true)
                         {
-                            GameObject primary_Projectile = (GameObject)Object.Instantiate(this.primary_Projectile_Settings.projectile, this.primary_Projectile_Settings.projectile_Locations_And_Effects[this.primary_Projectile_Settings.projectile_Sequence_Number].transform.position, this.primary_Projectile_Settings.projectile_Locations_And_Effects[this.primary_Projectile_Settings.projectile_Sequence_Number].transform.rotation);
-                            primary_Projectile.GetComponent<Rigidbody2D>().velocity = this.rigid_Body_2D.velocity + this.primary_Projectile_Settings.projectile_Initial_Velocity * new Vector2(primary_Projectile.gameObject.transform.up.x, primary_Projectile.gameObject.transform.up.y).normalized;//May be already normalized
-                            primary_Projectile.GetComponent<Projectile>().damage = this.primary_Projectile_Settings.projectile_Damage;
-                            primary_Projectile.GetComponent<Projectile>().duration = this.primary_Projectile_Settings.projectile_Duration;
-                            if (this.primary_Projectile_Settings.projectile_Use_Ship_Transform == true)
-                            {
-                                primary_Projectile.transform.parent = this.gameObject.transform;
-                                Object.Destroy(primary_Projectile.GetComponent<Rigidbody2D>());
-                            }
-                            if (this.primary_Projectile_Settings.projectile_Sequence_Number < this.primary_Projectile_Audio_Sources.Length)
-                            {
-                                this.primary_Projectile_Audio_Sources[this.primary_Projectile_Settings.projectile_Sequence_Number].Play();
-                            }
-                            else if (this.primary_Projectile_Audio_Sources.Length >= 1)
-                            {
-                                this.primary_Projectile_Audio_Sources[0].Play();
-                            }
-                            if (this.primary_Projectile_Settings.projectile_Sequence_Number < this.primary_Projectile_Emissions.Length)
-                            {
-                                this.primary_Projectile_Emissions[this.primary_Projectile_Settings.projectile_Sequence_Number].enabled = true;
-                                this.primary_Projectile_Particle_Systems[this.primary_Projectile_Settings.projectile_Sequence_Number].Play();
-                                //							ParticleSystem.Particle[] test = new ParticleSystem.Particle[this.primary_Projectile_Particle_Systems[this.primary_Projectile_Settings.projectile_Sequence_Number].maxParticles];
-                                //							this.primary_Projectile_Particle_Systems[this.primary_Projectile_Settings.projectile_Sequence_Number].GetParticles(test);
-                                //							Debug.Log("Ship velocity: " + this.rigid_Body_2D.velocity);
-                                //							for(int j = 0; j < test.Length; j++)
-                                //							{
-                                //								Debug.Log("Before: " + test[j].velocity);
-                                //								test[j].velocity = this.rigid_Body_2D.velocity;
-                                //								Debug.Log("After: " + test[j].velocity);
-                                //							}
-                            }
-                            else if (this.primary_Projectile_Emissions.Length >= 1)
-                            {
-                                this.primary_Projectile_Emissions[0].enabled = true;
-                                this.primary_Projectile_Particle_Systems[0].Play();
-                            }
-                            this.primary_Projectile_Settings.projectile_Sequence_Number = this.primary_Projectile_Settings.projectile_Sequence_Number + 1;
-                            if (this.primary_Projectile_Settings.projectile_Sequence_Number >= this.primary_Projectile_Settings.projectile_Locations_And_Effects.Length)
-                            {
-                                this.primary_Projectile_Settings.projectile_Sequence_Number = 0;
-                            }
+                            primary_Projectile.transform.parent = this.gameObject.transform;
+                            Object.Destroy(primary_Projectile.GetComponent<Rigidbody2D>());
+                        }
+                        if (this.primary_Projectile_Settings.projectile_Sequence_Number < this.primary_Projectile_Audio_Sources.Length)
+                        {
+                            this.primary_Projectile_Audio_Sources[this.primary_Projectile_Settings.projectile_Sequence_Number].Play();
+                        }
+                        else if (this.primary_Projectile_Audio_Sources.Length >= 1)
+                        {
+                            this.primary_Projectile_Audio_Sources[0].Play();
+                        }
+                        if (this.primary_Projectile_Settings.projectile_Sequence_Number < this.primary_Projectile_Emissions.Length)
+                        {
+                            this.primary_Projectile_Emissions[this.primary_Projectile_Settings.projectile_Sequence_Number].enabled = true;
+                            this.primary_Projectile_Particle_Systems[this.primary_Projectile_Settings.projectile_Sequence_Number].Play();
+                            //							ParticleSystem.Particle[] test = new ParticleSystem.Particle[this.primary_Projectile_Particle_Systems[this.primary_Projectile_Settings.projectile_Sequence_Number].maxParticles];
+                            //							this.primary_Projectile_Particle_Systems[this.primary_Projectile_Settings.projectile_Sequence_Number].GetParticles(test);
+                            //							Debug.Log("Ship velocity: " + this.rigid_Body_2D.velocity);
+                            //							for(int j = 0; j < test.Length; j++)
+                            //							{
+                            //								Debug.Log("Before: " + test[j].velocity);
+                            //								test[j].velocity = this.rigid_Body_2D.velocity;
+                            //								Debug.Log("After: " + test[j].velocity);
+                            //							}
+                        }
+                        else if (this.primary_Projectile_Emissions.Length >= 1)
+                        {
+                            this.primary_Projectile_Emissions[0].enabled = true;
+                            this.primary_Projectile_Particle_Systems[0].Play();
+                        }
+                        this.primary_Projectile_Settings.projectile_Sequence_Number = this.primary_Projectile_Settings.projectile_Sequence_Number + 1;
+                        if (this.primary_Projectile_Settings.projectile_Sequence_Number >= this.primary_Projectile_Settings.projectile_Locations_And_Effects.Length)
+                        {
+                            this.primary_Projectile_Settings.projectile_Sequence_Number = 0;
                         }
                     }
-				}
+                }
 			}
 			//Secondary weapon fire- creates the object placed in the secondary_Projectile public field at the primary_Projectile_Weapon_Location with an initial velocity and direction equal to the ship's rigid body and transforms with the addition of a forward velocity of the value in the primary_Projectile_Settings.projectile_Initial_Velocity public field
 //			if(Input.GetButton("Fire2"))
 			if(Input.GetAxis("Fire2") > 0)
 			{
-				if(this.secondary_Projectile_Settings.time_Of_Last_Burst_Fired + this.secondary_Projectile_Settings.projectile_Burst_Delay < Time.fixedTime)
+				if(next_Fire_Available < Time.fixedTime)
 				{
-                    if (weaponsCannotFire)
+                    weaponsCannotFire = true;
+                    next_Fire_Available = Time.fixedTime + this.secondary_Projectile_Settings.projectile_Burst_Delay;
+                    for (int i = 0; i < this.secondary_Projectile_Settings.projectiles_Per_Burst; i++)
                     {
-                        weaponsCannotFire = false;
-                    }
-                    else
-                    {
-                        weaponsCannotFire = true;
-                        this.secondary_Projectile_Settings.time_Of_Last_Burst_Fired = Time.fixedTime;
-                        for (int i = 0; i < this.secondary_Projectile_Settings.projectiles_Per_Burst; i++)
+                        GameObject secondary_Projectile = (GameObject)Object.Instantiate(this.secondary_Projectile_Settings.projectile, this.secondary_Projectile_Settings.projectile_Locations_And_Effects[this.secondary_Projectile_Settings.projectile_Sequence_Number].transform.position, this.secondary_Projectile_Settings.projectile_Locations_And_Effects[this.secondary_Projectile_Settings.projectile_Sequence_Number].transform.rotation);
+                        secondary_Projectile.GetComponent<Rigidbody2D>().velocity = this.rigid_Body_2D.velocity + this.secondary_Projectile_Settings.projectile_Initial_Velocity * new Vector2(secondary_Projectile.gameObject.transform.up.x, secondary_Projectile.gameObject.transform.up.y).normalized;//May be already normalized
+                        secondary_Projectile.GetComponent<Projectile>().damage = this.secondary_Projectile_Settings.projectile_Damage;
+                        secondary_Projectile.GetComponent<Projectile>().duration = this.secondary_Projectile_Settings.projectile_Duration;
+                        if (this.secondary_Projectile_Settings.projectile_Use_Ship_Transform == true)
                         {
-                            GameObject secondary_Projectile = (GameObject)Object.Instantiate(this.secondary_Projectile_Settings.projectile, this.secondary_Projectile_Settings.projectile_Locations_And_Effects[this.secondary_Projectile_Settings.projectile_Sequence_Number].transform.position, this.secondary_Projectile_Settings.projectile_Locations_And_Effects[this.secondary_Projectile_Settings.projectile_Sequence_Number].transform.rotation);
-                            secondary_Projectile.GetComponent<Rigidbody2D>().velocity = this.rigid_Body_2D.velocity + this.secondary_Projectile_Settings.projectile_Initial_Velocity * new Vector2(secondary_Projectile.gameObject.transform.up.x, secondary_Projectile.gameObject.transform.up.y).normalized;//May be already normalized
-                            secondary_Projectile.GetComponent<Projectile>().damage = this.secondary_Projectile_Settings.projectile_Damage;
-                            secondary_Projectile.GetComponent<Projectile>().duration = this.secondary_Projectile_Settings.projectile_Duration;
-                            if (this.secondary_Projectile_Settings.projectile_Use_Ship_Transform == true)
-                            {
-                                secondary_Projectile.transform.parent = this.gameObject.transform;
-                                Object.Destroy(secondary_Projectile.GetComponent<Rigidbody2D>());
-                            };
-                            if (this.secondary_Projectile_Settings.projectile_Sequence_Number < this.secondary_Projectile_Audio_Sources.Length)
-                            {
-                                this.secondary_Projectile_Audio_Sources[this.secondary_Projectile_Settings.projectile_Sequence_Number].Play();
-                            }
-                            else if (this.secondary_Projectile_Audio_Sources.Length >= 1)
-                            {
-                                this.secondary_Projectile_Audio_Sources[0].Play();
-                            }
-                            if (this.secondary_Projectile_Settings.projectile_Sequence_Number < this.secondary_Projectile_Emissions.Length)
-                            {
-                                this.secondary_Projectile_Emissions[this.secondary_Projectile_Settings.projectile_Sequence_Number].enabled = true;
-                                this.secondary_Projectile_Particle_Systems[this.secondary_Projectile_Settings.projectile_Sequence_Number].Play();
-                                //							ParticleSystem.Particle[] test = new ParticleSystem.Particle[this.secondary_Projectile_Particle_Systems[this.secondary_Projectile_Settings.projectile_Sequence_Number].maxParticles];
-                                //							this.secondary_Projectile_Particle_Systems[this.secondary_Projectile_Settings.projectile_Sequence_Number].GetParticles(test);
-                                //							Debug.Log("Ship velocity: " + this.rigid_Body_2D.velocity);
-                                //							for(int j = 0; j < test.Length; j++)
-                                //							{
-                                //								Debug.Log("Before: " + test[j].velocity);
-                                //								test[j].velocity = this.rigid_Body_2D.velocity;
-                                //								Debug.Log("After: " + test[j].velocity);
-                                //							}
-                            }
-                            else if (this.secondary_Projectile_Emissions.Length >= 1)
-                            {
-                                this.secondary_Projectile_Emissions[0].enabled = true;
-                                this.secondary_Projectile_Particle_Systems[0].Play();
-                            }
-                            this.secondary_Projectile_Settings.projectile_Sequence_Number = this.secondary_Projectile_Settings.projectile_Sequence_Number + 1;
-                            if (this.secondary_Projectile_Settings.projectile_Sequence_Number >= this.secondary_Projectile_Settings.projectile_Locations_And_Effects.Length)
-                            {
-                                this.secondary_Projectile_Settings.projectile_Sequence_Number = 0;
-                            }
+                            secondary_Projectile.transform.parent = this.gameObject.transform;
+                            Object.Destroy(secondary_Projectile.GetComponent<Rigidbody2D>());
+                        };
+                        if (this.secondary_Projectile_Settings.projectile_Sequence_Number < this.secondary_Projectile_Audio_Sources.Length)
+                        {
+                            this.secondary_Projectile_Audio_Sources[this.secondary_Projectile_Settings.projectile_Sequence_Number].Play();
+                        }
+                        else if (this.secondary_Projectile_Audio_Sources.Length >= 1)
+                        {
+                            this.secondary_Projectile_Audio_Sources[0].Play();
+                        }
+                        if (this.secondary_Projectile_Settings.projectile_Sequence_Number < this.secondary_Projectile_Emissions.Length)
+                        {
+                            this.secondary_Projectile_Emissions[this.secondary_Projectile_Settings.projectile_Sequence_Number].enabled = true;
+                            this.secondary_Projectile_Particle_Systems[this.secondary_Projectile_Settings.projectile_Sequence_Number].Play();
+                            //							ParticleSystem.Particle[] test = new ParticleSystem.Particle[this.secondary_Projectile_Particle_Systems[this.secondary_Projectile_Settings.projectile_Sequence_Number].maxParticles];
+                            //							this.secondary_Projectile_Particle_Systems[this.secondary_Projectile_Settings.projectile_Sequence_Number].GetParticles(test);
+                            //							Debug.Log("Ship velocity: " + this.rigid_Body_2D.velocity);
+                            //							for(int j = 0; j < test.Length; j++)
+                            //							{
+                            //								Debug.Log("Before: " + test[j].velocity);
+                            //								test[j].velocity = this.rigid_Body_2D.velocity;
+                            //								Debug.Log("After: " + test[j].velocity);
+                            //							}
+                        }
+                        else if (this.secondary_Projectile_Emissions.Length >= 1)
+                        {
+                            this.secondary_Projectile_Emissions[0].enabled = true;
+                            this.secondary_Projectile_Particle_Systems[0].Play();
+                        }
+                        this.secondary_Projectile_Settings.projectile_Sequence_Number = this.secondary_Projectile_Settings.projectile_Sequence_Number + 1;
+                        if (this.secondary_Projectile_Settings.projectile_Sequence_Number >= this.secondary_Projectile_Settings.projectile_Locations_And_Effects.Length)
+                        {
+                            this.secondary_Projectile_Settings.projectile_Sequence_Number = 0;
                         }
                     }
 				}
