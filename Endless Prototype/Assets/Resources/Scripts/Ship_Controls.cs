@@ -128,8 +128,8 @@ public class Ship_Controls : MonoBehaviour
     //May need to change to public and just hide in editor so changes in maximum velocity can be updated or add a setter tied to Velocity and Velocity_Squared
     [HideInInspector]
     public float maximum_Ship_Velocity_Squared;
-    [HideInInspector]
     public float next_Fire_Available;
+    public bool canFireBothWeapons;
 
 
     private void Awake()
