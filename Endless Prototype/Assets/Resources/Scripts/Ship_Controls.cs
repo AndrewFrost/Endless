@@ -485,120 +485,29 @@ public class Ship_Controls : MonoBehaviour
 				}
 			}
 
-			//Forward Thrusters- accelerates the ship forward and activates all of the thrusters on the back
-			if(Input.GetAxis("Vertical") > 0)
+			//Movement Code
+			float targetAngle;
+			float turnspeed = 6;
+			var deadzone1 = Input.GetAxis("Turn");
+			var deadzone2 = Input.GetAxis("Vertical");
+			Vector2 leftJoystick = new Vector2(Input.GetAxis("Turn"), Input.GetAxis("Vertical"));
+
+			this.rigid_Body_2D.AddForce(leftJoystick * this.maximum_Ship_Velocity * this.rigid_Body_2D.mass);
+
+			if (Mathf.Abs(deadzone1) > 0.01 || Mathf.Abs(deadzone2) > 0.01)
 			{
-	//			Debug.Log(this.transform.InverseTransformDirection(rigid_Body_2D.velocity));
-	//			if(this.transform.InverseTransformDirection(this.rigid_Body_2D.velocity).y < 0 || this.rigid_Body_2D.velocity.sqrMagnitude < this.forward_Thrusters.maximum_Velocity_Squared)
-	//			{
-					this.rigid_Body_2D.AddForce((Vector2)this.transform.up * this.forward_Thrusters.rate_Of_Acceleration * this.rigid_Body_2D.mass);
-	//			}
-	//			if(Mathf.Atan2(this.rigid_Body_2D.velocity.y, this.rigid_Body_2D.velocity.x) * Mathf.Rad2Deg != this.transform.localEulerAngles.z || this.rigid_Body_2D.velocity.sqrMagnitude < this.forward_Thrusters.maximum_Velocity_Squared)
-	//			{
-	//			}
-	//			this.rigid_Body_2D.AddRelativeForce(new Vector2(0.0f, this.forward_Thrusters.rate_Of_Acceleration * this.rigid_Body_2D.mass));
-				for(int i = 0; i < this.forward_Thruster_Emissions.Length; i++)
+
+				targetAngle = (Mathf.Atan2(-(leftJoystick).x, (leftJoystick).y) * Mathf.Rad2Deg);
+				transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(0, 0, targetAngle), turnspeed * Time.deltaTime);
+
+				for (int i = 0; i < this.forward_Thruster_Emissions.Length; i++)
 				{
 					this.forward_Thruster_Emissions[i].enabled = true;
 				}
-				for(int i = 0; i < this.forward_Thruster_Audio_Sources.Length; i++)
+				for (int i = 0; i < this.forward_Thruster_Audio_Sources.Length; i++)
 				{
 					this.forward_Thruster_Audio_Sources[i].volume = 1.0f;
 				}
-			}
-			//Backward Thrusters- accelerates the ship forward and activates all of the thrusters on the front
-			if(Input.GetAxis("Vertical") < 0)
-			{
-				this.rigid_Body_2D.AddForce(-(Vector2)this.transform.up * this.backward_Thrusters.rate_Of_Acceleration * this.rigid_Body_2D.mass);
-				for(int i = 0; i < this.backward_Thruster_Emissions.Length; i++)
-				{
-					this.backward_Thruster_Emissions[i].enabled = true;
-				}
-				for(int i = 0; i < this.backward_Thruster_Audio_Sources.Length; i++)
-				{
-					this.backward_Thruster_Audio_Sources[i].volume = 1.0f;
-				}
-			}
-			//Left Side Thrusters- accelerates the ship left and activates all of the thrusters on the right
-			if(Input.GetAxis("Horizontal") < 0)
-			{
-				this.rigid_Body_2D.AddForce(-(Vector2)this.transform.right * this.leftward_Thrusters.rate_Of_Acceleration * this.rigid_Body_2D.mass);
-				for(int i = 0; i < this.leftward_Thruster_Emissions.Length; i++)
-				{
-					this.leftward_Thruster_Emissions[i].enabled = true;
-				}
-				for(int i = 0; i < this.leftward_Thruster_Audio_Sources.Length; i++)
-				{
-					this.leftward_Thruster_Audio_Sources[i].volume = 1.0f;
-				}
-			}
-			//Right Side Thrusters- accelerates the ship right and activates all of the thrusters on the left
-			if(Input.GetAxis("Horizontal") > 0)
-			{
-				this.rigid_Body_2D.AddForce((Vector2)this.transform.right * this.rightward_Thrusters.rate_Of_Acceleration * this.rigid_Body_2D.mass);
-				for(int i = 0; i < this.rightward_Thruster_Emissions.Length; i++)
-				{
-					this.rightward_Thruster_Emissions[i].enabled = true;
-				}
-				for(int i = 0; i < this.rightward_Thruster_Audio_Sources.Length; i++)
-				{
-					this.rightward_Thruster_Audio_Sources[i].volume = 1.0f;
-				}
-			}
-
-			//Prevents the ship from exceeding the maximum velocity in any direction
-			//Debug.Log(this.rigid_Body_2D.velocity.magnitude);
-			if(this.rigid_Body_2D.velocity.sqrMagnitude > this.maximum_Ship_Velocity_Squared)
-			{
-				this.rigid_Body_2D.AddForce(((this.rigid_Body_2D.velocity.normalized * this.maximum_Ship_Velocity) - this.rigid_Body_2D.velocity) * this.rigid_Body_2D.mass / Time.fixedDeltaTime);
-			}
-
-			//Left Rotational Thrusters- adds a positive torque equal to the rate_Of_Rotational_Acceleration to the object but caps the velocity up to its maximum_Rotational_Velocity; also activates the back-right and front-left thrusters
-//			Debug.Log(Input.GetAxis("Turn"));
-			if(Input.GetAxis("Turn") < 0)
-			{
-				this.rigid_Body_2D.angularVelocity = this.left_Rotational_Thrusters.rotational_Velocity;
-/*				if(this.rigid_Body_2D.angularVelocity < this.maximum_Ship_Rotational_Velocity)
-				{
-					this.rigid_Body_2D.AddTorque(this.left_Rotational_Thrusters.rate_Of_Acceleration * this.rigid_Body_2D.mass);
-				}
-				else
-				{
-					this.rigid_Body_2D.angularVelocity = this.maximum_Ship_Rotational_Velocity;
-				}*/
-				for(int i = 0; i < this.left_Rotational_Thruster_Emissions.Length; i++)
-				{
-					this.left_Rotational_Thruster_Emissions[i].enabled = true;
-				}
-				for(int i = 0; i < this.left_Rotational_Thruster_Audio_Sources.Length; i++)
-				{
-					this.left_Rotational_Thruster_Audio_Sources[i].volume = 1.0f;
-				}
-			}
-			//Right Rotational Thrusters- adds a negative torque equal to the negative rate_Of_Rotational_Acceleration to the object but caps the velocity up to the negative of its maximum_Rotational_Velocity; also activates the back-left and front-right thrusters
-			else if(Input.GetAxis("Turn") > 0)
-			{
-				this.rigid_Body_2D.angularVelocity = -this.right_Rotational_Thrusters.rotational_Velocity;
-/*				if(this.rigid_Body_2D.angularVelocity > -this.maximum_Ship_Rotational_Velocity)
-				{
-					this.rigid_Body_2D.AddTorque(-this.right_Rotational_Thrusters.rate_Of_Acceleration * this.rigid_Body_2D.mass);
-				}
-				else
-				{
-					this.rigid_Body_2D.angularVelocity = -this.maximum_Ship_Rotational_Velocity;
-				}*/
-				for(int i = 0; i < this.right_Rotational_Thruster_Emissions.Length; i++)
-				{
-					this.right_Rotational_Thruster_Emissions[i].enabled = true;
-				}
-				for(int i = 0; i < this.right_Rotational_Thruster_Audio_Sources.Length; i++)
-				{
-					this.right_Rotational_Thruster_Audio_Sources[i].volume = 1.0f;
-				}
-			}
-			else
-			{
-				this.rigid_Body_2D.angularVelocity = 0.0f;
 			}
 		}
     }

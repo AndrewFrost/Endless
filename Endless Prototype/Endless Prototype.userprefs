@@ -1,16 +1,16 @@
 ﻿<Properties StartupItem="Assembly-CSharp.csproj">
   <MonoDevelop.Ide.Workspace ActiveConfiguration="Debug" PreferredExecutionTarget="Unity.Instance.Unity Editor" />
-  <MonoDevelop.Ide.Workbench ActiveDocument="Assets/Menu Assets/MenuScripts/ControllerHandler.cs">
+  <MonoDevelop.Ide.Workbench ActiveDocument="Assets/Resources/Scripts/Ship_Controls.cs">
     <Files>
-      <File FileName="Assets/Menu Assets/MenuScripts/ControllerHandler.cs" Line="269" Column="6" />
-      <File FileName="Assets/Resources/Scripts/Ship_Controls.cs" Line="1" Column="1" />
+      <File FileName="Assets/Resources/Scripts/Ship_Controls.cs" Line="503" Column="69" />
+      <File FileName="Assets/Menu Assets/MenuScripts/ControlMapping.cs" Line="438" Column="1" />
+      <File FileName="Assets/Menu Assets/MenuScripts/ControllerHandler.cs" Line="1" Column="1" />
       <File FileName="Assets/Resources/Scripts/AsteroidSpawner.cs" Line="1" Column="1" />
       <File FileName="Assets/Resources/Scripts/Health_Statistics.cs" Line="1" Column="1" />
       <File FileName="Assets/Resources/Scripts/AsteroidController.cs" Line="1" Column="1" />
       <File FileName="Assets/Resources/Scripts/Ship_Generator.cs" Line="1" Column="1" />
       <File FileName="Assets/Resources/Scripts/Projectile.cs" Line="1" Column="1" />
       <File FileName="Assets/DeleteAsteroids.cs" Line="1" Column="1" />
-      <File FileName="Assets/Menu Assets/MenuScripts/ControlMapping.cs" Line="1" Column="1" />
     </Files>
   </MonoDevelop.Ide.Workbench>
   <MonoDevelop.Ide.DebuggingService.Breakpoints>
