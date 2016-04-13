@@ -69,7 +69,6 @@ public class Ship_Controls : MonoBehaviour
 	public Projectile_Settings primary_Projectile_Settings;
 	public Projectile_Settings secondary_Projectile_Settings;
 //	public Projectile_Settings special_Projectile_Settings;
-    public bool weaponsCannotFire = false;
 
 	[Header("Thruster Settings")]
 	public float maximum_Ship_Velocity;
@@ -129,8 +128,8 @@ public class Ship_Controls : MonoBehaviour
     //May need to change to public and just hide in editor so changes in maximum velocity can be updated or add a setter tied to Velocity and Velocity_Squared
     [HideInInspector]
     public float maximum_Ship_Velocity_Squared;
-
-    private float next_Fire_Available;
+    [HideInInspector]
+    public float next_Fire_Available;
 
 
     private void Awake()
@@ -385,7 +384,6 @@ public class Ship_Controls : MonoBehaviour
 			{
 				if(Time.fixedTime > next_Fire_Available)
 				{
-                    weaponsCannotFire = true;
                     next_Fire_Available = Time.fixedTime + this.primary_Projectile_Settings.projectile_Burst_Delay;
                     for (int i = 0; i < this.primary_Projectile_Settings.projectiles_Per_Burst; i++)
                     {
@@ -439,7 +437,6 @@ public class Ship_Controls : MonoBehaviour
 			{
 				if(next_Fire_Available < Time.fixedTime)
 				{
-                    weaponsCannotFire = true;
                     next_Fire_Available = Time.fixedTime + this.secondary_Projectile_Settings.projectile_Burst_Delay;
                     for (int i = 0; i < this.secondary_Projectile_Settings.projectiles_Per_Burst; i++)
                     {

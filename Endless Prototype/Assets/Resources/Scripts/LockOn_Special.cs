@@ -39,7 +39,7 @@ public class LockOn_Special : MonoBehaviour {
             damageMod = 0;
             secondsSinceFire = 0;
         }
-        if(!shipControls.weaponsCannotFire)
+        if(shipControls.next_Fire_Available < Time.fixedTime)
         {
             if(Input.GetAxis("Fire1") > 0)
             {

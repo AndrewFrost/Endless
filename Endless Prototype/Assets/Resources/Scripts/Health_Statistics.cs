@@ -34,7 +34,6 @@ public class Health_Statistics : MonoBehaviour
 
 	private void OnCollisionEnter2D(Collision2D collision)
 	{
-        shieldStats = (Shield_Statistics)GetComponent("Shield_Statistics");
 		if(shieldStats != null)
 		{
 	        shieldStats.regenActive = false;
