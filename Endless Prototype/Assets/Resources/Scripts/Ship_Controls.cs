@@ -268,21 +268,21 @@ public class Ship_Controls : MonoBehaviour
     {
 		if(this.player_Controlled == true)
 		{
-			//Toggles the camera between centering above and attaching to the player transform and detaching from the player
-//			if(Input.GetKeyDown("space"))
-//			{
-//				if(this.player_Camera.transform.parent == null)
-//				{
-//					this.player_Camera.transform.parent = this.transform;
-//					this.player_Camera.transform.localPosition = Ship_Controls.zero_Vector3;
-//				}
-//				else
-//				{
-	//				this.player_Camera.transform.position = this.transform.position + Ship_Controls.zero_Vector3;
-	//				this.player_Camera.transform.parent = null;
-//				}
-//			}
-			this.player_Camera.orthographicSize = Mathf.Clamp(this.player_Camera.orthographicSize + (Input.GetAxis("Zoom Out") > 0.001f ? this.player_Camera.orthographicSize * -0.05f : Input.GetAxis("Zoom In") > 0.001f? this.player_Camera.orthographicSize * 0.05f : 0), 20.0f, 500.0f);
+            //Toggles the camera between centering above and attaching to the player transform and detaching from the player
+            //			if(Input.GetKeyDown("space"))
+            //			{
+            //				if(this.player_Camera.transform.parent == null)
+            //				{
+            //					this.player_Camera.transform.parent = this.transform;
+            //					this.player_Camera.transform.localPosition = Ship_Controls.zero_Vector3;
+            //				}
+            //				else
+            //				{
+            //				this.player_Camera.transform.position = this.transform.position + Ship_Controls.zero_Vector3;
+            //				this.player_Camera.transform.parent = null;
+            //				}
+            //			}
+            this.player_Camera.orthographicSize = 165;// Mathf.Clamp(this.player_Camera.orthographicSize + (Input.GetAxis("Zoom Out") > 0.001f ? this.player_Camera.orthographicSize * -0.05f : Input.GetAxis("Zoom In") > 0.001f? this.player_Camera.orthographicSize * 0.05f : 0), 20.0f, 500.0f);
 			this.player_Camera.transform.localPosition = new Vector3(this.player_Camera.transform.localPosition.x, this.player_Camera.transform.localPosition.y, -this.player_Camera.orthographicSize);	//Set the physical location of the camera to represent the zoom-level
 			}
 		}
