@@ -10,7 +10,8 @@ public class Projectile : MonoBehaviour
 	private void Start()
 	{
 		Gravity.affected_Rigid_Bodies_List.Add(this.gameObject.GetComponent<Rigidbody2D>());
-		Object.Destroy(this.gameObject, this.duration);
+		this.Invoke("destroy", this.duration);
+//		Object.Destroy(this.gameObject, this.duration);
 	}
 
 	private void OnCollisionEnter2D(Collision2D collision)
@@ -61,6 +62,11 @@ public class Projectile : MonoBehaviour
 		temporary_Audio_Source_Properties.rolloffMode = original_Audio_Source_Properties.rolloffMode;
 		temporary_Audio_Source_Properties.Play();
 		Object.Destroy(audio_Container, temporary_Audio_Source_Properties.clip.length);
-		Object.Destroy(this.gameObject);
+		PhotonNetwork.Destroy(this.gameObject);
+	}
+
+	private void destroy()
+	{
+		PhotonNetwork.Destroy(this.gameObject);
 	}
 }

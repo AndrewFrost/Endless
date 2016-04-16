@@ -48,19 +48,22 @@ public class Scene_Manager : MonoBehaviour
 	}
 
 	[PunRPC]
-	void buffered_Photon_Network_Instantiate(string prefab_Name, Vector3 initial_Position, Quaternion initial_Rotation, int group_Index, int owner_Index)
+	void buffered_Photon_Network_Instantiate(Vector3 initial_Position, Quaternion initial_Rotation, int group_Index, int owner_Index)
 	{
-		GameObject player_Ship = PhotonNetwork.Instantiate(prefab_Name, new Vector3(0.0f, 0.0f, 0.0f), Quaternion.identity, 0);
-		player_Ship.GetComponent<PhotonView>().TransferOwnership(PhotonNetwork.playerList[owner_Index]);
+		if(PhotonNetwork.playerList[owner_Index] == PhotonNetwork.player)
+		{
+			GameObject player_Ship = PhotonNetwork.Instantiate(GameObject.Find("GameMenuManager").GetComponent<GameManager>().returnNameofShip(), new Vector3(0.0f, 0.0f, 0.0f), Quaternion.identity, 0);
+			player_Ship.GetComponent<PhotonView>().TransferOwnership(PhotonNetwork.playerList[owner_Index]);
+		}
 //		player_Ship.GetComponentInChildren<Health_Statistics>().owner = PhotonNetwork.playerList[owner_Index];
 	}
 
 	public void delay_Launch_Level_Public()
 	{
-		this.StartCoroutine(delay_Laun_Level_Local());
+		this.StartCoroutine(delay_Launch_Level_Local());
 	}
 
-	private System.Collections.IEnumerator delay_Laun_Level_Local()
+	private System.Collections.IEnumerator delay_Launch_Level_Local()
 	{
 		Debug.Log("Waiting for 3 seconds...");
 		yield return new WaitForSeconds(3);
@@ -68,7 +71,7 @@ public class Scene_Manager : MonoBehaviour
 		for(int i = 0; i < PhotonNetwork.playerList.Length; i++)
 		{
 			Debug.Log("Instantiating a ship.");
-			Object.FindObjectOfType<Scene_Manager>().gameObject.GetComponent<PhotonView>().RPC("buffered_Photon_Network_Instantiate", PhotonTargets.MasterClient, "LockON Prototype v4", new Vector3(0.0f, 0.0f, 0.0f), Quaternion.identity, 0, i);
+			Object.FindObjectOfType<Scene_Manager>().gameObject.GetComponent<PhotonView>().RPC("buffered_Photon_Network_Instantiate", PhotonTargets.AllBuffered, new Vector3(0.0f, 0.0f, 0.0f), Quaternion.identity, 0, i);
 		}
 	}
 }
