@@ -502,14 +502,7 @@ public class Ship_Controls : MonoBehaviour
                 || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.ACmoveBack.keyCode) ? -1.0f : Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.moveForward.keyCode) 
                 || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.moveForward.keyCode) ? 1.0f : 0.0f
                 );
-            string ps4name = "Wireless Controller";
-            string ps4mac = "Unknown Wireless Controller";
-            //check what controller is plugged in
-            for (int i = 0; i < Input.GetJoystickNames().Length; i++)
-            {
-                if (ps4name == Input.GetJoystickNames()[i] || ps4mac == Input.GetJoystickNames()[i])
-                    leftJoystick.y = -leftJoystick.y;
-            }
+           
 
             this.rigid_Body_2D.AddForce(leftJoystick * this.rate_Of_Acceleration * this.rigid_Body_2D.mass);
 
