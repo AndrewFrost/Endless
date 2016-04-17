@@ -494,9 +494,24 @@ public class Ship_Controls : MonoBehaviour
 
 			//Movement Code
 			//Assigns a vector corresponding to the inputs from the Input Manager (Axes) or GameManager (Menu Mappings)
-			Vector2 leftJoystick = new Vector2(Input.GetAxis("Horizontal") != 0.0f ? Input.GetAxis("Horizontal") : Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.moveLeft.keyCode) || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.ACmoveLeft.keyCode) ? -1.0f : Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.moveRight.keyCode) || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.ACmoveRight.keyCode) ? 1.0f : 0.0f, Input.GetAxis("Vertical") != 0.0f ? Input.GetAxis("Vertical") : Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.moveBack.keyCode) || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.ACmoveBack.keyCode) ? -1.0f : Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.moveForward.keyCode) || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.moveForward.keyCode) ? 1.0f : 0.0f);
+			Vector2 leftJoystick = new Vector2(
+                   Input.GetAxis("Horizontal") != 0.0f ? Input.GetAxis("Horizontal") : Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.moveLeft.keyCode) 
+                || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.ACmoveLeft.keyCode) ? -1.0f : Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.moveRight.keyCode) 
+                || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.ACmoveRight.keyCode) ? 1.0f : 0.0f, 
+                   Input.GetAxis("Vertical") != 0.0f ? Input.GetAxis("Vertical") : Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.moveBack.keyCode) 
+                || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.ACmoveBack.keyCode) ? -1.0f : Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.moveForward.keyCode) 
+                || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.moveForward.keyCode) ? 1.0f : 0.0f
+                );
+            string ps4name = "Wireless Controller";
+            string ps4mac = "Unknown Wireless Controller";
+            //check what controller is plugged in
+            for (int i = 0; i < Input.GetJoystickNames().Length; i++)
+            {
+                if (ps4name == Input.GetJoystickNames()[i] || ps4mac == Input.GetJoystickNames()[i])
+                    leftJoystick.y = -leftJoystick.y;
+            }
 
-			this.rigid_Body_2D.AddForce(leftJoystick * this.rate_Of_Acceleration * this.rigid_Body_2D.mass);
+            this.rigid_Body_2D.AddForce(leftJoystick * this.rate_Of_Acceleration * this.rigid_Body_2D.mass);
 
 			if(this.rigid_Body_2D.velocity.sqrMagnitude > this.maximum_Ship_Velocity_Squared)
 			{
