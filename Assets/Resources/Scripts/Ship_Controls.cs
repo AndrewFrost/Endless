@@ -252,9 +252,10 @@ public class Ship_Controls : MonoBehaviour
 		{
 			this.player_Controlled = true;
 			this.player_Camera = GameObject.Find("Ship Camera").GetComponent<Camera>();
-			this.player_Camera.transform.parent = this.gameObject.transform;
-			this.player_Camera.gameObject.transform.localPosition = new Vector3(0.0f, 0.0f, this.player_Camera.gameObject.transform.localPosition.z);
-			this.player_Camera.gameObject.transform.rotation = Quaternion.identity;
+			this.player_Camera.GetComponent<Ship_Camera>().attached_To = this.gameObject;
+			//this.player_Camera.transform.parent = this.gameObject.transform;
+			//this.player_Camera.gameObject.transform.localPosition = new Vector3(0.0f, 0.0f, this.player_Camera.gameObject.transform.localPosition.z);
+			//this.player_Camera.gameObject.transform.rotation = Quaternion.identity;
 //			this.health_Statistics.respawn_On_Death = true;
 		}
 		else
@@ -301,14 +302,14 @@ public class Ship_Controls : MonoBehaviour
 	{
 		if(this.player_Controlled == true)
 		{
-			if(this.player_Camera.transform.parent == this.transform)
-			{
-				this.player_Camera.transform.localEulerAngles = -this.transform.localEulerAngles;
-			}
-			else
-			{
-				this.player_Camera.transform.rotation = Quaternion.identity;
-			}
+//			if(this.player_Camera.transform.parent == this.transform)
+//			{
+//				this.player_Camera.transform.localEulerAngles = -this.transform.localEulerAngles;
+//			}
+//			else
+//			{
+//				this.player_Camera.transform.rotation = Quaternion.identity;
+//			}
 		}
 	}
 

@@ -4,7 +4,6 @@ public class Projectile : MonoBehaviour
 {
 	[HideInInspector]
 	public float duration;
-	[HideInInspector]
 	public float damage;
 
 	private void Start()
