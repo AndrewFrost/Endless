@@ -39,9 +39,9 @@ public class Health_Statistics : MonoBehaviour
 	        shieldStats.regenActive = false;
 //			print("Shield Strength = " + shieldStats.shield_Strength);
 		}
- //       print("Hull Strength = " + this.hull_Integrity);
+        print(this.derived_From_Prefab.ToString() + " Hull Strength = " + this.hull_Integrity);
 
-        if (shieldStats == null || shieldStats.shield_Strength == 0)
+        if (shieldStats == null || shieldStats.shield_Strength == 0 || collision.gameObject.tag == "Bullet")
         {
             if (collision.gameObject.tag != "Bullet" && collision.gameObject.tag != "Plasma" && collision.gameObject.tag != "Explosive")
             {

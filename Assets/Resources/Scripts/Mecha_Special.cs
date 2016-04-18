@@ -24,7 +24,7 @@ public class Mecha_Special : MonoBehaviour {
             speedModifier = healthStats.hull_Integrity / healthStats.maximum_Hull_Integrity;
             shipControls.maximum_Ship_Velocity = baseVelocity + (baseVelocity * (1.0f - speedModifier));
             shipControls.maximum_Ship_Velocity_Squared = shipControls.maximum_Ship_Velocity * shipControls.maximum_Ship_Velocity;
-            print("New max speed = " + shipControls.maximum_Ship_Velocity);
+            //print("New max speed = " + shipControls.maximum_Ship_Velocity);
         }
 	}
 }
