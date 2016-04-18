@@ -31,7 +31,7 @@ public class AsteroidController : MonoBehaviour {
         
 		if(transform.position.x < min.x)
         {
-            Destroy(gameObject);
+            PhotonNetwork.Destroy(gameObject);
         }
 
 	}

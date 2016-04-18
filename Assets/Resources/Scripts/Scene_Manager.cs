@@ -52,7 +52,7 @@ public class Scene_Manager : MonoBehaviour
 	{
 		if(PhotonNetwork.playerList[owner_Index] == PhotonNetwork.player)
 		{
-			GameObject player_Ship = PhotonNetwork.Instantiate(GameObject.Find("GameMenuManager").GetComponent<GameManager>().returnNameofShip(), new Vector3(0.0f, 0.0f, 0.0f), Quaternion.identity, 0);
+			GameObject player_Ship = PhotonNetwork.Instantiate(GameObject.Find("GameMenuManager").GetComponent<GameManager>().returnNameofShip(), new Vector3(Random.Range(-500, 500), owner_Index * 125.0f, 0.0f), Quaternion.identity, 0);
 			player_Ship.GetComponent<PhotonView>().TransferOwnership(PhotonNetwork.playerList[owner_Index]);
 		}
 //		player_Ship.GetComponentInChildren<Health_Statistics>().owner = PhotonNetwork.playerList[owner_Index];
