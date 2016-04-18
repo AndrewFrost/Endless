@@ -866,9 +866,9 @@ public class ControlMapping : MonoBehaviour
         xboxOnekeys = new System.Collections.Generic.List<int>();
 
         //pc
-        int rightclick = (int)KeyCode.Mouse2;
+        int rightclick = (int)KeyCode.Mouse1;
         blackKeys.Add(rightclick);
-        int leftclick = (int)KeyCode.Mouse1;
+        int leftclick = (int)KeyCode.Mouse0;
         blackKeys.Add(leftclick);
         int a = (int)KeyCode.A;
         blackKeys.Add(a);
