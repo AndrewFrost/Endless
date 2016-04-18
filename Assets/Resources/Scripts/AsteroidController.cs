@@ -25,7 +25,8 @@ public class AsteroidController : MonoBehaviour {
 //        transform.position = position;
 
         //this is the bottom-left point of the screen
-        Vector2 min = new Vector2(-500, 0);
+		Vector2 min = new Vector2(-500, 2800);
+		Vector2 max = new Vector2(500, -2800);
 
         //if the asteroid goes outside the map then destroy it
         
@@ -33,6 +34,19 @@ public class AsteroidController : MonoBehaviour {
         {
             PhotonNetwork.Destroy(gameObject);
         }
+		if(transform.position.x > max.x)
+		{
+			PhotonNetwork.Destroy(gameObject);
+		}
+		if(transform.position.y > min.y)
+		{
+			PhotonNetwork.Destroy(gameObject);
+		}
+		if(transform.position.y < max.y)
+		{
+			PhotonNetwork.Destroy(gameObject);
+		}
+
 
 	}
 
