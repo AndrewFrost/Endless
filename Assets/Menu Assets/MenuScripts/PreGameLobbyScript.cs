@@ -33,8 +33,6 @@ public class PreGameLobbyScript : MonoBehaviour
     //sets up the lobby for the player
     public void OnLoad()
     {
-		PhotonNetwork.automaticallySyncScene = true;
-
         this.finalLauncher = 0;
 
         //set the button to false to determine if client is the master or not
@@ -49,20 +47,7 @@ public class PreGameLobbyScript : MonoBehaviour
         MatchActionButton = GameObject.Find("ButtonActionObject");
         GrabThatScript = MatchActionButton.GetComponent<MatchMakingClicks>();
 
-        //sets the ship name up and sprite of the ship
-        ShipName.GetComponentInChildren<Text>().text = "Ship Selected: " + scriptFinder.returnNameofShip();
-        Sprite theShipImage = Resources.Load<Sprite>(scriptFinder.returnNameofPath());
-        Debug.Log("Ship path is" + scriptFinder.returnNameofPath());
-        Debug.Log("Ship name is " + scriptFinder.returnNameofShip());
-        if (theShipImage)
-        {
-            ShipImage.GetComponentInChildren<Image>().sprite = theShipImage;
-        }
-        else
-        {
-            Debug.LogError("Sprite not found", this);
-
-        }
+      
 
         //programmer debugging
         Debug.Log("Beginning of on load " + GrabThatScript.ReturnRoom());
@@ -313,10 +298,8 @@ public class PreGameLobbyScript : MonoBehaviour
 
         if(finalLauncher == playerlist.Length)
         {
-            //DO COUNTDOWN AND LAUNCH
-
-			PhotonNetwork.LoadLevel("AsteroidField");
-			Object.FindObjectOfType<Scene_Manager>().delay_Launch_Level_Public();
+            PhotonNetwork.LoadLevel("AsteroidField");
+            Object.FindObjectOfType<Scene_Manager>().delay_Launch_Level_Public();
 
             Debug.Log("FUCKING LAUNCH IT BEBEB");
 

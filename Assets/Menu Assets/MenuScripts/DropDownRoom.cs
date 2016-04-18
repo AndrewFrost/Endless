@@ -39,7 +39,7 @@ public class DropDownRoom : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         isOpen = true;
         this.children = new System.Collections.Generic.List<DropdownChild>();
 
-        InvokeRepeating("CheckThemRooms", 2, 3.0f);
+        InvokeRepeating("CheckThemRooms", 2, 2.0f);
             
 	}
 	
@@ -175,6 +175,9 @@ public class DropDownRoom : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 //[System.Serializable]
 public class DropdownChild
 {
+    //playerbutton
+    private GameObject shuttleButton;
+
     //personal inforamtion about the child
     public GameObject childobj;
     public Text childText;
@@ -208,6 +211,8 @@ public class DropdownChild
         this.NameClicked = "";
         this.roomName = rName;
 
+        shuttleButton = GameObject.Find("DropDownRoomChoice");
+
         childobj = Utility.NewButton(nameinUnity, roomName, parent.container).gameObject;
 
         childobj.AddComponent<LayoutElement>();
@@ -229,9 +234,10 @@ public class DropdownChild
         if (childobj == null)
             return false;
 
-        float efloat = 75;
+        float efloat = shuttleButton.GetComponent<RectTransform>().rect.height;
         ///set layout element minhieght
         element.minHeight = efloat;
+        
 
         ///set image sprite and type
         image.sprite = parent.image.sprite;
@@ -240,11 +246,13 @@ public class DropdownChild
         ///set button noraml, highlighted pressed colors
         ///
         ColorBlock b = button.colors;
-        b.normalColor = Color.cyan;
-        b.highlightedColor = Color.green;
-        b.pressedColor = Color.red;
-        childText.color = Color.white;
+
+       // b.normalColor = Color.cyan;
+        //b.highlightedColor = Color.green;
+        //b.pressedColor = Color.red;
+        childText.color = Color.red;
         button.colors = b;
+        b.highlightedColor = Color.green;
 
         //set button onclick
         button.onClick = childEvents;

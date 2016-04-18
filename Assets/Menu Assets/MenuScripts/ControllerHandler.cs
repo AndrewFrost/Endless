@@ -2,6 +2,7 @@
 using System.Collections;
 using UnityEngine.UI;
 using System.Collections.Generic;
+using System;
 
 public class ControllerHandler : MonoBehaviour
 {
@@ -105,8 +106,8 @@ public class ControllerHandler : MonoBehaviour
     private float minimal;
     private float maximal;
     private int count;
-   
 
+  
 
 
     // Use this for initialization
@@ -263,16 +264,14 @@ public class ControllerHandler : MonoBehaviour
     void Update()
     {
 
-
-
-
-			//Debug.Log ("name is " + Input.GetJoystickNames () [0]);
-		
-
         checkCoreRoutine();
         checkwhichScript();
         checkwhichResponse();
         makeSure();
+        //Debug.Log("Count is: " + count);
+        detectPressedKeyOrButton();
+        
+        //Debug.Log(Application.platform);
 
     }
     public void checkCoreRoutine()
@@ -720,7 +719,7 @@ public class ControllerHandler : MonoBehaviour
         }
 
         //your down traverse joystick
-        if ((Input.GetAxis("Vertical") == 1))
+        if ((Input.GetAxis("AllVert") == 1))
         {
 
             minimal += 0.17f;
@@ -756,7 +755,7 @@ public class ControllerHandler : MonoBehaviour
 
 
         //up joystick traverse
-        if (Input.GetAxis("Vertical") == -1)
+        if (Input.GetAxis("AllVert") == -1)
         {
             maximal -= 0.17f;
 
@@ -774,10 +773,10 @@ public class ControllerHandler : MonoBehaviour
 
         }
 
-
-
-        //select
-        if (Input.GetKeyDown((KeyCode)script.userControlsKeyboard.Mselectmenu.keyCode))
+        //control menu select
+        if ((controlmenu == true && Input.GetKeyDown((KeyCode)script.userControlsKeyboard.Mselectmenu.keyCode)) ||
+            (controlmenu == true && Input.GetKeyDown((KeyCode)KeyCode.Return)) || (controlmenu == true && 
+            Input.GetKeyDown((KeyCode)KeyCode.Mouse0)) )
         {
             for (int i = 0; i < theButton.Count; i++)
             {
@@ -795,7 +794,28 @@ public class ControllerHandler : MonoBehaviour
 
 
 
-        //select active controller     
+
+        //select
+        if (Input.GetKeyDown((KeyCode)script.userControlsKeyboard.Mselectmenu.keyCode)) 
+        {
+            for (int i = 0; i < theButton.Count; i++)
+            {
+                if (theButton[i].isActive == true)
+                {
+                    //Debug.Log(theButton[i].button + " is being selected");
+                    theButton[i].button.onClick.Invoke();
+                    count = 0;
+                }
+
+            }
+
+        }
+
+
+
+
+        
+
         if (Input.GetKeyDown((KeyCode)script.userControlsKeyboard.ACMselectmenu.keyCode))
         {
             //Debug.Log("count is " + count);
@@ -813,6 +833,7 @@ public class ControllerHandler : MonoBehaviour
             }
 
         }
+    
 
         EscapeButton();
 
@@ -977,6 +998,7 @@ public class ControllerHandler : MonoBehaviour
                      {
 
                          RMlaunch.onClick.Invoke();
+                         count = 0;
                      }
 
 
@@ -997,6 +1019,7 @@ public class ControllerHandler : MonoBehaviour
                     {
 
                         RMready.onClick.Invoke();
+                        count = 0;
                     }
 
 
@@ -1084,6 +1107,14 @@ public class ControllerHandler : MonoBehaviour
 
 
 
+    }
+    public void detectPressedKeyOrButton()
+    {
+        foreach (KeyCode kcode in Enum.GetValues(typeof(KeyCode)))
+        {
+            if (Input.GetKeyDown(kcode))
+                Debug.Log("KeyCode down: " + kcode);
+        }
     }
 
 

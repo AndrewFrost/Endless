@@ -9,8 +9,8 @@ public class DropDownPlayers : MonoBehaviour, IPointerEnterHandler, IPointerExit
 {
 
     ///creates a dynamic list of the current players in the room
-
-
+  
+     
     //children and parent instance variables
     public RectTransform container;
     public bool isOpen;
@@ -288,6 +288,10 @@ public class DropDownPlayers : MonoBehaviour, IPointerEnterHandler, IPointerExit
 //[System.Serializable]
 public class DropDownPlayerChild
 {
+
+    //playerbutton
+    private GameObject playerButton;
+
     //personal inforamtion about the child
     public GameObject childobj;
     public Text childText;
@@ -306,6 +310,7 @@ public class DropDownPlayerChild
     //private PreGameLobbyScript ScriptBuddy;
     private PhotonPlayer[] playerlist;
 
+   
     
 
     ///constructor
@@ -318,31 +323,28 @@ public class DropDownPlayerChild
         childobj = Utility.NewButton(nameinUnity, playerName, parent.container).gameObject;
 
         childobj.AddComponent<LayoutElement>();
+        
 
         childText = childobj.GetComponentInChildren<Text>();
 
         childEvents = button.onClick;
 
+        playerButton = GameObject.Find("DropDownPlayers");
+       
         if(PhotonNetwork.isMasterClient)
         {
             
-            Debug.Log("You are the master!");
+            //Debug.Log("You are the master!");
             childEvents.AddListener(delegate { Selected(); });
 
         }
         else
         {
             
-            Debug.Log("You are not the master!");
+            //Debug.Log("You are not the master!");
         }
 
-        
-
-        ///may or may not need this//
-        //LobbyBuddy = GameObject.Find("RoomActionObject");
-        //ScriptBuddy = LobbyBuddy.GetComponent<PreGameLobbyScript>();
-
-
+    
 
     }
 
@@ -352,7 +354,7 @@ public class DropDownPlayerChild
         if (childobj == null)
             return false;
 
-        float efloat = 75;
+        float efloat = playerButton.GetComponent<RectTransform>().rect.height;
         ///set layout element minhieght
         element.minHeight = efloat;
 
@@ -361,16 +363,39 @@ public class DropDownPlayerChild
         image.type = parent.image.type;
 
         ///set button noraml, highlighted pressed colors
-       
+
+     
+        //get vector of rotation and placement
+        Vector3 yahs = playerButton.transform.rotation.eulerAngles;
+        float z = playerButton.transform.position.z;
+        float x = playerButton.transform.position.x;
+        float y = playerButton.transform.position.y;
+
+
+        //Debug.Log("player button z " + playerButton.transform.position.z);
+        //Debug.Log("player button x " + playerButton.transform.position.x);
+        //Debug.Log("player button y " + playerButton.transform.position.y);
+
+        //set them to the new childobj
+        childobj.transform.position = new Vector3(x, y, z );
+        childobj.transform.Rotate(yahs);
+
+        //childobj.transform.Rotate(new Vector3(0.0f, 1.5f, 0.0f));
+
 
         playerlist = PhotonNetwork.playerList;
 
         ColorBlock b = button.colors;
 
-        b.normalColor = Color.cyan;
+        //b.normalColor = Color.cyan;
         b.highlightedColor = Color.green;
-        b.pressedColor = Color.red;
+        //b.pressedColor = Color.red;
         childText.color = Color.white;
+
+
+       // Debug.Log("child button z " + childobj.transform.position.z);
+       // Debug.Log("child button x " + childobj.transform.position.x);
+       // Debug.Log("child button y " + childobj.transform.position.y);
 
 
         if (playerlist.Length > 0)
@@ -383,9 +408,9 @@ public class DropDownPlayerChild
                     if ((bool)playerlist[i].customProperties["Ready"] == true)
                     {
                         //Debug.Log("STUCK IN HERE");
-                        b.normalColor = Color.green;
-                        b.highlightedColor = Color.green;
-                        b.pressedColor = Color.green;
+                        //b.normalColor = Color.blue;
+                       // b.highlightedColor = Color.blue;
+                        //b.pressedColor = Color.blue;
                         childText.color = Color.red;
 
                     }

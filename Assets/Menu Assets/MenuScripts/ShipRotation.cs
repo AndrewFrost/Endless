@@ -17,6 +17,8 @@ public class ShipRotation : MonoBehaviour {
     public Text thrust;
     public Text primWeapon;
     public Text secondWeapon;
+    public Text roomshipN;
+    public Image roomShipImage;
     
     
     private struct shipvalues
@@ -36,6 +38,7 @@ public class ShipRotation : MonoBehaviour {
     private shipvalues lockonz;
     private shipvalues mechaz;
     private shipvalues jupiter;
+    private shipvalues souleater;
     private List<shipvalues> shipInfo;
 
     private string CurrentShip;
@@ -53,8 +56,8 @@ public class ShipRotation : MonoBehaviour {
         lockonz.hullvalue = "15%";
         lockonz.shieldvalue = "15%";
         lockonz.thrusters = "Medium";
-        lockonz.primweapon = "Shotgun Blast[bullets]";
-        lockonz.secondweapon = "Laser Spike[plasma]";
+        lockonz.primweapon = "Shotgun Blast";
+        lockonz.secondweapon = "Laser Spike";
         lockonz.rotationNumber = 0;
         lockonz.path = "Sprites/Ship/LockONSprite";
        
@@ -64,8 +67,8 @@ public class ShipRotation : MonoBehaviour {
         mechaz.hullvalue = "15%";
         mechaz.shieldvalue = "15%";
         mechaz.thrusters = "Strong";
-        mechaz.primweapon = "Machine Gun[bullets]";
-        mechaz.secondweapon = "Twin Laser Burst[plasma]";
+        mechaz.primweapon = "Machine Gun";
+        mechaz.secondweapon = "Twin Laser Burst";
         mechaz.rotationNumber = 1;
         mechaz.path = "Sprites/Ship/PotentialShipSprite";
 
@@ -75,10 +78,20 @@ public class ShipRotation : MonoBehaviour {
         jupiter.hullvalue = "25%";
         jupiter.shieldvalue = "20%";
         jupiter.thrusters = "Weak";
-        jupiter.primweapon = "Dual Laser Cannons[plasma]";
-        jupiter.secondweapon = "Photon Torpedos[Explosive]";
+        jupiter.primweapon = "Dual Laser Cannons";
+        jupiter.secondweapon = "Photon Torpedos";
         jupiter.rotationNumber = 2;
         jupiter.path = "Sprites/Ship/Jupiter";
+
+        //will be 3
+        souleater.shipname = "SoulEater";
+        souleater.hullvalue = "20%";
+        souleater.shieldvalue = "15%";
+        souleater.thrusters = "Weak";
+        souleater.primweapon = "Magnetic Field";
+        souleater.secondweapon = "Homing Rocket";
+        souleater.rotationNumber = 3;
+        souleater.path = "Sprites/Ship/souleater";
 
 
         shipInfo = new System.Collections.Generic.List<shipvalues>();
@@ -89,6 +102,8 @@ public class ShipRotation : MonoBehaviour {
         shipInfo.Add(mechaz);
         //2
         shipInfo.Add(jupiter);
+        //3
+        shipInfo.Add(souleater);
 
 
     }
@@ -104,6 +119,7 @@ public class ShipRotation : MonoBehaviour {
         Sprite lockOn = Resources.Load<Sprite>(shipInfo[0].path);
         Sprite Mecha = Resources.Load<Sprite>(shipInfo[1].path);
         Sprite jupiter = Resources.Load<Sprite>(shipInfo[2].path);
+        Sprite souleater = Resources.Load<Sprite>(shipInfo[3].path);
 
         //0
         spriteRotation.Add(lockOn);
@@ -111,6 +127,8 @@ public class ShipRotation : MonoBehaviour {
         spriteRotation.Add(Mecha);
         //2
         spriteRotation.Add(jupiter);
+        //3
+        spriteRotation.Add(souleater);
 
       
 
@@ -118,9 +136,11 @@ public class ShipRotation : MonoBehaviour {
         if (spriteRotation[count])
         {
             shipimage.GetComponentInChildren<Image>().sprite = spriteRotation[count];
+            roomShipImage.GetComponentInChildren<Image>().sprite = spriteRotation[count];
             if (shipInfo[count].rotationNumber == count)
             {
                 shipN.GetComponentInChildren<Text>().text = "Ship Name: " + shipInfo[count].shipname;
+                roomshipN.GetComponentInChildren<Text>().text = "Ship Name: " + shipInfo[count].shipname;
                 CurrentShip = shipInfo[count].shipname;
                 CurrentPath = shipInfo[count].path;
                 hullV.GetComponentInChildren<Text>().text = "Hull value: " + shipInfo[count].hullvalue;
@@ -176,9 +196,11 @@ public class ShipRotation : MonoBehaviour {
         if (spriteRotation[count])
         {
             shipimage.GetComponentInChildren<Image>().sprite = spriteRotation[count];
+            roomShipImage.GetComponentInChildren<Image>().sprite = spriteRotation[count];
             if (shipInfo[count].rotationNumber == count)
             {
                 shipN.GetComponentInChildren<Text>().text = "Ship Name: " + shipInfo[count].shipname;
+                roomshipN.GetComponentInChildren<Text>().text = "Ship Name: " + shipInfo[count].shipname;
                 hullV.GetComponentInChildren<Text>().text = "Hull value: " + shipInfo[count].hullvalue;
                 CurrentShip = shipInfo[count].shipname;
                 CurrentPath = shipInfo[count].path;
