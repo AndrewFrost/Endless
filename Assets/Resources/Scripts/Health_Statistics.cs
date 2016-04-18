@@ -60,10 +60,10 @@ public class Health_Statistics : MonoBehaviour
                     if (this.is_Alive == true)
                     {
                         this.is_Alive = false;
-//                        if (this.gameObject.GetComponentInChildren<Camera>() != null)
-//                        {
-//                            this.gameObject.GetComponentInChildren<Camera>().transform.parent = null;
-//                        }
+                        if (this.gameObject.GetComponentInChildren<Camera>() != null)
+                        {
+                            this.gameObject.GetComponentInChildren<Camera>().transform.parent = null;
+                        }
 						if(this.death_Explosion_Name != "")
 						{
 							Object.Instantiate(Resources.Load(this.death_Explosion_Name), this.transform.position, this.transform.rotation);
@@ -91,10 +91,10 @@ public class Health_Statistics : MonoBehaviour
                 if(this.hull_Integrity <= 0)
                 {
                     this.is_Alive = false;
-//                    if (collision.gameObject.GetComponentInChildren<Camera>() != null)
-//                    {
-//                        collision.gameObject.GetComponentInChildren<Camera>().transform.parent = null;
-//                    }
+                    if (collision.gameObject.GetComponentInChildren<Camera>() != null)
+                    {
+                        collision.gameObject.GetComponentInChildren<Camera>().transform.parent = null;
+                    }
 					if(this.death_Explosion_Name != "")
 					{
 						Object.Instantiate(Resources.Load(this.death_Explosion_Name), collision.gameObject.transform.position, collision.gameObject.transform.rotation);

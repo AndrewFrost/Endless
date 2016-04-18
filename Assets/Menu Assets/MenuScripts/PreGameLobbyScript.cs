@@ -33,6 +33,8 @@ public class PreGameLobbyScript : MonoBehaviour
     //sets up the lobby for the player
     public void OnLoad()
     {
+		PhotonNetwork.automaticallySyncScene = true;
+
         this.finalLauncher = 0;
 
         //set the button to false to determine if client is the master or not

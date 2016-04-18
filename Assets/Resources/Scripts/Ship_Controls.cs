@@ -83,6 +83,7 @@ public class Ship_Controls : MonoBehaviour
 	public Rotational_Thruster_Settings right_Rotational_Thrusters;
 
 	[Header("Other")]
+	[HideInInspector]
 	public Camera player_Camera;
 	public Transform center_Of_Mass;
 	public bool player_Controlled;
@@ -142,7 +143,6 @@ public class Ship_Controls : MonoBehaviour
 
 	private void Start()
 	{
-		this.player_Camera.transform.parent = this.gameObject.transform;
 //		this.alive = true;
 		this.health_Statistics = this.GetComponent<Health_Statistics>();
 		this.rigid_Body_2D = this.GetComponent<Rigidbody2D>();
@@ -251,13 +251,17 @@ public class Ship_Controls : MonoBehaviour
 		if(PhotonNetwork.player == this.gameObject.GetComponent<PhotonView>().owner)
 		{
 			this.player_Controlled = true;
+			this.player_Camera = GameObject.Find("Ship Camera").GetComponent<Camera>();
+			this.player_Camera.transform.parent = this.gameObject.transform;
+			this.player_Camera.gameObject.transform.localPosition = new Vector3(0.0f, 0.0f, this.player_Camera.gameObject.transform.localPosition.z);
+			this.player_Camera.gameObject.transform.rotation = Quaternion.identity;
 //			this.health_Statistics.respawn_On_Death = true;
 		}
 		else
 		{
 			this.player_Controlled = false;
 //			this.health_Statistics.respawn_On_Death = false;
-			this.player_Camera.gameObject.SetActive(false);
+//			this.player_Camera.gameObject.SetActive(false);
 		}
 	}
 

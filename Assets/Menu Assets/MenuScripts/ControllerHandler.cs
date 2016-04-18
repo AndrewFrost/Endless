@@ -719,7 +719,7 @@ public class ControllerHandler : MonoBehaviour
         }
 
         //your down traverse joystick
-        if ((Input.GetAxis("AllVert") == 1))
+        if ((Input.GetAxis("Vertical") == 1))
         {
 
             minimal += 0.17f;
@@ -755,7 +755,7 @@ public class ControllerHandler : MonoBehaviour
 
 
         //up joystick traverse
-        if (Input.GetAxis("AllVert") == -1)
+        if (Input.GetAxis("Vertical") == -1)
         {
             maximal -= 0.17f;
 
