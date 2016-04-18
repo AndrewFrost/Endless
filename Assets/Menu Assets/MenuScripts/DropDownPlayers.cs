@@ -61,6 +61,8 @@ public class DropDownPlayers : MonoBehaviour, IPointerEnterHandler, IPointerExit
         Vector3 scale = container.localScale;
         scale.y = Mathf.Lerp(scale.y, isOpen ? 1 : 0, Time.deltaTime * 12);
         container.localScale = scale;
+
+
           
     }
     //scroll over 
@@ -323,18 +325,25 @@ public class DropDownPlayerChild
         childobj = Utility.NewButton(nameinUnity, playerName, parent.container).gameObject;
 
         childobj.AddComponent<LayoutElement>();
-        
+
+       
+
 
         childText = childobj.GetComponentInChildren<Text>();
 
         childEvents = button.onClick;
 
         playerButton = GameObject.Find("DropDownPlayers");
+
+
+
        
         if(PhotonNetwork.isMasterClient)
         {
             
             //Debug.Log("You are the master!");
+
+            //allows master to kick
             childEvents.AddListener(delegate { Selected(); });
 
         }
@@ -342,6 +351,7 @@ public class DropDownPlayerChild
         {
             
             //Debug.Log("You are not the master!");
+
         }
 
     
@@ -361,15 +371,18 @@ public class DropDownPlayerChild
         ///set image sprite and type
         image.sprite = parent.image.sprite;
         image.type = parent.image.type;
-
+        
         ///set button noraml, highlighted pressed colors
-
+        
      
         //get vector of rotation and placement
         Vector3 yahs = playerButton.transform.rotation.eulerAngles;
         float z = playerButton.transform.position.z;
         float x = playerButton.transform.position.x;
         float y = playerButton.transform.position.y;
+
+      
+        
 
 
         //Debug.Log("player button z " + playerButton.transform.position.z);

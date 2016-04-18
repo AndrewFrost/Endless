@@ -77,7 +77,7 @@ public class ControllerHandler : MonoBehaviour
     public Button RMready;
     public Button RMlaunch;
     public Button RMback;
-    private bool roommenu;
+    public bool roommenu;
 
     //controls menu
     public Button Cleft;

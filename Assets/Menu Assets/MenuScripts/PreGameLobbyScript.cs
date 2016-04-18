@@ -28,6 +28,10 @@ public class PreGameLobbyScript : MonoBehaviour
     public Image ShipImage;
     public Text ShipName;
 
+    public GameObject ContObject;
+    public ControllerHandler script;
+    
+
     
 
     //sets up the lobby for the player
@@ -48,6 +52,10 @@ public class PreGameLobbyScript : MonoBehaviour
         //matchmaking
         MatchActionButton = GameObject.Find("ButtonActionObject");
         GrabThatScript = MatchActionButton.GetComponent<MatchMakingClicks>();
+
+        //controllerhandler ->checking if in room
+        ContObject = GameObject.Find("ControllerHandler");
+        script = ContObject.GetComponent<ControllerHandler>();
 
       
 
@@ -122,13 +130,32 @@ public class PreGameLobbyScript : MonoBehaviour
                 MasterLaunch.gameObject.SetActive(true);
             }
         }
+
+
+        //THIS CHECKS IF THE PLAYER IS KICKED
+        //COMMENTED OUT FOR DEMO
+        //if (script != null)
+       // {
+           // if (script.roommenu == true)
+           // {
+               // Debug.Log("Checking if you are kicked!");
+               // InvokeRepeating("CheckStatus", 5, 3.0f);
+                
+
+           // }
+
+            
+
+
+      //  }
+
        
 
   
 	}
-    IEnumerator CheckStatus()
+    public void CheckStatus()
     {
-        yield return new WaitForSeconds(3.0f);
+        //yield return new WaitForSeconds(3.0f);
 
         if (scriptFinder != null)
         {
@@ -138,7 +165,7 @@ public class PreGameLobbyScript : MonoBehaviour
                 {
                     if (butt != null)
                     {
-                        if (butt.GetComponentInChildren<Text>().text == "Cancel")
+                        if (butt.GetComponentInChildren<Text>().text == "Return")
                         {
                             butt.onClick.Invoke();
 
