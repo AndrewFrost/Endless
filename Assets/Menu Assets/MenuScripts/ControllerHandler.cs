@@ -91,6 +91,8 @@ public class ControllerHandler : MonoBehaviour
     public Button CmenuTUP;
     public Button CmenuTDOWN;
     public Button Cback;
+    public Button Csettings;
+    public Button Cboost;
     private bool controlmenu;
     private List<ActiveButtons> ControlButtons;
 
@@ -232,6 +234,14 @@ public class ControllerHandler : MonoBehaviour
         ControlButtons.Add(themBs);
         //weapon2
         themBs.button = Cweapon2;
+        themBs.isActive = false;
+        ControlButtons.Add(themBs);
+        //boost
+        themBs.button = Cboost;
+        themBs.isActive = false;
+        ControlButtons.Add(themBs);
+        //settings
+        themBs.button = Csettings;
         themBs.isActive = false;
         ControlButtons.Add(themBs);
         //menuback

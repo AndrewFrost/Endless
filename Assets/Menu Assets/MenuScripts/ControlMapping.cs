@@ -16,6 +16,8 @@ public class ControlMapping : MonoBehaviour
     public Button editForward;
     public Button editWeapon1;
     public Button editWeapon2;
+    public Button editBoost;
+    public Button editSettingsIG;
 
     //button maps keyboard.mouse
     public Button leftmap;
@@ -24,6 +26,8 @@ public class ControlMapping : MonoBehaviour
     public Button forwardmap;
     public Button weapon1map;
     public Button weapon2map;
+    public Button boostmap;
+    public Button settingsIGmap;
 
     //button maps MENU keyboard.mouse
     public Button MenuBackb;
@@ -50,6 +54,8 @@ public class ControlMapping : MonoBehaviour
     public Button forwardmapPS4;
     public Button weapon1mapPS4;
     public Button weapon2mapPS4;
+    public Button boostPS4;
+    public Button settingsIGPS4;
     //menu ps4 buttons
     public Button MenuBackbPS4;
     public Button MenuSelectbPS4;
@@ -65,11 +71,18 @@ public class ControlMapping : MonoBehaviour
     public Button forwardX;
     public Button weapon1X;
     public Button weapon2X;
+    public Button boostX;
+    public Button settingsIGX;
     //menu buttons'
     public Button MbackX;
     public Button MSelX;
     public Button MTraverseUX;
     public Button MTraverseDX;
+
+
+    //gameMANGER
+    private GameObject GameMenuManager;
+    private GameManager scriptFinder;
 
 
     //for handling the key bindings
@@ -109,6 +122,10 @@ public class ControlMapping : MonoBehaviour
         public twoMap moveForward;
         public twoMap weapon1;
         public twoMap weapon2;
+        //added
+        public twoMap boost;
+        public twoMap SettingsSelect;
+        //end added
         public twoMap Mbackmenu;
         public twoMap Mselectmenu;
         public twoMap MtraverseUp;
@@ -121,6 +138,10 @@ public class ControlMapping : MonoBehaviour
         public twoMap activeControllerMF;
         public twoMap activeControllerW1;
         public twoMap activeControllerW2;
+        //added
+        public twoMap ACboost;
+        public twoMap ACsettingsIG;
+        //end added
         public twoMap activeControllerMBackM;
         public twoMap activeControllerMSelectM;
         public twoMap activeControllerMTU;
@@ -190,7 +211,12 @@ public class ControlMapping : MonoBehaviour
 
             //get key codes
             mapKeyCodes();
-     
+
+            //open up gamemanager            
+            GameMenuManager = GameObject.Find("GameMenuManager");
+            scriptFinder = GameMenuManager.GetComponent<GameManager>();
+           
+               
             //create lists
             keyInfo = new System.Collections.Generic.List<MappingKeys>();
             //menu list traversal
@@ -315,6 +341,8 @@ public class ControlMapping : MonoBehaviour
 
         //back
         FinalIndieMap.moveBack.name = backmap.GetComponentInChildren<Text>().text;
+        Debug.Log("FinalIndi " + FinalIndieMap.moveBack.name);
+        Debug.Log("BackMapButton " + backmap.GetComponentInChildren<Text>().text);
 
         if(returnCode(FinalIndieMap.moveBack.name, keyInfo) != 0)
         {
@@ -381,6 +409,31 @@ public class ControlMapping : MonoBehaviour
         {
             Debug.LogError("Error Mapping MoveLeft Code");
         }
+        //BOOST KEYBAORD
+        
+        FinalIndieMap.boost.name = boostmap.GetComponentInChildren<Text>().text;
+        if (returnCode(FinalIndieMap.boost.name, keyInfo) != 0)
+        {
+            FinalIndieMap.boost.keyCode = returnCode(FinalIndieMap.boost.name, keyInfo);
+        }
+        else
+        {
+            Debug.LogError("Error Mapping Boost Code");
+        }
+
+        //settings in game
+        FinalIndieMap.SettingsSelect.name = settingsIGmap.GetComponentInChildren<Text>().text;
+        if (returnCode(FinalIndieMap.SettingsSelect.name, keyInfo) != 0)
+        {
+            FinalIndieMap.SettingsSelect.keyCode = returnCode(FinalIndieMap.SettingsSelect.name, keyInfo);
+        }
+        else
+        {
+            Debug.LogError("Error Mapping Settings IG Code");
+        }
+
+
+
 
 
         //map bindings in menu
@@ -463,12 +516,16 @@ public class ControlMapping : MonoBehaviour
         string othervalue3 = "";
         string othervalue4 = "";
         string othervalue5 = "";
+        string othervalue6 = "";
+        string othervalue7 = "";
         value = leftmap.GetComponentInChildren<Text>().text;
         othervalue1 = rightmap.GetComponentInChildren<Text>().text;
         othervalue2 = backmap.GetComponentInChildren<Text>().text;
         othervalue3 = forwardmap.GetComponentInChildren<Text>().text;
         othervalue4 = weapon1map.GetComponentInChildren<Text>().text;
-        othervalue5 = weapon2map.GetComponentInChildren<Text>().text; 
+        othervalue5 = weapon2map.GetComponentInChildren<Text>().text;
+        othervalue6 = boostmap.GetComponentInChildren<Text>().text;
+        othervalue7 = settingsIGmap.GetComponentInChildren<Text>().text;
 
         for(int i = 0; i < keyInfo.Count; i++)
         {
@@ -478,7 +535,9 @@ public class ControlMapping : MonoBehaviour
                 (othervalue2 == keyInfo[i].map) ||
                 (othervalue3 == keyInfo[i].map) ||
                 (othervalue4 == keyInfo[i].map) ||
-                (othervalue5 == keyInfo[i].map))
+                (othervalue5 == keyInfo[i].map) ||
+                (othervalue6 == keyInfo[i].map) ||
+                (othervalue7 == keyInfo[i].map))
             {
 
                 keyInfo[i] = new MappingKeys(i, keyInfo[i].map, true, blackKeys[i]);
@@ -535,15 +594,23 @@ public class ControlMapping : MonoBehaviour
         string weapon2p = "";
         string menubackp = "";
         string menuselectp = "";
+        string settingsIG = "";
+        string thatBOOST = "";
 
-        //weapon
+        //weapon & boost & settings IG
         weapon1p = weapon1mapPS4.GetComponentInChildren<Text>().text;
         weapon2p = weapon2mapPS4.GetComponentInChildren<Text>().text;
+        settingsIG = settingsIGPS4.GetComponentInChildren<Text>().text;
+        thatBOOST = boostPS4.GetComponentInChildren<Text>().text;
+
 
         for (int z = 0; z < ps4keyInfo.Count; z++)
         {
 
-            if(  (weapon1p == ps4keyInfo[z].map) || (weapon2p == ps4keyInfo[z].map) )
+            if(  (weapon1p == ps4keyInfo[z].map) || 
+                 (weapon2p == ps4keyInfo[z].map) || 
+                 (settingsIG == ps4keyInfo[z].map) || 
+                 (thatBOOST == ps4keyInfo[z].map) )
             {
                 ps4keyInfo[z] = new MappingKeys(z, ps4keyInfo[z].map, true, ps4keys[z]);
             }
@@ -580,15 +647,22 @@ public class ControlMapping : MonoBehaviour
         string weapon2xbox = "";
         string Mselectxbox = "";
         string Mbackxbox = "";
+        string boosttheX = "";
+        string settingsIGxxx = "";
 
-        //weapon
+        //weapon & boost & settingsIG
         weapon1xbox = weapon1X.GetComponentInChildren<Text>().text;
         weapon2xbox = weapon2X.GetComponentInChildren<Text>().text;
+        boosttheX = boostX.GetComponentInChildren<Text>().text;
+        settingsIGxxx = settingsIGX.GetComponentInChildren<Text>().text;
 
         for (int zz = 0; zz < xboxkeyInfo.Count; zz++)
         {
 
-            if ((weapon1xbox == xboxkeyInfo[zz].map) || (weapon2xbox == xboxkeyInfo[zz].map))
+            if ((weapon1xbox == xboxkeyInfo[zz].map) ||
+                (weapon2xbox == xboxkeyInfo[zz].map) ||
+                (boosttheX == xboxkeyInfo[zz].map) ||
+                (settingsIGxxx == xboxkeyInfo[zz].map))
             {
                 xboxkeyInfo[zz] = new MappingKeys(zz, xboxkeyInfo[zz].map, true, xboxOnekeys[zz]);
             }
@@ -673,6 +747,16 @@ public class ControlMapping : MonoBehaviour
                     value = weapon2map.GetComponentInChildren<Text>().text;
                     ActionBronsonButton(weapon2map, value, keyInfo);
                     break;
+                    //BOOST
+                case "EditBoost":
+                    value = boostmap.GetComponentInChildren<Text>().text;
+                    ActionBronsonButton(boostmap, value, keyInfo);
+                    break;
+                    //SETTINGSIG
+                case "EditSettingsIG":
+                    value = settingsIGmap.GetComponentInChildren<Text>().text;
+                    ActionBronsonButton(settingsIGmap, value, keyInfo);
+                    break;
                 //menuSelect
                 case "EditMenuSelectB":
                     value = MenuSelectb.GetComponentInChildren<Text>().text;
@@ -711,6 +795,16 @@ public class ControlMapping : MonoBehaviour
                     value = weapon2mapPS4.GetComponentInChildren<Text>().text;
                     ActionBronsonButton(weapon2mapPS4, value, ps4keyInfo);
                     break;
+                    //boost ps4
+                case "EditBoost":
+                    value = boostPS4.GetComponentInChildren<Text>().text;
+                    ActionBronsonButton(boostPS4, value, ps4keyInfo);
+                    break;
+                //SETTINGSIG
+                case "EditSettingsIG":
+                    value = settingsIGPS4.GetComponentInChildren<Text>().text;
+                    ActionBronsonButton(settingsIGPS4, value, ps4keyInfo);
+                    break;
                 //menuSelect
                 case "EditMenuSelectB":
                     value = MenuSelectbPS4.GetComponentInChildren<Text>().text;
@@ -741,6 +835,16 @@ public class ControlMapping : MonoBehaviour
                 case "EditWeapon2B":
                     value = weapon2X.GetComponentInChildren<Text>().text;
                     ActionBronsonButton(weapon2X, value, xboxkeyInfo);
+                    break;
+                    //BOOST XBOX
+                case "EditBoost":
+                    value = boostX.GetComponentInChildren<Text>().text;
+                    ActionBronsonButton(boostX, value, xboxkeyInfo);
+                    break;
+                //SETTINGSIG
+                case "EditSettingsIG":
+                    value = settingsIGX.GetComponentInChildren<Text>().text;
+                    ActionBronsonButton(settingsIGX, value, xboxkeyInfo);
                     break;
                 //menuSelect
                 case "EditMenuSelectB":
@@ -1058,6 +1162,27 @@ public class ControlMapping : MonoBehaviour
             Debug.LogError("Error Mappping PS4 weapon2");
         }
 
+        //Boost ps4
+        FinalIndieMap.ACboost.name = boostPS4.GetComponentInChildren<Text>().text;
+        if (returnCode(FinalIndieMap.ACboost.name, ps4keyInfo) != 0)
+        {
+            FinalIndieMap.ACboost.keyCode = returnCode(FinalIndieMap.ACboost.name, ps4keyInfo);
+        }
+        else
+        {
+            Debug.LogError("Error Mappping PS4 boost");
+        }
+        //settings in game
+        FinalIndieMap.ACsettingsIG.name = settingsIGPS4.GetComponentInChildren<Text>().text;
+        if (returnCode(FinalIndieMap.ACsettingsIG.name, ps4keyInfo) != 0)
+        {
+            FinalIndieMap.ACsettingsIG.keyCode = returnCode(FinalIndieMap.ACsettingsIG.name, ps4keyInfo);
+        }
+        else
+        {
+            Debug.LogError("Error Mappping PS4 settings IN GAME");
+        }
+
         //ps4 menu back
         FinalIndieMap.activeControllerMBackM.name = MenuBackbPS4.GetComponentInChildren<Text>().text;
         if (returnCode(FinalIndieMap.activeControllerMBackM.name, ps4keyInfoMenu) != 0)
@@ -1147,6 +1272,27 @@ public class ControlMapping : MonoBehaviour
             Debug.LogError("Error Mappping XBOX weapon2");
         }
 
+        //BOOST
+        FinalIndieMap.ACboost.name = boostX.GetComponentInChildren<Text>().text;
+        if (returnCode(FinalIndieMap.ACboost.name, xboxkeyInfo) != 0)
+        {
+            FinalIndieMap.ACboost.keyCode = returnCode(FinalIndieMap.ACboost.name, xboxkeyInfo);
+        }
+        else
+        {
+            Debug.LogError("Error Mappping XBOX weapon2");
+        }
+        //settings in game
+        FinalIndieMap.ACsettingsIG.name = settingsIGX.GetComponentInChildren<Text>().text;
+        if (returnCode(FinalIndieMap.ACsettingsIG.name, xboxkeyInfo) != 0)
+        {
+            FinalIndieMap.ACsettingsIG.keyCode = returnCode(FinalIndieMap.ACsettingsIG.name, xboxkeyInfo);
+        }
+        else
+        {
+            Debug.LogError("Error Mappping XBOX weapon2");
+        }
+
         //xbox menu back
         FinalIndieMap.activeControllerMBackM.name = MbackX.GetComponentInChildren<Text>().text;
         if (returnCode(FinalIndieMap.activeControllerMBackM.name, xboxkeyInfoMenu) != 0)
@@ -1184,6 +1330,96 @@ public class ControlMapping : MonoBehaviour
         FinalIndieMap.activeControllerMTD.name = MTraverseDX.GetComponentInChildren<Text>().text;
         FinalIndieMap.activeControllerMTD.keyCode = returnCode(FinalIndieMap.activeControllerMTD.name, xboxkeyInfoMenu);
      
+
+    }
+    public void LoadMappingsAcrossScenes()
+    { 
+    
+        //get hud booleans here
+        if (scriptFinder != null)
+        {
+            //keyboard
+            leftmap.GetComponentInChildren<Text>().text = scriptFinder.userControlsKeyboard.moveLeft.name;
+            Debug.Log("Leftmap is " + leftmap.GetComponentInChildren<Text>().text);
+            Debug.Log("scriptFinder moveLeft is " + scriptFinder.userControlsKeyboard.moveLeft.name);
+            rightmap.GetComponentInChildren<Text>().text = scriptFinder.userControlsKeyboard.moveRight.name;
+            backmap.GetComponentInChildren<Text>().text = scriptFinder.userControlsKeyboard.moveBack.name;
+            forwardmap.GetComponentInChildren<Text>().text = scriptFinder.userControlsKeyboard.moveForward.name;
+            weapon1map.GetComponentInChildren<Text>().text = scriptFinder.userControlsKeyboard.weapon1.name;
+            weapon2map.GetComponentInChildren<Text>().text = scriptFinder.userControlsKeyboard.weapon2.name;
+            boostmap.GetComponentInChildren<Text>().text = scriptFinder.userControlsKeyboard.boost.name;
+            settingsIGmap.GetComponentInChildren<Text>().text = scriptFinder.userControlsKeyboard.SettingsSelect.name;
+            MenuBackb.GetComponentInChildren<Text>().text = scriptFinder.userControlsKeyboard.Mbackmenu.name;
+            MenuSelectb.GetComponentInChildren<Text>().text = scriptFinder.userControlsKeyboard.Mselectmenu.name;
+            MenuTraverseb.GetComponentInChildren<Text>().text = scriptFinder.userControlsKeyboard.MtraverseUp.name;
+            MenutraversebDown.GetComponentInChildren<Text>().text = scriptFinder.userControlsKeyboard.MtraverseDown.name;
+
+
+            //xbox
+            leftX.GetComponentInChildren<Text>().text = scriptFinder.iverson.Xmoveleft;
+            rightX.GetComponentInChildren<Text>().text = scriptFinder.iverson.Xmoveright;
+            forwardX.GetComponentInChildren<Text>().text = scriptFinder.iverson.Xmoveforward;
+            backX.GetComponentInChildren<Text>().text = scriptFinder.iverson.Xmoveback;
+            weapon1X.GetComponentInChildren<Text>().text = scriptFinder.iverson.Xweapon1;
+            weapon2X.GetComponentInChildren<Text>().text = scriptFinder.iverson.Xweapon2;
+            boostX.GetComponentInChildren<Text>().text = scriptFinder.iverson.Xboost;
+            settingsIGX.GetComponentInChildren<Text>().text = scriptFinder.iverson.XselectIG;
+            MbackX.GetComponentInChildren<Text>().text = scriptFinder.iverson.XbackM;
+            MSelX.GetComponentInChildren<Text>().text = scriptFinder.iverson.XselectM;
+            MTraverseUX.GetComponentInChildren<Text>().text = scriptFinder.iverson.XtraverseUPM;
+            MTraverseDX.GetComponentInChildren<Text>().text = scriptFinder.iverson.XtraverseDOWNM;
+
+            //ps4
+            leftmapPS4.GetComponentInChildren<Text>().text = scriptFinder.iverson.ps4moveleft;
+            rightmapPS4.GetComponentInChildren<Text>().text = scriptFinder.iverson.ps4moveright;
+            forwardmapPS4.GetComponentInChildren<Text>().text = scriptFinder.iverson.ps4moveforward;
+            backmapPS4.GetComponentInChildren<Text>().text = scriptFinder.iverson.ps4moveback;
+            weapon1mapPS4.GetComponentInChildren<Text>().text = scriptFinder.iverson.ps4weapon1;
+            weapon2mapPS4.GetComponentInChildren<Text>().text = scriptFinder.iverson.ps4weapon2;
+            boostPS4.GetComponentInChildren<Text>().text = scriptFinder.iverson.ps4boost;
+            settingsIGPS4.GetComponentInChildren<Text>().text = scriptFinder.iverson.ps4selectIG;
+            MenuBackbPS4.GetComponentInChildren<Text>().text = scriptFinder.iverson.ps4backM;
+            MenuSelectbPS4.GetComponentInChildren<Text>().text = scriptFinder.iverson.ps4selectM;
+            MenuTraversebPS4.GetComponentInChildren<Text>().text = scriptFinder.iverson.ps4traverseUPM;
+            MenutraversebDownPS4.GetComponentInChildren<Text>().text = scriptFinder.iverson.ps4traverseDOWNM;
+        }
+  
+    
+    }
+    public void MountUp()
+    { 
+        if(scriptFinder != null)
+        {
+
+         //ps4
+        scriptFinder.iverson.ps4moveleft = leftmapPS4.GetComponentInChildren<Text>().text;
+        scriptFinder.iverson.ps4moveright = rightmapPS4.GetComponentInChildren<Text>().text;
+        scriptFinder.iverson.ps4moveforward = forwardmapPS4.GetComponentInChildren<Text>().text;
+        scriptFinder.iverson.ps4moveback = backmapPS4.GetComponentInChildren<Text>().text;
+        scriptFinder.iverson.ps4weapon1 = weapon1mapPS4.GetComponentInChildren<Text>().text;
+        scriptFinder.iverson.ps4weapon2 = weapon2mapPS4.GetComponentInChildren<Text>().text;
+        scriptFinder.iverson.ps4boost = boostPS4.GetComponentInChildren<Text>().text;
+        scriptFinder.iverson.ps4selectIG = settingsIGPS4.GetComponentInChildren<Text>().text;
+        scriptFinder.iverson.ps4backM = MenuBackbPS4.GetComponentInChildren<Text>().text;
+        scriptFinder.iverson.ps4selectM = MenuSelectbPS4.GetComponentInChildren<Text>().text;
+        scriptFinder.iverson.ps4traverseUPM = MenuTraversebPS4.GetComponentInChildren<Text>().text;
+        scriptFinder.iverson.ps4traverseDOWNM = MenutraversebDownPS4.GetComponentInChildren<Text>().text;
+        
+        //xbox
+        scriptFinder.iverson.Xmoveleft = leftX.GetComponentInChildren<Text>().text;
+        scriptFinder.iverson.Xmoveright =  rightX.GetComponentInChildren<Text>().text;
+        scriptFinder.iverson.Xmoveforward = forwardX.GetComponentInChildren<Text>().text;
+        scriptFinder.iverson.Xmoveback =  backX.GetComponentInChildren<Text>().text;
+        scriptFinder.iverson.Xweapon1 = weapon1X.GetComponentInChildren<Text>().text;
+        scriptFinder.iverson.Xweapon2 = weapon2X.GetComponentInChildren<Text>().text;
+        scriptFinder.iverson.Xboost = boostX.GetComponentInChildren<Text>().text;
+        scriptFinder.iverson.XselectIG =  settingsIGX.GetComponentInChildren<Text>().text;
+        scriptFinder.iverson.XbackM =  MenuBackbPS4.GetComponentInChildren<Text>().text;
+        scriptFinder.iverson.XselectM =  MSelX.GetComponentInChildren<Text>().text;
+        scriptFinder.iverson.XtraverseUPM = MTraverseUX.GetComponentInChildren<Text>().text;
+        scriptFinder.iverson.XtraverseDOWNM = MTraverseDX.GetComponentInChildren<Text>().text;
+        
+        }
 
     }
 

@@ -38,6 +38,8 @@ public class GameManager : MonoBehaviour
     private ControlMapping CMaps;
     private GameObject ControlsMappingObject;
 
+    
+
     ///the controls keyboard.mouse
     public struct twoMap
     {
@@ -56,6 +58,10 @@ public class GameManager : MonoBehaviour
         public twoMap moveForward;
         public twoMap weapon1;
         public twoMap weapon2;
+        //added
+        public twoMap boost;
+        public twoMap SettingsSelect;
+        //end added
         public twoMap Mbackmenu;
         public twoMap Mselectmenu;
         public twoMap MtraverseUp;
@@ -67,6 +73,10 @@ public class GameManager : MonoBehaviour
         public twoMap ACmoveForward;
         public twoMap ACweapon1;
         public twoMap ACweapon2;
+        //added
+        public twoMap ACboost;
+        public twoMap ACsettingsIG;
+        //end added
         public twoMap ACMbackmenu;
         public twoMap ACMselectmenu;
         public twoMap ACMtraverseUp;
@@ -76,6 +86,40 @@ public class GameManager : MonoBehaviour
     }
 
     public ControlSelected userControlsKeyboard;
+
+    //saving button mappings
+    public struct TheMappingsSaved
+    {
+        public string ps4moveleft;
+        public string ps4moveright;
+        public string ps4moveforward;
+        public string ps4moveback;
+        public string ps4weapon1;
+        public string ps4weapon2;
+        public string ps4boost;
+        public string ps4selectIG;
+        public string ps4selectM;
+        public string ps4backM;
+        public string ps4traverseUPM;
+        public string ps4traverseDOWNM;
+
+        public string Xmoveleft;
+        public string Xmoveright;
+        public string Xmoveforward;
+        public string Xmoveback;
+        public string Xweapon1;
+        public string Xweapon2;
+        public string Xboost;
+        public string XselectIG;
+        public string XselectM;
+        public string XbackM;
+        public string XtraverseUPM;
+        public string XtraverseDOWNM;
+      
+    }
+
+    //for savings the mapping from control window to control window
+    public TheMappingsSaved iverson;
 
 	// Use this for initialization
 	void Start () 
@@ -91,6 +135,8 @@ public class GameManager : MonoBehaviour
         ControlsMappingObject = GameObject.Find("ControlsMappingObject");
         CMaps = ControlsMappingObject.GetComponent<ControlMapping>();
        
+        //initz the button saves
+        initz();
 
         //set user in room to false
         SetInRoomFalse();
@@ -124,6 +170,36 @@ public class GameManager : MonoBehaviour
 
 
 	}
+    //initz
+    public void initz()
+    {
+        iverson.ps4backM = "";
+        iverson.ps4moveleft = "";
+        iverson.ps4moveright = "";
+        iverson.ps4moveback = "";
+        iverson.ps4moveforward = "";
+        iverson.ps4selectIG = "";
+        iverson.ps4selectM = "";
+        iverson.ps4traverseUPM = "";
+        iverson.ps4traverseDOWNM = "";
+        iverson.ps4weapon1 = "";
+        iverson.ps4weapon2 = "";
+        iverson.ps4boost = "";
+
+        iverson.XbackM = "";
+        iverson.Xmoveleft = "";
+        iverson.Xmoveright = "";
+        iverson.Xmoveback = "";
+        iverson.Xmoveforward = "";
+        iverson.XselectIG = "";
+        iverson.XselectM = "";
+        iverson.XtraverseUPM = "";
+        iverson.XtraverseDOWNM = "";
+        iverson.Xweapon1 = "";
+        iverson.Xweapon2 = "";
+        iverson.Xboost = "";
+
+    }
 
     // Set Game Type
     public void setGameType(string gametype)
@@ -223,6 +299,14 @@ public class GameManager : MonoBehaviour
         userControlsKeyboard.weapon2.keyCode = CMaps.FinalIndieMap.weapon2.keyCode;
         userControlsKeyboard.weapon2.name = CMaps.FinalIndieMap.weapon2.name;
 
+        //boost
+        userControlsKeyboard.boost.keyCode = CMaps.FinalIndieMap.boost.keyCode;
+        userControlsKeyboard.boost.name = CMaps.FinalIndieMap.boost.name;
+
+        //settingsIG
+        userControlsKeyboard.SettingsSelect.keyCode = CMaps.FinalIndieMap.SettingsSelect.keyCode;
+        userControlsKeyboard.SettingsSelect.name = CMaps.FinalIndieMap.SettingsSelect.name;
+
         userControlsKeyboard.Mbackmenu.keyCode = CMaps.FinalIndieMap.Mbackmenu.keyCode;
         userControlsKeyboard.Mbackmenu.name = CMaps.FinalIndieMap.Mbackmenu.name;
 
@@ -276,8 +360,15 @@ public class GameManager : MonoBehaviour
         //in game weapon 2
         userControlsKeyboard.ACweapon2.keyCode = CMaps.FinalIndieMap.activeControllerW2.keyCode;
         userControlsKeyboard.ACweapon2.name = CMaps.FinalIndieMap.activeControllerW2.name;
-        
-        
+
+       //boost
+        userControlsKeyboard.ACboost.keyCode = CMaps.FinalIndieMap.ACboost.keyCode;
+        userControlsKeyboard.ACboost.name = CMaps.FinalIndieMap.ACboost.name;
+
+        //settings INGAME
+        userControlsKeyboard.ACsettingsIG.keyCode = CMaps.FinalIndieMap.ACsettingsIG.keyCode;
+        userControlsKeyboard.ACsettingsIG.name = CMaps.FinalIndieMap.ACsettingsIG.name;
+           
 
         
     }
@@ -285,7 +376,7 @@ public class GameManager : MonoBehaviour
     public void setUserControls()
     {
         //keyboard mappings
-
+      
         userControlsKeyboard.moveBack.keyCode = CMaps.FinalIndieMap.moveBack.keyCode;
         userControlsKeyboard.moveBack.name = CMaps.FinalIndieMap.moveBack.name;
 
@@ -303,6 +394,15 @@ public class GameManager : MonoBehaviour
 
         userControlsKeyboard.weapon2.keyCode = CMaps.FinalIndieMap.weapon2.keyCode;
         userControlsKeyboard.weapon2.name = CMaps.FinalIndieMap.weapon2.name;
+
+        //boost
+        userControlsKeyboard.boost.keyCode = CMaps.FinalIndieMap.boost.keyCode;
+        userControlsKeyboard.boost.name = CMaps.FinalIndieMap.boost.name;
+
+        //settingsIG
+        userControlsKeyboard.SettingsSelect.keyCode = CMaps.FinalIndieMap.SettingsSelect.keyCode;
+        userControlsKeyboard.SettingsSelect.name = CMaps.FinalIndieMap.SettingsSelect.name;
+
 
         userControlsKeyboard.Mbackmenu.keyCode = CMaps.FinalIndieMap.Mbackmenu.keyCode;
         userControlsKeyboard.Mbackmenu.name = CMaps.FinalIndieMap.Mbackmenu.name;
@@ -357,12 +457,20 @@ public class GameManager : MonoBehaviour
         //in game weapon 2
         userControlsKeyboard.ACweapon2.keyCode = CMaps.FinalIndieMap.activeControllerW2.keyCode;
         userControlsKeyboard.ACweapon2.name = CMaps.FinalIndieMap.activeControllerW2.name;
-        
+
+        //boost     
+        userControlsKeyboard.ACboost.keyCode = CMaps.FinalIndieMap.ACboost.keyCode;
+        userControlsKeyboard.ACboost.name = CMaps.FinalIndieMap.ACboost.name;
+
+        //settings INGAME
+        userControlsKeyboard.ACsettingsIG.keyCode = CMaps.FinalIndieMap.ACsettingsIG.keyCode;
+        userControlsKeyboard.ACsettingsIG.name = CMaps.FinalIndieMap.ACsettingsIG.name;
     
 
 
 
     }
+   
   
 
 
