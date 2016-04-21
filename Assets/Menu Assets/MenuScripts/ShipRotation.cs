@@ -39,6 +39,7 @@ public class ShipRotation : MonoBehaviour {
     private shipvalues mechaz;
     private shipvalues jupiter;
     private shipvalues souleater;
+    private shipvalues arbiter;
     private List<shipvalues> shipInfo;
 
     private string CurrentShip;
@@ -93,6 +94,16 @@ public class ShipRotation : MonoBehaviour {
         souleater.rotationNumber = 3;
         souleater.path = "Sprites/Ship/souleater";
 
+        //4
+        arbiter.shipname = "Arbiter";
+        arbiter.hullvalue = "25%";
+        arbiter.shieldvalue = "25%";
+        arbiter.thrusters = "Weak";
+        arbiter.primweapon = "Mini Gatling Turret";
+        arbiter.secondweapon = "Mini Tesla Turret";
+        arbiter.rotationNumber = 4;
+        arbiter.path = "Sprites/Ship/Arbiter";
+
 
         shipInfo = new System.Collections.Generic.List<shipvalues>();
 
@@ -104,6 +115,8 @@ public class ShipRotation : MonoBehaviour {
         shipInfo.Add(jupiter);
         //3
         shipInfo.Add(souleater);
+        //4
+        shipInfo.Add(arbiter);
 
 
     }
@@ -120,6 +133,7 @@ public class ShipRotation : MonoBehaviour {
         Sprite Mecha = Resources.Load<Sprite>(shipInfo[1].path);
         Sprite jupiter = Resources.Load<Sprite>(shipInfo[2].path);
         Sprite souleater = Resources.Load<Sprite>(shipInfo[3].path);
+        Sprite arbiter = Resources.Load<Sprite>(shipInfo[4].path);
 
         //0
         spriteRotation.Add(lockOn);
@@ -129,6 +143,8 @@ public class ShipRotation : MonoBehaviour {
         spriteRotation.Add(jupiter);
         //3
         spriteRotation.Add(souleater);
+        //4
+        spriteRotation.Add(arbiter);
 
       
 
