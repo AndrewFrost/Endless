@@ -1,22 +1,12 @@
 ﻿using UnityEngine;
 
-//public enum Projectile_Distribution
-//{
-//	Pseudorandom,
-//	Iterative,
-//	skip_1 = 2,
-//	skip_2 = 3,
-//	skip_3 = 4,
-//	skip_4 = 5,
-//}
-
 [System.Serializable]
 public struct Projectile_Settings
 {
 	[Tooltip("The name of the GameObject that will be instantiated on the corresponding fire action.")]
 	public string projectile;
 	[Tooltip("The amount of damage the projectile will deal when it collides with an enemy unit before modifiers.")]
-	public float projectile_Damage;
+	public float projectile_Damage;	//No longer used, will need to do something differently with the LockOn
 	[Tooltip("The number of projectiles that will be produced on each fire action.")]
 	public int projectiles_Per_Burst;
 	[Tooltip("The amount of time that the ship will be unable to execute the corresponding fire action in seconds.")]
@@ -27,8 +17,6 @@ public struct Projectile_Settings
 	public float projectile_Duration;
 	[Tooltip("Whether or not to attach the created projectile to the ship's transform hierarchy and remove the RigidBody2D from the projectile after creation.")]
 	public bool projectile_Use_Ship_Transform;
-//	[Tooltip("The type of pattern that will be used to determine the location of projectiles produced from the corresponding fire action from the available projectile locations.")]
-//	public Projectile_Distribution projectile_Distribution;
 	[Tooltip("The areas where projectiles will be instantiated at along with any Particle Systems and Audio Sources that should be activated for each location's successful fire action.")]
 	public GameObject[] projectile_Locations_And_Effects;
 
@@ -143,13 +131,12 @@ public class Ship_Controls : MonoBehaviour
 
 	private void Start()
 	{
-//		this.alive = true;
 		this.health_Statistics = this.GetComponent<Health_Statistics>();
 		this.rigid_Body_2D = this.GetComponent<Rigidbody2D>();
 
 		if(this.center_Of_Mass != null)
 		{
-			this.rigid_Body_2D.centerOfMass = this.center_Of_Mass.localPosition;//new Vector2(this.center_Of_Mass.localPosition.x, this.center_Of_Mass.localPosition.y);
+			this.rigid_Body_2D.centerOfMass = this.center_Of_Mass.localPosition;
 		}
 		
 		if(this.gameObject.activeInHierarchy == true)		//Avoids adding prefabricated ships into the Gravity list due to OnValidate's behavior
@@ -253,16 +240,11 @@ public class Ship_Controls : MonoBehaviour
 			this.player_Controlled = true;
 			this.player_Camera = GameObject.Find("Ship Camera").GetComponent<Camera>();
 			this.player_Camera.GetComponent<Ship_Camera>().attached_To = this.gameObject;
-			//this.player_Camera.transform.parent = this.gameObject.transform;
-			//this.player_Camera.gameObject.transform.localPosition = new Vector3(0.0f, 0.0f, this.player_Camera.gameObject.transform.localPosition.z);
-			//this.player_Camera.gameObject.transform.rotation = Quaternion.identity;
-//			this.health_Statistics.respawn_On_Death = true;
 		}
 		else
 		{
 			this.player_Controlled = false;
-//			this.health_Statistics.respawn_On_Death = false;
-//			this.player_Camera.gameObject.SetActive(false);
+			this.health_Statistics.death_Explosion_Name = "";
 		}
 	}
 
@@ -274,44 +256,6 @@ public class Ship_Controls : MonoBehaviour
 //			this.Start();
 //		}
 //	}
-
-	private void Update()
-    {
-		if(this.player_Controlled == true)
-		{
-            //Toggles the camera between centering above and attaching to the player transform and detaching from the player
-            //			if(Input.GetKeyDown("space"))
-            //			{
-            //				if(this.player_Camera.transform.parent == null)
-            //				{
-            //					this.player_Camera.transform.parent = this.transform;
-            //					this.player_Camera.transform.localPosition = Ship_Controls.zero_Vector3;
-            //				}
-            //				else
-            //				{
-            //				this.player_Camera.transform.position = this.transform.position + Ship_Controls.zero_Vector3;
-            //				this.player_Camera.transform.parent = null;
-            //				}
-            //			}
-//            this.player_Camera.orthographicSize = 165;// Mathf.Clamp(this.player_Camera.orthographicSize + (Input.GetAxis("Zoom Out") > 0.001f ? this.player_Camera.orthographicSize * -0.05f : Input.GetAxis("Zoom In") > 0.001f? this.player_Camera.orthographicSize * 0.05f : 0), 20.0f, 500.0f);
-//			this.player_Camera.transform.localPosition = new Vector3(this.player_Camera.transform.localPosition.x, this.player_Camera.transform.localPosition.y, -this.player_Camera.orthographicSize);	//Set the physical location of the camera to represent the zoom-level
-		}
-	}
-
-	private void LateUpdate()
-	{
-		if(this.player_Controlled == true)
-		{
-//			if(this.player_Camera.transform.parent == this.transform)
-//			{
-//				this.player_Camera.transform.localEulerAngles = -this.transform.localEulerAngles;
-//			}
-//			else
-//			{
-//				this.player_Camera.transform.rotation = Quaternion.identity;
-//			}
-		}
-	}
 
     private void FixedUpdate()
     {
@@ -400,8 +344,9 @@ public class Ship_Controls : MonoBehaviour
                     {
                         GameObject primary_Projectile = PhotonNetwork.Instantiate(this.primary_Projectile_Settings.projectile, this.primary_Projectile_Settings.projectile_Locations_And_Effects[this.primary_Projectile_Settings.projectile_Sequence_Number].transform.position, this.primary_Projectile_Settings.projectile_Locations_And_Effects[this.primary_Projectile_Settings.projectile_Sequence_Number].transform.rotation, 0);
                         primary_Projectile.GetComponent<Rigidbody2D>().velocity = this.rigid_Body_2D.velocity + this.primary_Projectile_Settings.projectile_Initial_Velocity * new Vector2(primary_Projectile.gameObject.transform.up.x, primary_Projectile.gameObject.transform.up.y).normalized;//May be already normalized
-                        primary_Projectile.GetComponent<Projectile>().damage = this.primary_Projectile_Settings.projectile_Damage;
+                        //primary_Projectile.GetComponent<Projectile>().damage = this.primary_Projectile_Settings.projectile_Damage;
                         primary_Projectile.GetComponent<Projectile>().duration = this.primary_Projectile_Settings.projectile_Duration;
+						primary_Projectile.GetComponent<Projectile>().owner = this;
                         if (this.primary_Projectile_Settings.projectile_Use_Ship_Transform == true)
                         {
                             primary_Projectile.transform.parent = this.gameObject.transform;
@@ -454,8 +399,9 @@ public class Ship_Controls : MonoBehaviour
                     {
                         GameObject secondary_Projectile = PhotonNetwork.Instantiate(this.secondary_Projectile_Settings.projectile, this.secondary_Projectile_Settings.projectile_Locations_And_Effects[this.secondary_Projectile_Settings.projectile_Sequence_Number].transform.position, this.secondary_Projectile_Settings.projectile_Locations_And_Effects[this.secondary_Projectile_Settings.projectile_Sequence_Number].transform.rotation, 0);
                         secondary_Projectile.GetComponent<Rigidbody2D>().velocity = this.rigid_Body_2D.velocity + this.secondary_Projectile_Settings.projectile_Initial_Velocity * new Vector2(secondary_Projectile.gameObject.transform.up.x, secondary_Projectile.gameObject.transform.up.y).normalized;//May be already normalized
-                        secondary_Projectile.GetComponent<Projectile>().damage = this.secondary_Projectile_Settings.projectile_Damage;
+                        //secondary_Projectile.GetComponent<Projectile>().damage = this.secondary_Projectile_Settings.projectile_Damage;
                         secondary_Projectile.GetComponent<Projectile>().duration = this.secondary_Projectile_Settings.projectile_Duration;
+						secondary_Projectile.GetComponent<Projectile>().owner = this;
                         if (this.secondary_Projectile_Settings.projectile_Use_Ship_Transform == true)
                         {
                             secondary_Projectile.transform.parent = this.gameObject.transform;

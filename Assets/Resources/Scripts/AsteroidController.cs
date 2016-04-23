@@ -32,23 +32,35 @@ public class AsteroidController : MonoBehaviour {
         
 		if(transform.position.x < min.x)
         {
-			print ("Left Bound Delete");
-            PhotonNetwork.Destroy(gameObject);
+//			print ("Left Bound Delete");
+			if(PhotonNetwork.player == this.GetComponent<PhotonView>().owner)
+			{
+				PhotonNetwork.Destroy(gameObject);
+			}
         }
 		if(transform.position.x > max.x)
 		{
-			print ("Right Bound Delete");
-			PhotonNetwork.Destroy(gameObject);
+//			print ("Right Bound Delete");
+			if(PhotonNetwork.player == this.GetComponent<PhotonView>().owner)
+			{
+				PhotonNetwork.Destroy(gameObject);
+			}
 		}
 		if(transform.position.y < min.y)
 		{
-			print ("Lower Bound Delete");
-			PhotonNetwork.Destroy(gameObject);
+//			print ("Lower Bound Delete");
+			if(PhotonNetwork.player == this.GetComponent<PhotonView>().owner)
+			{
+				PhotonNetwork.Destroy(gameObject);
+			}
 		}
 		if(transform.position.y > max.y)
 		{
-			print ("Upper Bound Delete");
-			PhotonNetwork.Destroy(gameObject);
+//			print ("Upper Bound Delete");
+			if(PhotonNetwork.player == this.GetComponent<PhotonView>().owner)
+			{
+				PhotonNetwork.Destroy(gameObject);
+			}
 		}
 
 
