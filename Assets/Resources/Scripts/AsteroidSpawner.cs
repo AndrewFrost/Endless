@@ -34,14 +34,17 @@ public class AsteroidSpawner : MonoBehaviour {
         
 	
 		//instantiate asteroid
-		GameObject anAsteroid = (GameObject)PhotonNetwork.Instantiate("prefab/" + Asteroid.name, new Vector2 (location.x + Random.Range (min.x, max.x), location.y + Random.Range (min.y, max.y)), Quaternion.identity, 0); //(Asteroid);
-//		anAsteroid.transform.position = new Vector2 (location.x + Random.Range (min.x, max.x), location.y + Random.Range (min.y, max.y));
-		//anAsteroid.transform.Translate(Random.Range(min.x, max.x), Random.Range(min.y, max.y), 0, Space.Self);
-		anAsteroid.GetComponent<Dynamic_Object> ().initial_Angular_Velocity = Random.Range (anAsteroid.GetComponent<AsteroidController> ().minimum_Angle, anAsteroid.GetComponent<AsteroidController> ().maximum_Angle);
-		anAsteroid.GetComponent<Dynamic_Object> ().initial_Velocity.x = Random.Range (anAsteroid.GetComponent<AsteroidController> ().minspeed, anAsteroid.GetComponent<AsteroidController> ().maxspeed);
+		if(PhotonNetwork.isMasterClient == true)
+		{
+			GameObject anAsteroid = (GameObject)PhotonNetwork.Instantiate("prefab/" + Asteroid.name, new Vector2 (location.x + Random.Range (min.x, max.x), location.y + Random.Range (min.y, max.y)), Quaternion.identity, 0); //(Asteroid);
+	//		anAsteroid.transform.position = new Vector2 (location.x + Random.Range (min.x, max.x), location.y + Random.Range (min.y, max.y));
+			//anAsteroid.transform.Translate(Random.Range(min.x, max.x), Random.Range(min.y, max.y), 0, Space.Self);
+			anAsteroid.GetComponent<Dynamic_Object> ().initial_Angular_Velocity = Random.Range (anAsteroid.GetComponent<AsteroidController> ().minimum_Angle, anAsteroid.GetComponent<AsteroidController> ().maximum_Angle);
+			anAsteroid.GetComponent<Dynamic_Object> ().initial_Velocity.x = Random.Range (anAsteroid.GetComponent<AsteroidController> ().minspeed, anAsteroid.GetComponent<AsteroidController> ().maxspeed);
 
-		//when to spaen next asteroid
-		spawnNextAsteroid ();
+			//when to spaen next asteroid
+			spawnNextAsteroid ();
+		}
 
     }
 

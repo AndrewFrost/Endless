@@ -44,7 +44,10 @@ public class Projectile : MonoBehaviour
 
 	private void destroy()
 	{
-		PhotonNetwork.Destroy(this.gameObject);
+		if(this.owner != null && this.owner.GetComponent<PhotonView>().owner == PhotonNetwork.player)
+		{
+			PhotonNetwork.Destroy(this.gameObject);
+		}
 	}
 
 	private void clear_Photon_View()

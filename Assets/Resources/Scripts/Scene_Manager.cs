@@ -37,6 +37,7 @@ public class Scene_Manager : MonoBehaviour
 		}
 		else
 		{
+			Ship_Controls.active_Ships_List.Clear();
 			this.in_Game = false;
 		}
 	}

@@ -3,6 +3,13 @@ using System.Collections;
 
 public class Health_Statistics : MonoBehaviour
 {
+	public enum Team
+	{
+		None,
+		One,
+		Two
+	}
+
     [Header("Damage Modifiers")]
     public float hull_Damage_Resistance;
 
@@ -21,6 +28,8 @@ public class Health_Statistics : MonoBehaviour
 	public bool respawn_On_Death;
 	public float respawn_Delay;
 	public string death_Explosion_Name;
+	[HideInInspector]
+	public Team team = Health_Statistics.Team.None;
 //	public string owner;
 //	[HideInInspector]
 //	public PhotonPlayer owner;
@@ -62,7 +71,7 @@ public class Health_Statistics : MonoBehaviour
                         this.is_Alive = false;
 						if(this.death_Explosion_Name != "")
 						{
-							PhotonNetwork.Instantiate(this.death_Explosion_Name, collision.gameObject.transform.position, collision.gameObject.transform.rotation, 0);
+							PhotonNetwork.Instantiate(this.death_Explosion_Name, this.transform.position, this.transform.rotation, 0);
 						}
                         if (this.respawn_On_Death == true && (PhotonNetwork.player == this.gameObject.GetComponent<PhotonView>().owner))// && PhotonNetwork.isMasterClient == true)
                         {
@@ -93,7 +102,7 @@ public class Health_Statistics : MonoBehaviour
 						this.is_Alive = false;
 						if(this.death_Explosion_Name != "")
 						{
-							PhotonNetwork.Instantiate(this.death_Explosion_Name, collision.gameObject.transform.position, collision.gameObject.transform.rotation, 0);
+							PhotonNetwork.Instantiate(this.death_Explosion_Name, this.transform.position, this.transform.rotation, 0);
 						}
 						if (this.respawn_On_Death == true && (PhotonNetwork.player == this.gameObject.GetComponent<PhotonView>().owner))
 						{
