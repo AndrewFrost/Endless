@@ -52,7 +52,7 @@ public class Ship_Controls : MonoBehaviour
 //	public static readonly Vector3 zero_Vector3 = new Vector3(0.0f, 0.0f, 0.0f);
 //	public static readonly Quaternion zero_Quaternion = new Quaternion(0.0f, 0.0f, 0.0f, 0.0f);
 //	public static readonly Vector3 respawn_Location = new Vector3(1300.0f, 0.0f, 0.0f);
-	public static System.Collections.Generic.List<GameObject> active_Ships_List;
+	public static System.Collections.Generic.List<Ship_Controls> active_Ships_List;
 
 	[Header("Projectile Settings")]
 	public Projectile_Settings primary_Projectile_Settings;
@@ -127,7 +127,7 @@ public class Ship_Controls : MonoBehaviour
 
 	static Ship_Controls()
 	{
-		Ship_Controls.active_Ships_List = new System.Collections.Generic.List<GameObject>();
+		Ship_Controls.active_Ships_List = new System.Collections.Generic.List<Ship_Controls>();
 	}
 
     private void Awake()
@@ -136,7 +136,7 @@ public class Ship_Controls : MonoBehaviour
 
 	private void Start()
 	{
-		Ship_Controls.active_Ships_List.Add(this.gameObject);
+		Ship_Controls.active_Ships_List.Add(this);
 		this.health_Statistics = this.GetComponent<Health_Statistics>();
 		this.rigid_Body_2D = this.GetComponent<Rigidbody2D>();
 
@@ -343,10 +343,6 @@ public class Ship_Controls : MonoBehaviour
 //			if(Input.GetButton("Fire1"))
 			if(Input.GetAxis("Fire1") > 0 || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.weapon1.keyCode) == true || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.ACweapon1.keyCode) == true)
 			{
-//				for(int i = 0; i < Ship_Controls.active_Ships_List.Count; i++)
-//				{
-//					Debug.Log(Ship_Controls.active_Ships_List[i]);
-//				}
 				if(Time.fixedTime > next_Fire_Available)
 				{
                     next_Fire_Available = Time.fixedTime + this.primary_Projectile_Settings.projectile_Burst_Delay;
@@ -490,7 +486,7 @@ public class Ship_Controls : MonoBehaviour
 
 	void OnDestroy()
 	{
-		Ship_Controls.active_Ships_List.Remove(this.gameObject);
+		Ship_Controls.active_Ships_List.Remove(this);
 	}
 
 	private ParticleSystem[] get_Valid_Particle_Systems_Array(GameObject[] game_Object_Array)
