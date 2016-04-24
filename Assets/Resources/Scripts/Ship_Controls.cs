@@ -79,7 +79,8 @@ public class Ship_Controls : MonoBehaviour
 
 	private Rigidbody2D rigid_Body_2D;
 
-	private Health_Statistics health_Statistics;
+    [HideInInspector]
+	public Health_Statistics health_Statistics;
 
 	public ParticleSystem[] primary_Projectile_Particle_Systems;
 	private ParticleSystem.EmissionModule[] primary_Projectile_Emissions;

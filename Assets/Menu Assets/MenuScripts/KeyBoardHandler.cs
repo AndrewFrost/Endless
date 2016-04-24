@@ -42,9 +42,9 @@ public class KeyBoardHandler : MonoBehaviour
     private int count;
     private float minimal;
     private float maximal;
-    private string ps4 = "Wireless Controller";
-    private string xboxOne = "Controller (Xbox One For Windows)";
-    private string xbox360 = "Controller (Xbox 360 For Windows)";
+   // private string ps4 = "Wireless Controller";
+   // private string xboxOne = "Controller (Xbox One For Windows)";
+    //private string xbox360 = "Controller (Xbox 360 For Windows)";
     private bool mainmenu;
 
    

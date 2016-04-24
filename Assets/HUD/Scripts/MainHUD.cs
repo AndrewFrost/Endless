@@ -17,7 +17,11 @@ public class MainHUD : MonoBehaviour
 
     //controller menu GUI object
     public GameObject ControllerMenu;
-    
+
+    //main hud
+    public GameObject thatMainHUD;
+
+ 
 
     //game manager object
     private GameObject GameMenuManager;
@@ -82,6 +86,18 @@ public class MainHUD : MonoBehaviour
 
     private float minimal;
     private float maximal;
+
+
+    //firing gui buttons
+    public Button FireMain;
+    public Button SecondMain;
+    public Button LeftCell;
+    public Button RightCell;
+    public Button SecondLeftRot;
+
+    //health bar
+    public Slider healthBar;
+    public Slider sheildBar;
     
 
 
@@ -105,12 +121,22 @@ public class MainHUD : MonoBehaviour
 
         //load the lists with buttons
         loadLists();
+
+       
+        //get health
+        InvokeRepeating("findMainPlayer", 1, 1.0f);
 	
 	}
 	
 	// Update is called once per frame
 	void Update () 
     {
+        //get health for player
+        //findMainPlayer();
+
+        LightUp();
+
+        spinImage();
 
         if (ControllerMenu.activeSelf == true)
         {
@@ -133,6 +159,13 @@ public class MainHUD : MonoBehaviour
         {
             checkwhichResponse();
         }
+
+       // if (InCenter == false && InController == false)
+       // {
+           // thatMainHUD.SetActive(true);
+      //  }
+
+        
 	
 	}
     //check which response
@@ -144,12 +177,15 @@ public class MainHUD : MonoBehaviour
         {
             MakeResponsive(MainButtons);
             Debug.Log("Main Menu is true");
+           // thatMainHUD.SetActive(false);
         }
         else if (InController == true)
         {
             MakeResponsive(ControlButtons);
             Debug.Log("Controller is true");
+            //thatMainHUD.SetActive(false);
         }
+       
     }
     /// show settings menu
     public void SettingsActive()
@@ -158,6 +194,7 @@ public class MainHUD : MonoBehaviour
         {
             CenterMenu.SetActive(false);
             ControllerMenu.SetActive(false);
+           
 
         }
         else
@@ -194,6 +231,8 @@ public class MainHUD : MonoBehaviour
     {
         CenterMenu.SetActive(false);
         ControllerMenu.SetActive(false);
+        InController = false;
+        InCenter = false;
     
     }
     //check if in controller menu may or may not use
@@ -329,19 +368,63 @@ public class MainHUD : MonoBehaviour
 
     }
 
+    public void LightUp()
+    {
+
+
+
+
+        //fire main weapon
+        if (Input.GetKeyDown((KeyCode)script.userControlsKeyboard.weapon1.keyCode) ||
+            Input.GetKeyDown((KeyCode)script.userControlsKeyboard.ACweapon1.keyCode))
+        {
+            FireMain.Select();
+        }
+
+        //second main weapon
+        if (Input.GetKeyDown((KeyCode)script.userControlsKeyboard.weapon2.keyCode) ||
+            Input.GetKeyDown((KeyCode)script.userControlsKeyboard.ACweapon2.keyCode))
+        {
+            SecondMain.Select();
+            SecondLeftRot.Select();
+        }
+
+        //left move
+        if ((Input.GetAxis("Horizontal") == 1))
+        {
+            RightCell.Select();
+        }
+
+
+        //right move
+        if (Input.GetAxis("Horizontal") == -1)
+        {
+            LeftCell.Select();
+           
+        }
+
+
+
+        //select in game menu
+        if (Input.GetKeyDown((KeyCode)script.userControlsKeyboard.SettingsSelect.keyCode) ||
+            Input.GetKeyDown((KeyCode)script.userControlsKeyboard.ACsettingsIG.keyCode))
+        {
+            SettingsMainHUD.onClick.Invoke();
+
+        }
+
+        
+    
+    
+    
+    
+    }
     //make panel buttons responsive
     public void MakeResponsive(List<ActiveButtons> theButton)
     {
 
         makeActive(theButton);
 
-        //select in game menu
-        if (Input.GetKeyDown((KeyCode)script.userControlsKeyboard.SettingsSelect.keyCode)||
-            Input.GetKeyDown((KeyCode)script.userControlsKeyboard.ACsettingsIG.keyCode))
-        {
-            SettingsMainHUD.onClick.Invoke();
-
-        }
 
         //your down traverse joystick
         if ((Input.GetAxis("HUDvertical") == 1))
@@ -451,6 +534,60 @@ public class MainHUD : MonoBehaviour
             
         }
     }
+    //leave the game
+    public void leaveGame()
+    {
+
+        //PhotonNetwork.LeaveRoom();
+       // PhotonNetwork.Disconnect();
+       // Application.LoadLevel("Menu");
+        
+    }
+
+    //rotates the ship sprite
+    public void spinImage()
+    {
+        //Vector3 temp = new Vector3(6.103516e-05f, 0.0f, 1.0f + 1.0f);
+
+        SecondMain.transform.Rotate(new Vector3(1.0f, 0.0f, 0.0f));
+        SecondLeftRot.transform.Rotate(new Vector3(1.0f, 0.0f, 0.0f));
+
+    }
+
+    public void findMainPlayer()
+    {
+
+
+        Debug.Log("Finding Health for Player");
+        if (Ship_Controls.active_Ships_List.Count != 0)
+        {
+            for (int i = 0; i < Ship_Controls.active_Ships_List.Count; i++)
+            {
+                if (Ship_Controls.active_Ships_List[i].player_Controlled == true)
+                {
+                    
+
+                    //sheild statistics
+                    healthBar.value = Ship_Controls.active_Ships_List[i].health_Statistics.hull_Integrity;
+
+                    //sheild statistics
+                    sheildBar.value = Ship_Controls.active_Ships_List[i].health_Statistics.shieldStats.shield_Strength;
+
+                    Debug.Log("My Health is -------" + Ship_Controls.active_Ships_List[i].health_Statistics.hull_Integrity);
+                    Debug.Log("SLIDER HEALTH IS ====== " + healthBar.value);
+
+                }
+
+
+            }
+        }
+
+
+
+    }
+
+    
+
 
 
 
