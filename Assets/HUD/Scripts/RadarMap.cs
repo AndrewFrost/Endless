@@ -178,16 +178,8 @@ public class RadarMap : MonoBehaviour
 
                //gets owner position determines its position vs main player
               
-                        Vector3 radarPos = (playerPos.position - ro.owner.transform.position);
-                        //angles between the main player vs enemies
-                        float distToObject = Vector3.Distance(playerPos.position, ro.owner.transform.position) * mapScale;
-                        float deltay = Mathf.Atan2(radarPos.x, radarPos.z) * Mathf.Rad2Deg - 270 - playerPos.eulerAngles.y;
-                        radarPos.x = distToObject * Mathf.Cos(deltay * Mathf.Deg2Rad) * -1;
-                        radarPos.z = distToObject * Mathf.Sin(deltay * Mathf.Deg2Rad);
-                        //grabs the icon of main player and make child of panel
                         ro.icon.transform.SetParent(this.transform);
-                        //set position of x and y
-                        ro.icon.transform.position = new Vector3(radarPos.x, radarPos.z, 0) + this.transform.position;
+						ro.icon.transform.localPosition = (ro.owner.transform.position - playerPos.position) * mapScale;
 
                     }
                 }
