@@ -125,6 +125,9 @@ public class Ship_Controls : MonoBehaviour
     //May need to change to public and just hide in editor so changes in maximum velocity can be updated or add a setter tied to Velocity and Velocity_Squared
     [HideInInspector]
     public float maximum_Ship_Velocity_Squared;
+
+	private bool is_Boosting = false;
+
     public float next_Fire_Available;
     public bool canFireBothWeapons;
 
@@ -353,7 +356,7 @@ public class Ship_Controls : MonoBehaviour
                 //			if(Input.GetButton("Fire1"))
                 if (Input.GetAxis("Fire1") > 0 || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.weapon1.keyCode) == true || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.ACweapon1.keyCode) == true)
                 {
-                    if (Time.fixedTime > next_Fire_Available)
+                    if (Time.fixedTime > next_Fire_Available && this.is_Boosting == false)
                     {
                         next_Fire_Available = Time.fixedTime + this.primary_Projectile_Settings.projectile_Burst_Delay;
                         for (int i = 0; i < this.primary_Projectile_Settings.projectiles_Per_Burst; i++)
@@ -414,7 +417,7 @@ public class Ship_Controls : MonoBehaviour
                 //			if(Input.GetAxis("Fire2") > 0)
                 if (Input.GetAxis("Fire2") > 0 || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.weapon2.keyCode) == true || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.ACweapon2.keyCode) == true)
                 {
-                    if (next_Fire_Available < Time.fixedTime)
+                    if (next_Fire_Available < Time.fixedTime && this.is_Boosting == false)
                     {
                         next_Fire_Available = Time.fixedTime + this.secondary_Projectile_Settings.projectile_Burst_Delay;
                         for (int i = 0; i < this.secondary_Projectile_Settings.projectiles_Per_Burst; i++)
@@ -470,6 +473,28 @@ public class Ship_Controls : MonoBehaviour
                         }
                     }
                 }
+
+				//Boost
+				if(Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.boost.keyCode) == true || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.ACboost.keyCode) == true)
+				{
+					if(this.is_Boosting == false)
+					{
+						this.is_Boosting = true;
+						this.maximum_Ship_Velocity = this.maximum_Ship_Velocity * 2.0f;
+						this.maximum_Ship_Velocity_Squared = this.maximum_Ship_Velocity * this.maximum_Ship_Velocity;
+						this.rate_Of_Acceleration = this.rate_Of_Acceleration * 2.0f;
+					}
+				}
+				else
+				{
+					if(this.is_Boosting == true)
+					{
+						this.is_Boosting = false;
+						this.maximum_Ship_Velocity = this.maximum_Ship_Velocity / 2.0f;
+						this.maximum_Ship_Velocity_Squared = this.maximum_Ship_Velocity * this.maximum_Ship_Velocity;
+						this.rate_Of_Acceleration = this.rate_Of_Acceleration / 2.0f;
+					}
+				}
 
                 //Movement Code
                 //Assigns a vector corresponding to the inputs from the Input Manager (Axes) or GameManager (Menu Mappings)
