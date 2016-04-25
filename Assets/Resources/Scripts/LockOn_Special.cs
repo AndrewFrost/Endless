@@ -7,57 +7,29 @@ public class LockOn_Special : MonoBehaviour {
 
     public float maxChargeTime;
 
-    private float damageMod;
-    private float damageBase;
-    private float secondsSinceFire;
-    private bool fired1, fired2;
+    private float canFireDouble;
+    private bool charging;
 
 	// Use this for initialization
 	void Start ()
     {
-        shipControls = (Ship_Controls)GetComponent("Ship_Controls");
-        damageBase = 0;
-        damageMod = 0;
-        secondsSinceFire = 0;
-        fired1 = fired2 = false;
+        charging = true;
+        canFireDouble = maxChargeTime + Time.fixedTime;
 	}
 	
 	// Update is called once per frame
 	void Update ()
     {
-        if (fired1)
+        if(Time.fixedTime > canFireDouble)
         {
-            fired1 = false;
-            shipControls.primary_Projectile_Settings.projectile_Damage = damageBase;
-            damageMod = 0;
-            secondsSinceFire = 0;
+            shipControls.fireDouble = true;
+            charging = false;
         }
-        if(fired2)
+
+        if (shipControls.fireDouble == false && charging == false)
         {
-            fired2 = false;
-            shipControls.secondary_Projectile_Settings.projectile_Damage = damageBase;
-            damageMod = 0;
-            secondsSinceFire = 0;
-        }
-        if(shipControls.next_Fire_Available < Time.fixedTime)
-        {
-            if(Input.GetAxis("Fire1") > 0)
-            {
-                fired1 = true;
-                damageBase = shipControls.primary_Projectile_Settings.projectile_Damage;
-                damageMod = secondsSinceFire / maxChargeTime;
-                shipControls.primary_Projectile_Settings.projectile_Damage = damageBase + (damageBase * damageMod);
-            }
-            else if(Input.GetAxis("Fire2") > 0)
-            {
-                damageBase = shipControls.secondary_Projectile_Settings.projectile_Damage;
-                damageMod = secondsSinceFire / maxChargeTime;
-                shipControls.secondary_Projectile_Settings.projectile_Damage = damageBase + (damageBase * damageMod);
-            }
-            else
-            {
-                secondsSinceFire += Time.deltaTime;
-            }
+            canFireDouble = maxChargeTime + Time.fixedTime;
+            charging = true;
         }
 	}
 }
