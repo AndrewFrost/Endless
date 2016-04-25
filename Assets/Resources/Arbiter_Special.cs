@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using System.Collections;
 
-public class ArbiterSpecial : MonoBehaviour {
+public class Arbiter_Special : MonoBehaviour {
 
     private float shieldModifier;
     private float baseShield;
