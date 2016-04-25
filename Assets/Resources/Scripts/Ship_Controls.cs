@@ -57,7 +57,8 @@ public class Ship_Controls : MonoBehaviour
 	[Header("Projectile Settings")]
 	public Projectile_Settings primary_Projectile_Settings;
 	public Projectile_Settings secondary_Projectile_Settings;
-//	public Projectile_Settings special_Projectile_Settings;
+    //	public Projectile_Settings special_Projectile_Settings;
+    public bool fireDouble;
 
 	[Header("Thruster Settings")]
 	public float maximum_Ship_Velocity;
@@ -399,6 +400,12 @@ public class Ship_Controls : MonoBehaviour
                             {
                                 this.primary_Projectile_Settings.projectile_Sequence_Number = 0;
                             }
+
+                            if(i == this.primary_Projectile_Settings.projectiles_Per_Burst - 1 && fireDouble)
+                            {
+                                i = -1;
+                                fireDouble = false;
+                            }
                         }
                     }
                 }
@@ -453,6 +460,12 @@ public class Ship_Controls : MonoBehaviour
                             if (this.secondary_Projectile_Settings.projectile_Sequence_Number >= this.secondary_Projectile_Settings.projectile_Locations_And_Effects.Length)
                             {
                                 this.secondary_Projectile_Settings.projectile_Sequence_Number = 0;
+                            }
+
+                            if (i == this.secondary_Projectile_Settings.projectiles_Per_Burst - 1 && fireDouble)
+                            {
+                                i = -1;
+                                fireDouble = false;
                             }
                         }
                     }
