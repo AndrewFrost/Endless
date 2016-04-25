@@ -6,6 +6,8 @@ using System;
 
 public class ControllerHandler : MonoBehaviour
 {
+	public AudioClip menuButton;
+	AudioSource audio;
 
     //menu objects
     private GameObject thisMainMenu;
@@ -115,6 +117,8 @@ public class ControllerHandler : MonoBehaviour
     // Use this for initialization
     void Start()
     {
+		audio = GetComponent<AudioSource>();
+
         //main menu
         thisMainMenu = GameObject.Find("Canvas");
         scriptMainMenu = thisMainMenu.GetComponent<MenuManager>();
