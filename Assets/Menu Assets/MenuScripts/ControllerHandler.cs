@@ -726,6 +726,7 @@ public class ControllerHandler : MonoBehaviour
         {
 
             count += 1;
+            AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
 
             if (count > theButton.Count - 1)
             {
@@ -743,6 +744,7 @@ public class ControllerHandler : MonoBehaviour
             if (minimal >= 1.00f)
             {
                 count += 1;
+                AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
                 minimal = 0;
             }
 
@@ -760,6 +762,7 @@ public class ControllerHandler : MonoBehaviour
         {
 
             count -= 1;
+            AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
 
 
             if (count < 0)
@@ -780,6 +783,7 @@ public class ControllerHandler : MonoBehaviour
             {
                 maximal = 1;
                 count -= 1;
+                AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
 
             }
 
