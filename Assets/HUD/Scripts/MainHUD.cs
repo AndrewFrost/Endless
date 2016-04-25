@@ -563,7 +563,7 @@ public class MainHUD : MonoBehaviour
     {
 
 
-        Debug.Log("Finding Health for Player");
+//        Debug.Log("Finding Health for Player");
         if (Ship_Controls.active_Ships_List.Count != 0)
         {
             for (int i = 0; i < Ship_Controls.active_Ships_List.Count; i++)
@@ -578,8 +578,8 @@ public class MainHUD : MonoBehaviour
                     //sheild statistics
                     sheildBar.value = Ship_Controls.active_Ships_List[i].health_Statistics.shieldStats.shield_Strength;
 
-                    Debug.Log("My Health is -------" + Ship_Controls.active_Ships_List[i].health_Statistics.hull_Integrity);
-                    Debug.Log("SLIDER HEALTH IS ====== " + healthBar.value);
+//                    Debug.Log("My Health is -------" + Ship_Controls.active_Ships_List[i].health_Statistics.hull_Integrity);
+//                    Debug.Log("SLIDER HEALTH IS ====== " + healthBar.value);
 
                 }
 

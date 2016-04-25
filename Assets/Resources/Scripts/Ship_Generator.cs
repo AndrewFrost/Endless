@@ -24,7 +24,7 @@ public class Ship_Generator : MonoBehaviour
 		if(this.owner == PhotonNetwork.player && Time.fixedTime > this.time_To_Generate_Ship)
 		{
 //			Debug.Log("Instantiating a ship for player " + this.owner);
-			GameObject player_Ship = PhotonNetwork.Instantiate(ship_To_Instantiate, new Vector3(0.0f, 0.0f, 0.0f), Quaternion.identity, 0);
+			GameObject player_Ship = PhotonNetwork.Instantiate(ship_To_Instantiate, Respawn_Manager.find_Best_Respawn_Location(), Quaternion.identity, 0);
 			player_Ship.GetComponent<PhotonView>().TransferOwnership(this.owner);
 			PhotonNetwork.Destroy(this.gameObject);
 		}
