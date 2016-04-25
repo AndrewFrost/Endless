@@ -1,6 +1,6 @@
 fileFormatVersion: 2
-guid: 4453f10cc8a77ab468031dacfd4836fe
-timeCreated: 1460783280
+guid: fe154810b167eac4596dd3bcfc8afaca
+timeCreated: 1461579018
 licenseType: Free
 TextureImporter:
   fileIDToRecycleName: {}
@@ -43,7 +43,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spriteBorder: {x: 8, y: 7, z: 9, w: 11}
+  spriteBorder: {x: 9, y: 7, z: 7, w: 7}
   spritePixelsToUnits: 100
   alphaIsTransparency: 1
   textureType: 8

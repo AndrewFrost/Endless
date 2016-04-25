@@ -119,6 +119,7 @@ public class Ship_Controls : MonoBehaviour
 	private AudioSource[] right_Rotational_Thruster_Audio_Sources;
 
 	private GameManager game_Manager;
+    private MainHUD main_hud;
 
     //May need to change to public and just hide in editor so changes in maximum velocity can be updated or add a setter tied to Velocity and Velocity_Squared
     [HideInInspector]
@@ -237,6 +238,7 @@ public class Ship_Controls : MonoBehaviour
 		//this.right_Rotational_Thrusters.maximum_Velocity_Squared = this.right_Rotational_Thrusters.maximum_Velocity * this.right_Rotational_Thrusters.maximum_Velocity;
 
 		this.game_Manager = GameObject.Find("GameMenuManager").GetComponent<GameManager>();
+        this.main_hud = GameObject.Find("MainHUDObject").GetComponent<MainHUD>();
 
 		this.maximum_Ship_Velocity_Squared = this.maximum_Ship_Velocity * this.maximum_Ship_Velocity;
 
@@ -272,217 +274,224 @@ public class Ship_Controls : MonoBehaviour
 		//Research best methods of doing sound effects
 		//Add in collsion effects for ships and projectiles- semi-implemented (Damage, kind of death)
 		//Test: Add Force instead of direct Velocity on Projectile creation
-		if(this.player_Controlled == true)
-		{
-//		if(this.health_Statistics.owner == "1")
-//		{
-			//Disables the particle systems for the projectiles and thrusters- they are activated depending on controls used
-			for(int i = 0; i < this.primary_Projectile_Emissions.Length; i++)
-			{
-				this.primary_Projectile_Emissions[i].enabled = false;
-			}
-			for(int i = 0; i < this.secondary_Projectile_Emissions.Length; i++)
-			{
-				this.secondary_Projectile_Emissions[i].enabled = false;
-			}
-//			for(int i = 0; i < this.special_Projectile_Emissions.Length; i++)
-//			{
-//				this.special_Projectile_Emissions[i].enabled = false;
-//			}
-			for(int i = 0; i < this.forward_Thruster_Emissions.Length; i++)
-			{
-				this.forward_Thruster_Emissions[i].enabled = false;
-			}
-//			for(int i = 0; i < this.backward_Thruster_Emissions.Length; i++)
-//			{
-//				this.backward_Thruster_Emissions[i].enabled = false;
-//			}
-//			for(int i = 0; i < this.leftward_Thruster_Emissions.Length; i++)
-//			{
-//				this.leftward_Thruster_Emissions[i].enabled = false;
-//			}
-//			for(int i = 0; i < this.rightward_Thruster_Emissions.Length; i++)
-//			{
-//				this.rightward_Thruster_Emissions[i].enabled = false;
-//			}
-			for(int i = 0; i < this.left_Rotational_Thruster_Emissions.Length; i++)
-			{
-				this.left_Rotational_Thruster_Emissions[i].enabled = false;
-			}
-			for(int i = 0; i < this.right_Rotational_Thruster_Emissions.Length; i++)
-			{
-				this.right_Rotational_Thruster_Emissions[i].enabled = false;
-			}
+        if (main_hud.InCenter == true || main_hud.InController == true)
+        {
+            Debug.Log("All In Game Controls Turned Off");
+        }
+        else
+        {
+            if (this.player_Controlled == true)
+            {
+                //		if(this.health_Statistics.owner == "1")
+                //		{
+                //Disables the particle systems for the projectiles and thrusters- they are activated depending on controls used
+                for (int i = 0; i < this.primary_Projectile_Emissions.Length; i++)
+                {
+                    this.primary_Projectile_Emissions[i].enabled = false;
+                }
+                for (int i = 0; i < this.secondary_Projectile_Emissions.Length; i++)
+                {
+                    this.secondary_Projectile_Emissions[i].enabled = false;
+                }
+                //			for(int i = 0; i < this.special_Projectile_Emissions.Length; i++)
+                //			{
+                //				this.special_Projectile_Emissions[i].enabled = false;
+                //			}
+                for (int i = 0; i < this.forward_Thruster_Emissions.Length; i++)
+                {
+                    this.forward_Thruster_Emissions[i].enabled = false;
+                }
+                //			for(int i = 0; i < this.backward_Thruster_Emissions.Length; i++)
+                //			{
+                //				this.backward_Thruster_Emissions[i].enabled = false;
+                //			}
+                //			for(int i = 0; i < this.leftward_Thruster_Emissions.Length; i++)
+                //			{
+                //				this.leftward_Thruster_Emissions[i].enabled = false;
+                //			}
+                //			for(int i = 0; i < this.rightward_Thruster_Emissions.Length; i++)
+                //			{
+                //				this.rightward_Thruster_Emissions[i].enabled = false;
+                //			}
+                for (int i = 0; i < this.left_Rotational_Thruster_Emissions.Length; i++)
+                {
+                    this.left_Rotational_Thruster_Emissions[i].enabled = false;
+                }
+                for (int i = 0; i < this.right_Rotational_Thruster_Emissions.Length; i++)
+                {
+                    this.right_Rotational_Thruster_Emissions[i].enabled = false;
+                }
 
-			//Mutes the volume of the Thrusters- Thrusters are unmuted if they are active. For Projectiles, the audio clip is played on fire
-			for(int i = 0; i < this.forward_Thruster_Audio_Sources.Length; i++)
-			{
-				this.forward_Thruster_Audio_Sources[i].volume = 0.0f;
-			}
-//			for(int i = 0; i < this.backward_Thruster_Audio_Sources.Length; i++)
-//			{
-//				this.backward_Thruster_Audio_Sources[i].volume = 0.0f;
-//			}
-//			for(int i = 0; i < this.leftward_Thruster_Audio_Sources.Length; i++)
-//			{
-//				this.leftward_Thruster_Audio_Sources[i].volume = 0.0f;
-//			}
-//			for(int i = 0; i < this.rightward_Thruster_Audio_Sources.Length; i++)
-//			{
-//				this.rightward_Thruster_Audio_Sources[i].volume = 0.0f;
-//			}
-			for(int i = 0; i < this.left_Rotational_Thruster_Audio_Sources.Length; i++)
-			{
-				this.left_Rotational_Thruster_Audio_Sources[i].volume = 0.0f;
-			}
-			for(int i = 0; i < this.right_Rotational_Thruster_Audio_Sources.Length; i++)
-			{
-				this.right_Rotational_Thruster_Audio_Sources[i].volume = 0.0f;
-			}
+                //Mutes the volume of the Thrusters- Thrusters are unmuted if they are active. For Projectiles, the audio clip is played on fire
+                for (int i = 0; i < this.forward_Thruster_Audio_Sources.Length; i++)
+                {
+                    this.forward_Thruster_Audio_Sources[i].volume = 0.0f;
+                }
+                //			for(int i = 0; i < this.backward_Thruster_Audio_Sources.Length; i++)
+                //			{
+                //				this.backward_Thruster_Audio_Sources[i].volume = 0.0f;
+                //			}
+                //			for(int i = 0; i < this.leftward_Thruster_Audio_Sources.Length; i++)
+                //			{
+                //				this.leftward_Thruster_Audio_Sources[i].volume = 0.0f;
+                //			}
+                //			for(int i = 0; i < this.rightward_Thruster_Audio_Sources.Length; i++)
+                //			{
+                //				this.rightward_Thruster_Audio_Sources[i].volume = 0.0f;
+                //			}
+                for (int i = 0; i < this.left_Rotational_Thruster_Audio_Sources.Length; i++)
+                {
+                    this.left_Rotational_Thruster_Audio_Sources[i].volume = 0.0f;
+                }
+                for (int i = 0; i < this.right_Rotational_Thruster_Audio_Sources.Length; i++)
+                {
+                    this.right_Rotational_Thruster_Audio_Sources[i].volume = 0.0f;
+                }
 
-			//Primary weapon fire- creates the object placed in the primary_Projectile_Settings.projectile field at a number of positions in the primary_Projectile_Settings.projectile_Locations_And_Effects array based on a combination of the primary_Projectile_Settings.projectile_Sequence_Number, projectiles_Per_Burst, and  with an initial velocity and direction equal to the ship's rigid body and transforms with the addition of a forward velocity of the value in the primary_Projectile_Settings.projectile_Initial_Velocity public field
-//			if(Input.GetButton("Fire1"))
-			if(Input.GetAxis("Fire1") > 0 || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.weapon1.keyCode) == true || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.ACweapon1.keyCode) == true)
-			{
-				if(Time.fixedTime > next_Fire_Available)
-				{
-                    next_Fire_Available = Time.fixedTime + this.primary_Projectile_Settings.projectile_Burst_Delay;
-                    for (int i = 0; i < this.primary_Projectile_Settings.projectiles_Per_Burst; i++)
+                //Primary weapon fire- creates the object placed in the primary_Projectile_Settings.projectile field at a number of positions in the primary_Projectile_Settings.projectile_Locations_And_Effects array based on a combination of the primary_Projectile_Settings.projectile_Sequence_Number, projectiles_Per_Burst, and  with an initial velocity and direction equal to the ship's rigid body and transforms with the addition of a forward velocity of the value in the primary_Projectile_Settings.projectile_Initial_Velocity public field
+                //			if(Input.GetButton("Fire1"))
+                if (Input.GetAxis("Fire1") > 0 || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.weapon1.keyCode) == true || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.ACweapon1.keyCode) == true)
+                {
+                    if (Time.fixedTime > next_Fire_Available)
                     {
-                        GameObject primary_Projectile = PhotonNetwork.Instantiate(this.primary_Projectile_Settings.projectile, this.primary_Projectile_Settings.projectile_Locations_And_Effects[this.primary_Projectile_Settings.projectile_Sequence_Number].transform.position, this.primary_Projectile_Settings.projectile_Locations_And_Effects[this.primary_Projectile_Settings.projectile_Sequence_Number].transform.rotation, 0);
-                        primary_Projectile.GetComponent<Rigidbody2D>().velocity = this.rigid_Body_2D.velocity + this.primary_Projectile_Settings.projectile_Initial_Velocity * new Vector2(primary_Projectile.gameObject.transform.up.x, primary_Projectile.gameObject.transform.up.y).normalized;//May be already normalized
-                        //primary_Projectile.GetComponent<Projectile>().damage = this.primary_Projectile_Settings.projectile_Damage;
-                        primary_Projectile.GetComponent<Projectile>().duration = this.primary_Projectile_Settings.projectile_Duration;
-						primary_Projectile.GetComponent<Projectile>().owner = this;
-                        if (this.primary_Projectile_Settings.projectile_Use_Ship_Transform == true)
+                        next_Fire_Available = Time.fixedTime + this.primary_Projectile_Settings.projectile_Burst_Delay;
+                        for (int i = 0; i < this.primary_Projectile_Settings.projectiles_Per_Burst; i++)
                         {
-                            primary_Projectile.transform.parent = this.gameObject.transform;
-                            Object.Destroy(primary_Projectile.GetComponent<Rigidbody2D>());
-                        }
-                        if (this.primary_Projectile_Settings.projectile_Sequence_Number < this.primary_Projectile_Audio_Sources.Length)
-                        {
-                            this.primary_Projectile_Audio_Sources[this.primary_Projectile_Settings.projectile_Sequence_Number].Play();
-                        }
-                        else if (this.primary_Projectile_Audio_Sources.Length >= 1)
-                        {
-                            this.primary_Projectile_Audio_Sources[0].Play();
-                        }
-                        if (this.primary_Projectile_Settings.projectile_Sequence_Number < this.primary_Projectile_Emissions.Length)
-                        {
-                            this.primary_Projectile_Emissions[this.primary_Projectile_Settings.projectile_Sequence_Number].enabled = true;
-                            this.primary_Projectile_Particle_Systems[this.primary_Projectile_Settings.projectile_Sequence_Number].Play();
-                            //							ParticleSystem.Particle[] test = new ParticleSystem.Particle[this.primary_Projectile_Particle_Systems[this.primary_Projectile_Settings.projectile_Sequence_Number].maxParticles];
-                            //							this.primary_Projectile_Particle_Systems[this.primary_Projectile_Settings.projectile_Sequence_Number].GetParticles(test);
-                            //							Debug.Log("Ship velocity: " + this.rigid_Body_2D.velocity);
-                            //							for(int j = 0; j < test.Length; j++)
-                            //							{
-                            //								Debug.Log("Before: " + test[j].velocity);
-                            //								test[j].velocity = this.rigid_Body_2D.velocity;
-                            //								Debug.Log("After: " + test[j].velocity);
-                            //							}
-                        }
-                        else if (this.primary_Projectile_Emissions.Length >= 1)
-                        {
-                            this.primary_Projectile_Emissions[0].enabled = true;
-                            this.primary_Projectile_Particle_Systems[0].Play();
-                        }
-                        this.primary_Projectile_Settings.projectile_Sequence_Number = this.primary_Projectile_Settings.projectile_Sequence_Number + 1;
-                        if (this.primary_Projectile_Settings.projectile_Sequence_Number >= this.primary_Projectile_Settings.projectile_Locations_And_Effects.Length)
-                        {
-                            this.primary_Projectile_Settings.projectile_Sequence_Number = 0;
+                            GameObject primary_Projectile = PhotonNetwork.Instantiate(this.primary_Projectile_Settings.projectile, this.primary_Projectile_Settings.projectile_Locations_And_Effects[this.primary_Projectile_Settings.projectile_Sequence_Number].transform.position, this.primary_Projectile_Settings.projectile_Locations_And_Effects[this.primary_Projectile_Settings.projectile_Sequence_Number].transform.rotation, 0);
+                            primary_Projectile.GetComponent<Rigidbody2D>().velocity = this.rigid_Body_2D.velocity + this.primary_Projectile_Settings.projectile_Initial_Velocity * new Vector2(primary_Projectile.gameObject.transform.up.x, primary_Projectile.gameObject.transform.up.y).normalized;//May be already normalized
+                            //primary_Projectile.GetComponent<Projectile>().damage = this.primary_Projectile_Settings.projectile_Damage;
+                            primary_Projectile.GetComponent<Projectile>().duration = this.primary_Projectile_Settings.projectile_Duration;
+                            primary_Projectile.GetComponent<Projectile>().owner = this;
+                            if (this.primary_Projectile_Settings.projectile_Use_Ship_Transform == true)
+                            {
+                                primary_Projectile.transform.parent = this.gameObject.transform;
+                                Object.Destroy(primary_Projectile.GetComponent<Rigidbody2D>());
+                            }
+                            if (this.primary_Projectile_Settings.projectile_Sequence_Number < this.primary_Projectile_Audio_Sources.Length)
+                            {
+                                this.primary_Projectile_Audio_Sources[this.primary_Projectile_Settings.projectile_Sequence_Number].Play();
+                            }
+                            else if (this.primary_Projectile_Audio_Sources.Length >= 1)
+                            {
+                                this.primary_Projectile_Audio_Sources[0].Play();
+                            }
+                            if (this.primary_Projectile_Settings.projectile_Sequence_Number < this.primary_Projectile_Emissions.Length)
+                            {
+                                this.primary_Projectile_Emissions[this.primary_Projectile_Settings.projectile_Sequence_Number].enabled = true;
+                                this.primary_Projectile_Particle_Systems[this.primary_Projectile_Settings.projectile_Sequence_Number].Play();
+                                //							ParticleSystem.Particle[] test = new ParticleSystem.Particle[this.primary_Projectile_Particle_Systems[this.primary_Projectile_Settings.projectile_Sequence_Number].maxParticles];
+                                //							this.primary_Projectile_Particle_Systems[this.primary_Projectile_Settings.projectile_Sequence_Number].GetParticles(test);
+                                //							Debug.Log("Ship velocity: " + this.rigid_Body_2D.velocity);
+                                //							for(int j = 0; j < test.Length; j++)
+                                //							{
+                                //								Debug.Log("Before: " + test[j].velocity);
+                                //								test[j].velocity = this.rigid_Body_2D.velocity;
+                                //								Debug.Log("After: " + test[j].velocity);
+                                //							}
+                            }
+                            else if (this.primary_Projectile_Emissions.Length >= 1)
+                            {
+                                this.primary_Projectile_Emissions[0].enabled = true;
+                                this.primary_Projectile_Particle_Systems[0].Play();
+                            }
+                            this.primary_Projectile_Settings.projectile_Sequence_Number = this.primary_Projectile_Settings.projectile_Sequence_Number + 1;
+                            if (this.primary_Projectile_Settings.projectile_Sequence_Number >= this.primary_Projectile_Settings.projectile_Locations_And_Effects.Length)
+                            {
+                                this.primary_Projectile_Settings.projectile_Sequence_Number = 0;
+                            }
                         }
                     }
                 }
-			}
-			//Secondary weapon fire- creates the object placed in the secondary_Projectile public field at the primary_Projectile_Weapon_Location with an initial velocity and direction equal to the ship's rigid body and transforms with the addition of a forward velocity of the value in the primary_Projectile_Settings.projectile_Initial_Velocity public field
-//			if(Input.GetButton("Fire2"))
-//			if(Input.GetAxis("Fire2") > 0)
-			if(Input.GetAxis("Fire2") > 0 || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.weapon2.keyCode) == true || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.ACweapon2.keyCode) == true)
-			{
-				if(next_Fire_Available < Time.fixedTime)
-				{
-                    next_Fire_Available = Time.fixedTime + this.secondary_Projectile_Settings.projectile_Burst_Delay;
-                    for (int i = 0; i < this.secondary_Projectile_Settings.projectiles_Per_Burst; i++)
+                //Secondary weapon fire- creates the object placed in the secondary_Projectile public field at the primary_Projectile_Weapon_Location with an initial velocity and direction equal to the ship's rigid body and transforms with the addition of a forward velocity of the value in the primary_Projectile_Settings.projectile_Initial_Velocity public field
+                //			if(Input.GetButton("Fire2"))
+                //			if(Input.GetAxis("Fire2") > 0)
+                if (Input.GetAxis("Fire2") > 0 || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.weapon2.keyCode) == true || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.ACweapon2.keyCode) == true)
+                {
+                    if (next_Fire_Available < Time.fixedTime)
                     {
-                        GameObject secondary_Projectile = PhotonNetwork.Instantiate(this.secondary_Projectile_Settings.projectile, this.secondary_Projectile_Settings.projectile_Locations_And_Effects[this.secondary_Projectile_Settings.projectile_Sequence_Number].transform.position, this.secondary_Projectile_Settings.projectile_Locations_And_Effects[this.secondary_Projectile_Settings.projectile_Sequence_Number].transform.rotation, 0);
-                        secondary_Projectile.GetComponent<Rigidbody2D>().velocity = this.rigid_Body_2D.velocity + this.secondary_Projectile_Settings.projectile_Initial_Velocity * new Vector2(secondary_Projectile.gameObject.transform.up.x, secondary_Projectile.gameObject.transform.up.y).normalized;//May be already normalized
-                        //secondary_Projectile.GetComponent<Projectile>().damage = this.secondary_Projectile_Settings.projectile_Damage;
-                        secondary_Projectile.GetComponent<Projectile>().duration = this.secondary_Projectile_Settings.projectile_Duration;
-						secondary_Projectile.GetComponent<Projectile>().owner = this;
-                        if (this.secondary_Projectile_Settings.projectile_Use_Ship_Transform == true)
+                        next_Fire_Available = Time.fixedTime + this.secondary_Projectile_Settings.projectile_Burst_Delay;
+                        for (int i = 0; i < this.secondary_Projectile_Settings.projectiles_Per_Burst; i++)
                         {
-                            secondary_Projectile.transform.parent = this.gameObject.transform;
-                            Object.Destroy(secondary_Projectile.GetComponent<Rigidbody2D>());
-                        };
-                        if (this.secondary_Projectile_Settings.projectile_Sequence_Number < this.secondary_Projectile_Audio_Sources.Length)
-                        {
-                            this.secondary_Projectile_Audio_Sources[this.secondary_Projectile_Settings.projectile_Sequence_Number].Play();
-                        }
-                        else if (this.secondary_Projectile_Audio_Sources.Length >= 1)
-                        {
-                            this.secondary_Projectile_Audio_Sources[0].Play();
-                        }
-                        if (this.secondary_Projectile_Settings.projectile_Sequence_Number < this.secondary_Projectile_Emissions.Length)
-                        {
-                            this.secondary_Projectile_Emissions[this.secondary_Projectile_Settings.projectile_Sequence_Number].enabled = true;
-                            this.secondary_Projectile_Particle_Systems[this.secondary_Projectile_Settings.projectile_Sequence_Number].Play();
-                            //							ParticleSystem.Particle[] test = new ParticleSystem.Particle[this.secondary_Projectile_Particle_Systems[this.secondary_Projectile_Settings.projectile_Sequence_Number].maxParticles];
-                            //							this.secondary_Projectile_Particle_Systems[this.secondary_Projectile_Settings.projectile_Sequence_Number].GetParticles(test);
-                            //							Debug.Log("Ship velocity: " + this.rigid_Body_2D.velocity);
-                            //							for(int j = 0; j < test.Length; j++)
-                            //							{
-                            //								Debug.Log("Before: " + test[j].velocity);
-                            //								test[j].velocity = this.rigid_Body_2D.velocity;
-                            //								Debug.Log("After: " + test[j].velocity);
-                            //							}
-                        }
-                        else if (this.secondary_Projectile_Emissions.Length >= 1)
-                        {
-                            this.secondary_Projectile_Emissions[0].enabled = true;
-                            this.secondary_Projectile_Particle_Systems[0].Play();
-                        }
-                        this.secondary_Projectile_Settings.projectile_Sequence_Number = this.secondary_Projectile_Settings.projectile_Sequence_Number + 1;
-                        if (this.secondary_Projectile_Settings.projectile_Sequence_Number >= this.secondary_Projectile_Settings.projectile_Locations_And_Effects.Length)
-                        {
-                            this.secondary_Projectile_Settings.projectile_Sequence_Number = 0;
+                            GameObject secondary_Projectile = PhotonNetwork.Instantiate(this.secondary_Projectile_Settings.projectile, this.secondary_Projectile_Settings.projectile_Locations_And_Effects[this.secondary_Projectile_Settings.projectile_Sequence_Number].transform.position, this.secondary_Projectile_Settings.projectile_Locations_And_Effects[this.secondary_Projectile_Settings.projectile_Sequence_Number].transform.rotation, 0);
+                            secondary_Projectile.GetComponent<Rigidbody2D>().velocity = this.rigid_Body_2D.velocity + this.secondary_Projectile_Settings.projectile_Initial_Velocity * new Vector2(secondary_Projectile.gameObject.transform.up.x, secondary_Projectile.gameObject.transform.up.y).normalized;//May be already normalized
+                            //secondary_Projectile.GetComponent<Projectile>().damage = this.secondary_Projectile_Settings.projectile_Damage;
+                            secondary_Projectile.GetComponent<Projectile>().duration = this.secondary_Projectile_Settings.projectile_Duration;
+                            secondary_Projectile.GetComponent<Projectile>().owner = this;
+                            if (this.secondary_Projectile_Settings.projectile_Use_Ship_Transform == true)
+                            {
+                                secondary_Projectile.transform.parent = this.gameObject.transform;
+                                Object.Destroy(secondary_Projectile.GetComponent<Rigidbody2D>());
+                            };
+                            if (this.secondary_Projectile_Settings.projectile_Sequence_Number < this.secondary_Projectile_Audio_Sources.Length)
+                            {
+                                this.secondary_Projectile_Audio_Sources[this.secondary_Projectile_Settings.projectile_Sequence_Number].Play();
+                            }
+                            else if (this.secondary_Projectile_Audio_Sources.Length >= 1)
+                            {
+                                this.secondary_Projectile_Audio_Sources[0].Play();
+                            }
+                            if (this.secondary_Projectile_Settings.projectile_Sequence_Number < this.secondary_Projectile_Emissions.Length)
+                            {
+                                this.secondary_Projectile_Emissions[this.secondary_Projectile_Settings.projectile_Sequence_Number].enabled = true;
+                                this.secondary_Projectile_Particle_Systems[this.secondary_Projectile_Settings.projectile_Sequence_Number].Play();
+                                //							ParticleSystem.Particle[] test = new ParticleSystem.Particle[this.secondary_Projectile_Particle_Systems[this.secondary_Projectile_Settings.projectile_Sequence_Number].maxParticles];
+                                //							this.secondary_Projectile_Particle_Systems[this.secondary_Projectile_Settings.projectile_Sequence_Number].GetParticles(test);
+                                //							Debug.Log("Ship velocity: " + this.rigid_Body_2D.velocity);
+                                //							for(int j = 0; j < test.Length; j++)
+                                //							{
+                                //								Debug.Log("Before: " + test[j].velocity);
+                                //								test[j].velocity = this.rigid_Body_2D.velocity;
+                                //								Debug.Log("After: " + test[j].velocity);
+                                //							}
+                            }
+                            else if (this.secondary_Projectile_Emissions.Length >= 1)
+                            {
+                                this.secondary_Projectile_Emissions[0].enabled = true;
+                                this.secondary_Projectile_Particle_Systems[0].Play();
+                            }
+                            this.secondary_Projectile_Settings.projectile_Sequence_Number = this.secondary_Projectile_Settings.projectile_Sequence_Number + 1;
+                            if (this.secondary_Projectile_Settings.projectile_Sequence_Number >= this.secondary_Projectile_Settings.projectile_Locations_And_Effects.Length)
+                            {
+                                this.secondary_Projectile_Settings.projectile_Sequence_Number = 0;
+                            }
                         }
                     }
-				}
-			}
+                }
 
-			//Movement Code
-			//Assigns a vector corresponding to the inputs from the Input Manager (Axes) or GameManager (Menu Mappings)
-			Vector2 leftJoystick = new Vector2(
-                   Input.GetAxis("Horizontal") != 0.0f ? Input.GetAxis("Horizontal") : Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.moveLeft.keyCode) 
-                || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.ACmoveLeft.keyCode) ? -1.0f : Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.moveRight.keyCode) 
-                || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.ACmoveRight.keyCode) ? 1.0f : 0.0f, 
-                   Input.GetAxis("Vertical") != 0.0f ? Input.GetAxis("Vertical") : Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.moveBack.keyCode) 
-                || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.ACmoveBack.keyCode) ? -1.0f : Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.moveForward.keyCode) 
-                || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.moveForward.keyCode) ? 1.0f : 0.0f
-                );
-           
+                //Movement Code
+                //Assigns a vector corresponding to the inputs from the Input Manager (Axes) or GameManager (Menu Mappings)
+                Vector2 leftJoystick = new Vector2(
+                       Input.GetAxis("Horizontal") != 0.0f ? Input.GetAxis("Horizontal") : Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.moveLeft.keyCode)
+                    || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.ACmoveLeft.keyCode) ? -1.0f : Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.moveRight.keyCode)
+                    || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.ACmoveRight.keyCode) ? 1.0f : 0.0f,
+                       Input.GetAxis("Vertical") != 0.0f ? Input.GetAxis("Vertical") : Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.moveBack.keyCode)
+                    || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.ACmoveBack.keyCode) ? -1.0f : Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.moveForward.keyCode)
+                    || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.moveForward.keyCode) ? 1.0f : 0.0f
+                    );
 
-            this.rigid_Body_2D.AddForce(leftJoystick * this.rate_Of_Acceleration * this.rigid_Body_2D.mass);
 
-			if(this.rigid_Body_2D.velocity.sqrMagnitude > this.maximum_Ship_Velocity_Squared)
-			{
-				this.rigid_Body_2D.AddForce(((this.rigid_Body_2D.velocity.normalized * this.maximum_Ship_Velocity) - this.rigid_Body_2D.velocity) * this.rigid_Body_2D.mass / Time.fixedDeltaTime);
-			}
+                this.rigid_Body_2D.AddForce(leftJoystick * this.rate_Of_Acceleration * this.rigid_Body_2D.mass);
 
-			if (Mathf.Abs(leftJoystick.x) > 0.01 || Mathf.Abs(leftJoystick.y) > 0.01)
-			{
-				transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(0, 0, Mathf.Atan2(-(leftJoystick).x, (leftJoystick).y) * Mathf.Rad2Deg), this.maximum_Rotational_Velocity * Time.deltaTime);
+                if (this.rigid_Body_2D.velocity.sqrMagnitude > this.maximum_Ship_Velocity_Squared)
+                {
+                    this.rigid_Body_2D.AddForce(((this.rigid_Body_2D.velocity.normalized * this.maximum_Ship_Velocity) - this.rigid_Body_2D.velocity) * this.rigid_Body_2D.mass / Time.fixedDeltaTime);
+                }
 
-				for (int i = 0; i < this.forward_Thruster_Emissions.Length; i++)
-				{
-					this.forward_Thruster_Emissions[i].enabled = true;
-				}
-				for (int i = 0; i < this.forward_Thruster_Audio_Sources.Length; i++)
-				{
-					this.forward_Thruster_Audio_Sources[i].volume = 1.0f;
-				}
-			}
-		}
+                if (Mathf.Abs(leftJoystick.x) > 0.01 || Mathf.Abs(leftJoystick.y) > 0.01)
+                {
+                    transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(0, 0, Mathf.Atan2(-(leftJoystick).x, (leftJoystick).y) * Mathf.Rad2Deg), this.maximum_Rotational_Velocity * Time.deltaTime);
+
+                    for (int i = 0; i < this.forward_Thruster_Emissions.Length; i++)
+                    {
+                        this.forward_Thruster_Emissions[i].enabled = true;
+                    }
+                    for (int i = 0; i < this.forward_Thruster_Audio_Sources.Length; i++)
+                    {
+                        this.forward_Thruster_Audio_Sources[i].volume = 1.0f;
+                    }
+                }
+            }
+        }
     }
 
 	void OnDestroy()

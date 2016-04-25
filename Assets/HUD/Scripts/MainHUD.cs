@@ -93,7 +93,7 @@ public class MainHUD : MonoBehaviour
     public Button SecondMain;
     public Button LeftCell;
     public Button RightCell;
-    public Button SecondLeftRot;
+
 
     //health bar
     public Slider healthBar;
@@ -385,8 +385,9 @@ public class MainHUD : MonoBehaviour
         if (Input.GetKeyDown((KeyCode)script.userControlsKeyboard.weapon2.keyCode) ||
             Input.GetKeyDown((KeyCode)script.userControlsKeyboard.ACweapon2.keyCode))
         {
+
             SecondMain.Select();
-            SecondLeftRot.Select();
+ 
         }
 
         //left move
@@ -412,6 +413,8 @@ public class MainHUD : MonoBehaviour
             SettingsMainHUD.onClick.Invoke();
 
         }
+
+       
 
         
     
@@ -538,19 +541,21 @@ public class MainHUD : MonoBehaviour
     public void leaveGame()
     {
 
+      
+        InCenter = false;
+        InController = false;
         //PhotonNetwork.LeaveRoom();
-       // PhotonNetwork.Disconnect();
-       // Application.LoadLevel("Menu");
+        // PhotonNetwork.Disconnect();
+        // Application.LoadLevel("Menu");
         
     }
 
     //rotates the ship sprite
     public void spinImage()
     {
-        //Vector3 temp = new Vector3(6.103516e-05f, 0.0f, 1.0f + 1.0f);
-
+        
         SecondMain.transform.Rotate(new Vector3(1.0f, 0.0f, 0.0f));
-        SecondLeftRot.transform.Rotate(new Vector3(1.0f, 0.0f, 0.0f));
+        FireMain.transform.Rotate(new Vector3(0.0f, 1.0f, 0.0f));
 
     }
 
