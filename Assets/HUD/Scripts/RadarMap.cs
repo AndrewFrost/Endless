@@ -42,19 +42,19 @@ public class RadarMap : MonoBehaviour
     {
         yield return new WaitForSeconds(2.0f);
 
-        Debug.Log("Ship Count is " + Ship_Controls.active_Ships_List.Count);
+//        Debug.Log("Ship Count is " + Ship_Controls.active_Ships_List.Count);
         if (Ship_Controls.active_Ships_List.Count != 0)
         {
             for (int i = 0; i < Ship_Controls.active_Ships_List.Count; i++)
             {
                 if (Ship_Controls.active_Ships_List[i].player_Controlled == true)
                 {
-                    Debug.Log("Generating My Player at" + Ship_Controls.active_Ships_List[i].transform.position);
+//                    Debug.Log("Generating My Player at" + Ship_Controls.active_Ships_List[i].transform.position);
                     playerPos = Ship_Controls.active_Ships_List[i].transform;
                 }
                 else
                 {
-                    Debug.Log("Generating 1 Enemy " + Ship_Controls.active_Ships_List[i].transform.position);
+//                    Debug.Log("Generating 1 Enemy " + Ship_Controls.active_Ships_List[i].transform.position);
                     RegisterRadarObject(Ship_Controls.active_Ships_List[i].gameObject, EnemyImage);
                 }
 
@@ -68,7 +68,7 @@ public class RadarMap : MonoBehaviour
     public void UpdatePlayers()
     {
 
-        Debug.Log("Ship Count is " + Ship_Controls.active_Ships_List.Count);
+//        Debug.Log("Ship Count is " + Ship_Controls.active_Ships_List.Count);
         if (Ship_Controls.active_Ships_List.Count != 0)
         {
             for (int i = 0; i < Ship_Controls.active_Ships_List.Count; i++)
@@ -77,12 +77,12 @@ public class RadarMap : MonoBehaviour
                 
                 if (Ship_Controls.active_Ships_List[i].player_Controlled == true)
                 {
-                    Debug.Log("Generating My Player at" + Ship_Controls.active_Ships_List[i].transform.position);
+//                    Debug.Log("Generating My Player at" + Ship_Controls.active_Ships_List[i].transform.position);
                     playerPos = Ship_Controls.active_Ships_List[i].transform;
                 }
                 else
                 {
-                    Debug.Log("Generating 1 Enemy " + Ship_Controls.active_Ships_List[i].transform.position);
+//                    Debug.Log("Generating 1 Enemy " + Ship_Controls.active_Ships_List[i].transform.position);
                     Ship_Controls.active_Ships_List[i].gameObject.AddComponent<GenerateRadarObject>();
                     RegisterRadarObject(Ship_Controls.active_Ships_List[i].gameObject, EnemyImage);
                 }
@@ -163,7 +163,7 @@ public class RadarMap : MonoBehaviour
                 {
                     if (Ship_Controls.active_Ships_List[i].player_Controlled == true)
                     {
-                        Debug.Log("Generating My Player at" + Ship_Controls.active_Ships_List[i].transform.position);
+//                        Debug.Log("Generating My Player at" + Ship_Controls.active_Ships_List[i].transform.position);
                         playerPos = Ship_Controls.active_Ships_List[i].transform;
                     }
                 }

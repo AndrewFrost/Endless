@@ -6,10 +6,10 @@ public class Projectile : MonoBehaviour
 //	public float initial_Velocity;
 	public float duration;
 
+//	[HideInInspector]
+//	public Ship_Controls owner = null;
 	[HideInInspector]
-	public Ship_Controls owner = null;
-
-	private bool projectile_Enabled = true;
+	public bool local_Projectile = false;
 
 	private void Start()
 	{
@@ -24,7 +24,7 @@ public class Projectile : MonoBehaviour
 
 	private void OnCollisionEnter2D(Collision2D collision)
 	{
-		if(this.projectile_Enabled == true)
+		if(this.GetComponent<SpriteRenderer>().enabled == true)
 		{
 			GameObject audio_Container = new GameObject();
 			AudioSource original_Audio_Source_Properties = this.GetComponent<AudioSource>();
@@ -37,14 +37,26 @@ public class Projectile : MonoBehaviour
 			temporary_Audio_Source_Properties.rolloffMode = original_Audio_Source_Properties.rolloffMode;
 			temporary_Audio_Source_Properties.Play();
 			Object.Destroy(audio_Container, temporary_Audio_Source_Properties.clip.length);
-			this.Invoke("destroy", 0.2f);//PhotonNetwork.Destroy(this.gameObject);
-			this.projectile_Enabled = false;
+			this.Invoke("destroy", 0.2f);
+			this.GetComponent<SpriteRenderer>().enabled = false;
+			if(this.GetComponent<PolygonCollider2D>() != null)
+			{
+				this.GetComponent<PolygonCollider2D>().enabled = false;
+			}
+			else if(this.GetComponent<CircleCollider2D>() != null)
+			{
+				this.GetComponent<CircleCollider2D>().enabled = false;
+			}
+			for(int i = 0; i < this.transform.childCount; i++)	//Disables all children of the object to clear up particle effects
+			{
+				this.transform.GetChild(i).gameObject.SetActive(false);
+			}
 		}
 	}
 
 	private void destroy()
 	{
-		if(this.owner != null && this.owner.GetComponent<PhotonView>().owner == PhotonNetwork.player)
+		if(this.local_Projectile == true)
 		{
 			PhotonNetwork.Destroy(this.gameObject);
 		}

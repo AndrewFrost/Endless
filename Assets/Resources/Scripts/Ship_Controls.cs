@@ -361,7 +361,7 @@ public class Ship_Controls : MonoBehaviour
                             primary_Projectile.GetComponent<Rigidbody2D>().velocity = this.rigid_Body_2D.velocity + this.primary_Projectile_Settings.projectile_Initial_Velocity * new Vector2(primary_Projectile.gameObject.transform.up.x, primary_Projectile.gameObject.transform.up.y).normalized;//May be already normalized
                             //primary_Projectile.GetComponent<Projectile>().damage = this.primary_Projectile_Settings.projectile_Damage;
                             primary_Projectile.GetComponent<Projectile>().duration = this.primary_Projectile_Settings.projectile_Duration;
-                            primary_Projectile.GetComponent<Projectile>().owner = this;
+                            primary_Projectile.GetComponent<Projectile>().local_Projectile = true;
                             if (this.primary_Projectile_Settings.projectile_Use_Ship_Transform == true)
                             {
                                 primary_Projectile.transform.parent = this.gameObject.transform;
@@ -416,7 +416,7 @@ public class Ship_Controls : MonoBehaviour
                             secondary_Projectile.GetComponent<Rigidbody2D>().velocity = this.rigid_Body_2D.velocity + this.secondary_Projectile_Settings.projectile_Initial_Velocity * new Vector2(secondary_Projectile.gameObject.transform.up.x, secondary_Projectile.gameObject.transform.up.y).normalized;//May be already normalized
                             //secondary_Projectile.GetComponent<Projectile>().damage = this.secondary_Projectile_Settings.projectile_Damage;
                             secondary_Projectile.GetComponent<Projectile>().duration = this.secondary_Projectile_Settings.projectile_Duration;
-                            secondary_Projectile.GetComponent<Projectile>().owner = this;
+                            secondary_Projectile.GetComponent<Projectile>().local_Projectile = true;
                             if (this.secondary_Projectile_Settings.projectile_Use_Ship_Transform == true)
                             {
                                 secondary_Projectile.transform.parent = this.gameObject.transform;
