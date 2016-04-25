@@ -7,7 +7,7 @@ using System;
 public class ControllerHandler : MonoBehaviour
 {
 	public AudioClip menuButton;
-	AudioSource audio;
+	//private AudioSource audio;
 
     //menu objects
     private GameObject thisMainMenu;
@@ -117,7 +117,8 @@ public class ControllerHandler : MonoBehaviour
     // Use this for initialization
     void Start()
     {
-		audio = GetComponent<AudioSource>();
+		//audio = GetComponent<AudioSource>();
+       // audio.clip = menuButton;
 
         //main menu
         thisMainMenu = GameObject.Find("Canvas");
@@ -144,6 +145,7 @@ public class ControllerHandler : MonoBehaviour
        
         //load the lists with buttons
         loadLists();
+        
 
 
     }
@@ -724,6 +726,7 @@ public class ControllerHandler : MonoBehaviour
         {
 
             count += 1;
+            AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
 
             if (count > theButton.Count - 1)
             {
@@ -741,6 +744,7 @@ public class ControllerHandler : MonoBehaviour
             if (minimal >= 1.00f)
             {
                 count += 1;
+                AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
                 minimal = 0;
             }
 
@@ -758,6 +762,8 @@ public class ControllerHandler : MonoBehaviour
         {
 
             count -= 1;
+            AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
+
 
             if (count < 0)
             {
@@ -777,6 +783,7 @@ public class ControllerHandler : MonoBehaviour
             {
                 maximal = 1;
                 count -= 1;
+                AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
 
             }
 
@@ -799,6 +806,7 @@ public class ControllerHandler : MonoBehaviour
                     //Debug.Log(theButton[i].button + " is being selected");
                     theButton[i].button.onClick.Invoke();
                     count = 0;
+                    AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
                 }
 
             }
@@ -817,8 +825,10 @@ public class ControllerHandler : MonoBehaviour
                 if (theButton[i].isActive == true)
                 {
                     //Debug.Log(theButton[i].button + " is being selected");
+                    
                     theButton[i].button.onClick.Invoke();
                     count = 0;
+                    AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
                 }
 
             }
@@ -842,6 +852,7 @@ public class ControllerHandler : MonoBehaviour
                     //Debug.Log(theButton[i].button + " is being selected");
                     theButton[i].button.onClick.Invoke();
                     count = 0;
+                    AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
                 }
 
             }
@@ -866,6 +877,7 @@ public class ControllerHandler : MonoBehaviour
 
                     Mexit.onClick.Invoke();
                     count = 0;
+                    AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
 
                 }
             }
@@ -879,6 +891,7 @@ public class ControllerHandler : MonoBehaviour
 
                         Sexit.onClick.Invoke();
                         count = 0;
+                        AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
                     }
                 }
             }
@@ -892,6 +905,7 @@ public class ControllerHandler : MonoBehaviour
 
                         Hexit.onClick.Invoke();
                         count = 0;
+                        AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
                     }
 
 
@@ -908,6 +922,7 @@ public class ControllerHandler : MonoBehaviour
 
                     ModeCancel.onClick.Invoke();
                     count = 0;
+                    AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
                 }
 
 
@@ -925,6 +940,7 @@ public class ControllerHandler : MonoBehaviour
 
                     Cback.onClick.Invoke();
                     count = 0;
+                    AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
                 }
 
 
@@ -956,6 +972,7 @@ public class ControllerHandler : MonoBehaviour
 
                     MMback.onClick.Invoke();
                     count = 0;
+                    AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
                 }
 
 
@@ -969,6 +986,7 @@ public class ControllerHandler : MonoBehaviour
 
                      MMcreate.onClick.Invoke();
                      count = 0;
+                     AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
 
                  }
 
@@ -998,6 +1016,7 @@ public class ControllerHandler : MonoBehaviour
 
                     RMback.onClick.Invoke();
                     count = 0;
+                    AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
                 }
 
 
@@ -1013,6 +1032,7 @@ public class ControllerHandler : MonoBehaviour
 
                          RMlaunch.onClick.Invoke();
                          count = 0;
+                         AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
                      }
 
 
@@ -1034,6 +1054,7 @@ public class ControllerHandler : MonoBehaviour
 
                         RMready.onClick.Invoke();
                         count = 0;
+                        AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
                     }
 
 
@@ -1070,6 +1091,7 @@ public class ControllerHandler : MonoBehaviour
 
                 AccountBack.onClick.Invoke();
                 count = 0;
+                AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
             }
 
 
@@ -1080,6 +1102,7 @@ public class ControllerHandler : MonoBehaviour
 
                     AccountBack.onClick.Invoke();
                     count = 0;
+                    AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
 
                 }
 
@@ -1105,6 +1128,7 @@ public class ControllerHandler : MonoBehaviour
 
                 Soundback.onClick.Invoke();
                 count = 0;
+                AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
             }
 
 
@@ -1116,6 +1140,7 @@ public class ControllerHandler : MonoBehaviour
 
             Soundback.onClick.Invoke();
             count = 0;
+            AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
 
         }
 
