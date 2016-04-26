@@ -59,7 +59,7 @@ public class Shield_Statistics : MonoBehaviour {
                 inverse_Relative_Mass = Mathf.Min(collision.gameObject.GetComponentInParent<Rigidbody2D>().mass / this.gameObject.GetComponentInParent<Rigidbody2D>().mass, 1.0f);
             }
 
-            this.shield_Strength = this.shield_Strength - relative_Velocity_Magnitude * inverse_Relative_Mass;
+            this.shield_Strength = this.shield_Strength - relative_Velocity_Magnitude * inverse_Relative_Mass * 0.25f;
 
             if(this.shield_Strength < 0)
             {

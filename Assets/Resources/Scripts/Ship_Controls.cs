@@ -532,6 +532,20 @@ public class Ship_Controls : MonoBehaviour
         }
     }
 
+	void OnPhotonSerializeView(PhotonStream stream, PhotonMessageInfo info)
+	{
+		if(stream.isReading == true)
+		{
+			if(this.rigid_Body_2D != null)
+			{
+				if((this.transform.position - (Vector3)this.rigid_Body_2D.velocity * PhotonNetwork.GetPing() * 0.00075f).sqrMagnitude > 100.0f)	//If the ship's current position is 10 or more meters away from the predicted networked position, update the position. Predictions use 75% of the current velocity to not overestimate quick changes in acceleration.
+				{
+					this.transform.position = this.transform.position + (Vector3)this.rigid_Body_2D.velocity * PhotonNetwork.GetPing() * 0.0007f;
+				}
+			}
+		}
+	}
+
 	void OnDestroy()
 	{
 		Ship_Controls.active_Ships_List.Remove(this);

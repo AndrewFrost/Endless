@@ -8,9 +8,11 @@ public class AsteroidController : MonoBehaviour {
 	public float minimum_Angle;
 	public float maximum_Angle;	
 
+	private Rigidbody2D rigid_Body_2D;
+
 	// Use this for initialization
 	void Start () {
-
+		this.rigid_Body_2D = this.GetComponent<Rigidbody2D>();
 	}
 	
 	// Update is called once per frame
@@ -64,6 +66,20 @@ public class AsteroidController : MonoBehaviour {
 		}
 
 
+	}
+
+	void OnPhotonSerializeView(PhotonStream stream, PhotonMessageInfo info)
+	{
+		if(stream.isReading == true)
+		{
+			if(this.rigid_Body_2D != null)
+			{
+				if((this.transform.position - (Vector3)this.rigid_Body_2D.velocity * PhotonNetwork.GetPing() * 0.00075f).sqrMagnitude > 100.0f)	//If the asteroids's current position is 10 or more meters away from the predicted networked position, update the position. Predictions use 75% of the current velocity to not overestimate quick changes in acceleration.
+				{
+					this.transform.position = this.transform.position + (Vector3)this.rigid_Body_2D.velocity * PhotonNetwork.GetPing() * 0.0007f;
+				}
+			}
+		}
 	}
 
 }

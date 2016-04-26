@@ -62,14 +62,14 @@ public class Health_Statistics : MonoBehaviour
                     inverse_Relative_Mass = Mathf.Min(collision.gameObject.GetComponentInParent<Rigidbody2D>().mass / this.gameObject.GetComponentInParent<Rigidbody2D>().mass, 1.0f);
                 }
 
-                this.hull_Integrity = this.hull_Integrity - relative_Velocity_Magnitude * inverse_Relative_Mass;
+                this.hull_Integrity = this.hull_Integrity - relative_Velocity_Magnitude * inverse_Relative_Mass * 0.25f;
 
                 if (this.hull_Integrity <= 0)
                 {
                     if (this.is_Alive == true)
                     {
                         this.is_Alive = false;
-						if(this.death_Explosion_Name != "")
+						if(this.death_Explosion_Name != "" && (PhotonNetwork.player == this.gameObject.GetComponent<PhotonView>().owner))
 						{
 							PhotonNetwork.Instantiate(this.death_Explosion_Name, this.transform.position, this.transform.rotation, 0);
 						}
@@ -100,7 +100,7 @@ public class Health_Statistics : MonoBehaviour
 					if (this.is_Alive == true)
                     {
 						this.is_Alive = false;
-						if(this.death_Explosion_Name != "")
+						if(this.death_Explosion_Name != "" && (PhotonNetwork.player == this.gameObject.GetComponent<PhotonView>().owner))
 						{
 							PhotonNetwork.Instantiate(this.death_Explosion_Name, this.transform.position, this.transform.rotation, 0);
 						}
