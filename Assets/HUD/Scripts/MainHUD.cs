@@ -176,13 +176,13 @@ public class MainHUD : MonoBehaviour
         if (InCenter == true)
         {
             MakeResponsive(MainButtons);
-            Debug.Log("Main Menu is true");
+            //Debug.Log("Main Menu is true");
            // thatMainHUD.SetActive(false);
         }
         else if (InController == true)
         {
             MakeResponsive(ControlButtons);
-            Debug.Log("Controller is true");
+            //Debug.Log("Controller is true");
             //thatMainHUD.SetActive(false);
         }
        
@@ -242,13 +242,13 @@ public class MainHUD : MonoBehaviour
         {
 
             InController = true;
-            Debug.Log("Is true mofo");
+            //Debug.Log("Is true mofo");
 
         }
         else
         {
             InController = false;
-            Debug.Log("Is not true mofo");
+            //Debug.Log("Is not true mofo");
 
         }
     

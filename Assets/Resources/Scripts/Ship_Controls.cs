@@ -280,7 +280,7 @@ public class Ship_Controls : MonoBehaviour
 		//Test: Add Force instead of direct Velocity on Projectile creation
         if (main_hud.InCenter == true || main_hud.InController == true)
         {
-            Debug.Log("All In Game Controls Turned Off");
+            //Debug.Log("All In Game Controls Turned Off");
         }
         else
         {

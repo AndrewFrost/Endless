@@ -1399,6 +1399,8 @@ public class ControlMapping : MonoBehaviour
         scriptFinder.iverson.ps4weapon1 = weapon1mapPS4.GetComponentInChildren<Text>().text;
         scriptFinder.iverson.ps4weapon2 = weapon2mapPS4.GetComponentInChildren<Text>().text;
         scriptFinder.iverson.ps4boost = boostPS4.GetComponentInChildren<Text>().text;
+        //Debug.Log("PS4 mapping goes to IVY " + scriptFinder.iverson.ps4boost);
+        //Debug.Log("PS4 mapping goes to Ibut " + boostPS4.GetComponentInChildren<Text>().text);
         scriptFinder.iverson.ps4selectIG = settingsIGPS4.GetComponentInChildren<Text>().text;
         scriptFinder.iverson.ps4backM = MenuBackbPS4.GetComponentInChildren<Text>().text;
         scriptFinder.iverson.ps4selectM = MenuSelectbPS4.GetComponentInChildren<Text>().text;

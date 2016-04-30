@@ -40,6 +40,7 @@ public class ShipRotation : MonoBehaviour {
     private shipvalues jupiter;
     private shipvalues souleater;
     private shipvalues arbiter;
+    private shipvalues clankR7;
     private List<shipvalues> shipInfo;
 
     private string CurrentShip;
@@ -104,6 +105,16 @@ public class ShipRotation : MonoBehaviour {
         arbiter.rotationNumber = 4;
         arbiter.path = "Sprites/Ship/Arbiter";
 
+        //5
+        clankR7.shipname = "Clank R7";
+        clankR7.hullvalue = "15%";
+        clankR7.shieldvalue = "20%";
+        clankR7.thrusters = "Medium";
+        clankR7.primweapon = "Shrapnel Mine";
+        clankR7.secondweapon = "Magnetic Mines";
+        clankR7.rotationNumber = 5;
+        clankR7.path = "Sprites/Ship/ClankR7";
+
 
         shipInfo = new System.Collections.Generic.List<shipvalues>();
 
@@ -117,7 +128,8 @@ public class ShipRotation : MonoBehaviour {
         shipInfo.Add(souleater);
         //4
         shipInfo.Add(arbiter);
-
+        //5
+        shipInfo.Add(clankR7);
 
     }
 
@@ -134,6 +146,7 @@ public class ShipRotation : MonoBehaviour {
         Sprite jupiter = Resources.Load<Sprite>(shipInfo[2].path);
         Sprite souleater = Resources.Load<Sprite>(shipInfo[3].path);
         Sprite arbiter = Resources.Load<Sprite>(shipInfo[4].path);
+        Sprite clank = Resources.Load<Sprite>(shipInfo[5].path);
 
         //0
         spriteRotation.Add(lockOn);
@@ -145,6 +158,8 @@ public class ShipRotation : MonoBehaviour {
         spriteRotation.Add(souleater);
         //4
         spriteRotation.Add(arbiter);
+        //5
+        spriteRotation.Add(clank);
 
       
 
