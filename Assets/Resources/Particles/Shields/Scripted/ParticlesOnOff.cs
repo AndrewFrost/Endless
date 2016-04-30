@@ -14,17 +14,28 @@ public class ParticlesOnOff : MonoBehaviour {
 	//At 0.0 500 particles 0.15 1k particles 0.30 2k particles
 	//Each teir is used together for different severities of hit.
 
+    
+
 	public Shield_Statistics shieldStats;
 
-	float shieldPercentageLast;
+    int level;
+
+
+    float shieldPercentageLast;
 	float shieldPercentage;
 
 	public void Start(){
-		InvokeRepeating ("damageCheck", .2f, 1f);
+        Color[] colors = new Color[1];
+        colors[0] = new Color(255 / 255, 255 / 255, 255 / 255, 173 / 255);
+        InvokeRepeating ("damageCheck", .2f, 1f);
+        shieldLvl1.GetComponent<ParticleSystem>().startColor = colors[Random.Range(0, colors.Length)];
+        shieldLvl2.GetComponent<ParticleSystem>().startColor = colors[Random.Range(0, colors.Length)];
+        shieldLvl3.GetComponent<ParticleSystem>().startColor = colors[Random.Range(0, colors.Length)];
+        shieldLvl4.GetComponent<ParticleSystem>().startColor = colors[Random.Range(0, colors.Length)];
 
-	}
+    }
 
-	public void Update()
+    public void Update()
 	{
 		//shieldStats = (Shield_Statistics)GetComponent("Shield_Statistics");
 
@@ -40,8 +51,12 @@ public class ParticlesOnOff : MonoBehaviour {
 			print ("Major Damage 1!");
 			if (DamageBurst1.isStopped)
 				DamageBurst1.Play ();
+            shieldLvl1.Clear();
+            shieldLvl2.Clear();
+            shieldLvl3.Clear();
+            shieldLvl4.Clear();
 
-		}
+        }
 		if ((shieldPercentage + 10) < shieldPercentageLast) {
 			print ("Major Damage2!");
 			if (DamageBurst2.isStopped)
@@ -61,7 +76,7 @@ public class ParticlesOnOff : MonoBehaviour {
 
 	public void shields(float precentage)
 	{
-		int level = 0;
+	    level = 0;
 
 //		print (precentage);
 
@@ -84,34 +99,62 @@ public class ParticlesOnOff : MonoBehaviour {
 		//Sheild States
 		if (precentage < 10 && precentage > 0) {
 			level = 0;
-		}
+            Color[] colors = new Color[2];
+            colors[0] = new Color(255 / 255, 28 / 255, 28 / 255, 173 / 255);
+            colors[1] = new Color(255 / 255, 60 / 255, 15 / 255, 213 / 255);
+            shieldLvl1.GetComponent<ParticleSystem>().startColor = colors[Random.Range(0, colors.Length)];
+            //shieldLvl2.GetComponent<ParticleSystem>().startColor = colors[Random.Range(0, colors.Length)];
+            //shieldLvl3.GetComponent<ParticleSystem>().startColor = colors[Random.Range(0, colors.Length)];
+            //shieldLvl4.GetComponent<ParticleSystem>().startColor = colors[Random.Range(0, colors.Length)];
+
+        }else
 		if (precentage < 25 && precentage >= 10) {
 			level = 1;
-		}
-		/*if(precentage < 27 && precentage >= 25){
-			//Shield Burst
-			if (DamageBurst1.isStopped)
-				DamageBurst1.Play ();
-		}*/
+            Color[] colors = new Color[2];
+            colors[0] = new Color(255 / 255, 28 / 255, 28 / 255, 173 / 255);
+            colors[1] = new Color(255 / 255, 60 / 255, 15 / 255, 213 / 255);
+            shieldLvl1.GetComponent<ParticleSystem>().startColor = colors[Random.Range(0, colors.Length)];
+            shieldLvl2.GetComponent<ParticleSystem>().startColor = colors[Random.Range(0, colors.Length)];
+            shieldLvl3.GetComponent<ParticleSystem>().startColor = colors[Random.Range(0, colors.Length)];
+            shieldLvl4.GetComponent<ParticleSystem>().startColor = colors[Random.Range(0, colors.Length)];
+        }else
 		if (precentage < 50 && precentage >= 25) {
 			level = 2;
-		}
-		/*if (precentage < 52 && precentage >= 50) {
-			//Shield Burst
-			if (DamageBurst2.isStopped)
-				DamageBurst2.Play ();
-		}*/
-		if (precentage < 75 && precentage >= 52) {
+            Color[] colors = new Color[2];
+            colors[0] = new Color(224 / 255, 255 / 255, 28 / 255, 173 / 255);
+            colors[1] = new Color(255 / 255, 229 / 255, 15 / 255, 213 / 255);
+            shieldLvl1.GetComponent<ParticleSystem>().startColor = colors[Random.Range(0, colors.Length)];
+            shieldLvl2.GetComponent<ParticleSystem>().startColor = colors[Random.Range(0, colors.Length)];
+            shieldLvl3.GetComponent<ParticleSystem>().startColor = colors[Random.Range(0, colors.Length)];
+            shieldLvl4.GetComponent<ParticleSystem>().startColor = colors[Random.Range(0, colors.Length)];
+        }else
+		if (precentage < 75 && precentage >= 50) {
 			level = 3;
-		}
-		/*if (precentage < 77 && precentage > 75) {
-			//Shield Burst
-			if (DamageBurst3.isStopped)
-				DamageBurst3.Play ();
-		}*/
+            Color[] colors = new Color[2];
+            colors[0] = new Color(28 / 255, 255 / 255, 48 / 255, 173 / 255);
+            colors[1] = new Color(15 / 255, 225 / 255, 76 / 255, 213 / 255);
+            shieldLvl1.GetComponent<ParticleSystem>().startColor = colors[Random.Range(0, colors.Length)];
+            shieldLvl2.GetComponent<ParticleSystem>().startColor = colors[Random.Range(0, colors.Length)];
+            shieldLvl3.GetComponent<ParticleSystem>().startColor = colors[Random.Range(0, colors.Length)];
+            shieldLvl4.GetComponent<ParticleSystem>().startColor = colors[Random.Range(0, colors.Length)];
+        }else
 		if (precentage <= 100 && precentage >= 75) {
 			level = 4;
-		}
+            Color[] colors = new Color[2];
+            colors[0] = new Color(28 / 255, 142 / 255, 255 / 255, 173 / 255);
+            colors[1] = new Color(15 / 255, 225 / 255, 255 / 255, 213 / 255);
+            shieldLvl1.GetComponent<ParticleSystem>().startColor = colors[Random.Range(0, colors.Length)];
+            shieldLvl2.GetComponent<ParticleSystem>().startColor = colors[Random.Range(0, colors.Length)];
+            shieldLvl3.GetComponent<ParticleSystem>().startColor = colors[Random.Range(0, colors.Length)];
+            shieldLvl4.GetComponent<ParticleSystem>().startColor = colors[Random.Range(0, colors.Length)];
+        }
+        else
+        {
+            shieldLvl1.GetComponent<ParticleSystem>().startColor = new Color(0, 0, 0, 0);
+            shieldLvl2.GetComponent<ParticleSystem>().startColor = new Color(0, 0, 0, 0);
+            shieldLvl3.GetComponent<ParticleSystem>().startColor = new Color(0, 0, 0, 0);
+            shieldLvl4.GetComponent<ParticleSystem>().startColor = new Color(0, 0, 0, 0);
+        }
 
 		displayShields (level);
 
@@ -139,37 +182,64 @@ public class ParticlesOnOff : MonoBehaviour {
 
 		case 0:
 			if(shieldLvl1.isPlaying)
+                { 
 				shieldLvl1.Stop ();
-			if(shieldLvl2.isPlaying)
-				shieldLvl2.Stop ();
+                    shieldLvl1.Clear();
+                }
+            if (shieldLvl2.isPlaying)
+                {
+                    shieldLvl2.Stop();
+                    shieldLvl2.Clear();
+                }
 			if(shieldLvl3.isPlaying)
-				shieldLvl3.Stop ();
-			if(shieldLvl4.isPlaying)
-				shieldLvl4.Stop ();
-			break;
+                {
+                    shieldLvl3.Stop();
+                    shieldLvl3.Clear();
+                }
+            if (shieldLvl4.isPlaying)
+                {
+                    shieldLvl4.Stop();
+                    shieldLvl4.Clear();
+                }
+                break;
 
 		case 1:
 			if (shieldLvl1.isStopped)
 				shieldLvl1.Play ();
 
-			if(shieldLvl2.isPlaying)
-				shieldLvl2.Stop ();
-			if(shieldLvl3.isPlaying)
-				shieldLvl3.Stop ();
-			if(shieldLvl4.isPlaying)
-				shieldLvl4.Stop ();
-			break;
+            if (shieldLvl2.isPlaying)
+            {
+                shieldLvl2.Stop();
+                shieldLvl2.Clear();
+            }
+            if (shieldLvl3.isPlaying)
+            {
+                shieldLvl3.Stop();
+                shieldLvl3.Clear();
+            }
+            if (shieldLvl4.isPlaying)
+            {
+                shieldLvl4.Stop();
+                shieldLvl4.Clear();
+            }
+                break;
 		case 2:
 			if (shieldLvl1.isStopped)
 				shieldLvl1.Play ();
 			if (shieldLvl2.isStopped)
 				shieldLvl2.Play ();
 
-			if(shieldLvl3.isPlaying)
-				shieldLvl3.Stop ();
-			if(shieldLvl4.isPlaying)
-				shieldLvl4.Stop ();
-			break;
+            if (shieldLvl3.isPlaying)
+            {
+                shieldLvl3.Stop();
+                shieldLvl3.Clear();
+            }
+            if (shieldLvl4.isPlaying)
+            {
+                shieldLvl4.Stop();
+                shieldLvl4.Clear();
+            }
+                break;
 		case 3:
 			if (shieldLvl1.isStopped)
 				shieldLvl1.Play ();
@@ -178,9 +248,12 @@ public class ParticlesOnOff : MonoBehaviour {
 			if (shieldLvl3.isStopped)
 				shieldLvl3.Play ();
 
-			if(shieldLvl4.isPlaying)
-				shieldLvl4.Stop ();
-			break;
+            if (shieldLvl4.isPlaying)
+            {
+                shieldLvl4.Stop();
+                shieldLvl4.Clear();
+            }
+                break;
 		case 4:
 			if (shieldLvl1.isStopped)
 				shieldLvl1.Play ();
