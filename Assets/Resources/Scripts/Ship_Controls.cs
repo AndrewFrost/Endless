@@ -280,7 +280,7 @@ public class Ship_Controls : MonoBehaviour
 		//Research best methods of doing sound effects
 		//Add in collsion effects for ships and projectiles- semi-implemented (Damage, kind of death)
 		//Test: Add Force instead of direct Velocity on Projectile creation
-        if (main_hud.InCenter == true || main_hud.InController == true || main_hud.StatsPanel == true)
+        if (main_hud.InCenter == true || main_hud.InController == true || main_hud.InStats == true)
         {
             //Debug.Log("All In Game Controls Turned Off");
         }
