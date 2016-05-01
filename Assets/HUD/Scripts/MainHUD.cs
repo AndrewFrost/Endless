@@ -21,6 +21,8 @@ public class MainHUD : MonoBehaviour
     //main hud
     public GameObject thatMainHUD;
 
+    //stats panel
+    public GameObject StatsPanel;
  
 
     //game manager object
@@ -62,6 +64,7 @@ public class MainHUD : MonoBehaviour
     //for controller axis movements
     public bool InController;
     public bool InCenter;
+    public bool InStats;
 
     //buttons
     public Button controller;
@@ -100,6 +103,9 @@ public class MainHUD : MonoBehaviour
     public Slider sheildBar;
     
 
+    //playerlist
+    private PhotonPlayer[] playerlist;
+
 
 	// Use this for initialization
 	void Start () 
@@ -111,8 +117,10 @@ public class MainHUD : MonoBehaviour
         //make not active GUI's invisible
         CenterMenu.SetActive(false);
         ControllerMenu.SetActive(false);
+        StatsPanel.SetActive(false);
         InController = false;
         InCenter = false;
+        InStats = false;
 
         //iterator
         minimal = 0;
@@ -165,6 +173,13 @@ public class MainHUD : MonoBehaviour
            // thatMainHUD.SetActive(true);
       //  }
 
+
+        //playerlist = PhotonNetwork.playerList;
+        //for (int i = 0; i < playerlist.Length; i++)
+       // { 
+           // Debug.Log("Name " + PhotonNetwork.playerList[i].name + " Kills " + PhotonNetwork.playerList[i].customProperties["Kills"]);
+           // Debug.Log("Name " + PhotonNetwork.playerList[i].name + " Deaths " + PhotonNetwork.playerList[i].customProperties["Deaths"]);
+       // }
         
 	
 	}
@@ -194,13 +209,15 @@ public class MainHUD : MonoBehaviour
         {
             CenterMenu.SetActive(false);
             ControllerMenu.SetActive(false);
+            StatsPanel.SetActive(false);
            
 
         }
         else
         {
             ControllerMenu.SetActive(false);
-            CenterMenu.SetActive(true);   
+            CenterMenu.SetActive(true);
+            StatsPanel.SetActive(false);
 
         }
        
@@ -208,7 +225,6 @@ public class MainHUD : MonoBehaviour
     /// hide settings menu
     public void SettingsNotActive()
     {
-
        CenterMenu.SetActive(false);
     }
     //show controller menu
@@ -216,6 +232,7 @@ public class MainHUD : MonoBehaviour
     {
         CenterMenu.SetActive(false);
         ControllerMenu.SetActive(true);
+        StatsPanel.SetActive(false);
     
     }
 
@@ -224,6 +241,7 @@ public class MainHUD : MonoBehaviour
     {
 
         ControllerMenu.SetActive(false);
+        StatsPanel.SetActive(false);
         CenterMenu.SetActive(true);
     
     }
@@ -233,7 +251,38 @@ public class MainHUD : MonoBehaviour
         ControllerMenu.SetActive(false);
         InController = false;
         InCenter = false;
-    
+        InStats = false;
+    }
+    public void SetStatsActive()
+    {
+        StatsPanel.SetActive(true);
+        CenterMenu.SetActive(false);
+        ControllerMenu.SetActive(false);
+        InController = false;
+        InCenter = false;
+        InStats = true;
+
+    }
+    public void SetStatsNotActive()
+    {
+        StatsPanel.SetActive(false);
+        CenterMenu.SetActive(false);
+        ControllerMenu.SetActive(false);
+        InController = false;
+        InCenter = false;
+        InStats = false;
+  
+    }
+    public void SetStatsNotActiveToMenu()
+    {
+
+        StatsPanel.SetActive(false);
+        CenterMenu.SetActive(true);
+        ControllerMenu.SetActive(false);
+        InController = false;
+        InCenter = true;
+        InStats = false;
+
     }
     //check if in controller menu may or may not use
     public void CheckControllerMenuStatus()
