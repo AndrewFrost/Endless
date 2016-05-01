@@ -3,6 +3,7 @@
 public class Scene_Manager : MonoBehaviour
 {
 	public static ExitGames.Client.Photon.Hashtable scores = new ExitGames.Client.Photon.Hashtable();
+	public static ExitGames.Client.Photon.Hashtable team_Scores = new ExitGames.Client.Photon.Hashtable();
 
 	void OnLevelWasLoaded(int level_Loaded)
 	{

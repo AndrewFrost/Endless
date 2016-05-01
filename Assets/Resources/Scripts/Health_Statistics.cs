@@ -6,8 +6,8 @@ public class Health_Statistics : MonoBehaviour
 	public enum Team
 	{
 		None,
-		One,
-		Two
+		Red,
+		Blue
 	}
 
     [Header("Damage Modifiers")]
@@ -127,6 +127,19 @@ public class Health_Statistics : MonoBehaviour
 					enemy_Score["Deaths"] = (int)this.last_Damaged_By.customProperties["Deaths"];
 					enemy_Score["Kills"] = (int)this.last_Damaged_By.customProperties["Kills"] + 1;
 					this.last_Damaged_By.SetCustomProperties(enemy_Score);
+					if((Health_Statistics.Team)this.last_Damaged_By.customProperties["Team"] == Health_Statistics.Team.Red)
+					{
+						ExitGames.Client.Photon.Hashtable enemy_Team_Score = new ExitGames.Client.Photon.Hashtable();
+						enemy_Team_Score["Red"] = (int)PhotonNetwork.room.customProperties["Red"] + 1;
+						PhotonNetwork.room.SetCustomProperties(enemy_Team_Score);
+					}
+					else if((Health_Statistics.Team)this.last_Damaged_By.customProperties["Team"] == Health_Statistics.Team.Blue)
+					{
+						ExitGames.Client.Photon.Hashtable enemy_Team_Score = new ExitGames.Client.Photon.Hashtable();
+						enemy_Team_Score["Blue"] = (int)PhotonNetwork.room.customProperties["Blue"] + 1;
+						PhotonNetwork.room.SetCustomProperties(enemy_Team_Score);
+					}
+
 				}
 			}
 			if(this.GetComponent<PhotonView>().owner == PhotonNetwork.player)

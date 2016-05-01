@@ -327,6 +327,9 @@ public class PreGameLobbyScript : MonoBehaviour
 
         if(finalLauncher == playerlist.Length)
         {
+			Scene_Manager.team_Scores["Red"] = 0;
+			Scene_Manager.team_Scores["Blue"] = 0;
+			PhotonNetwork.room.SetCustomProperties(Scene_Manager.team_Scores);
             PhotonNetwork.LoadLevel("AsteroidField");
             Object.FindObjectOfType<Scene_Manager>().delay_Launch_Level_Public();
 
