@@ -51,10 +51,6 @@ public class ParticlesOnOff : MonoBehaviour {
 //			print ("Major Damage 1!");
 			if (DamageBurst1.isStopped)
 				DamageBurst1.Play ();
-            shieldLvl1.Clear();
-            shieldLvl2.Clear();
-            shieldLvl3.Clear();
-            shieldLvl4.Clear();
 
         }
 		if ((shieldPercentage + 10) < shieldPercentageLast) {
