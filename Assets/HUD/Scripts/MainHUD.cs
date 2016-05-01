@@ -146,6 +146,17 @@ public class MainHUD : MonoBehaviour
 
         spinImage();
 
+        Debug.Log("InController " + InController);
+        Debug.Log("InCenter " + InCenter);
+        Debug.Log("InStats " + InStats);
+
+        if (ControllerMenu.activeSelf == false && StatsPanel.activeSelf == false && ControllerMenu.activeSelf == false)
+        {
+            InController = false;
+            InCenter = false;
+            InStats = false;
+        }
+
         if (ControllerMenu.activeSelf == true)
         {
 
