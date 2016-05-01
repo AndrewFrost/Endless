@@ -31,7 +31,7 @@ public class Respawn_Manager : MonoBehaviour
 		for(int i = 0; i < Respawn_Manager.respawn_Locations_List.Count; i++)
 		{
 			Respawn_Manager.respawn_Locations_List[i].number_Of_Objects_In_Trigger = Physics2D.OverlapCircleNonAlloc((Vector2)Respawn_Manager.respawn_Locations_List[i].transform.position, Respawn_Manager.respawn_Locations_List[i].respawn_Radius, Respawn_Manager.colliders_In_Respawn_Location);
-			Debug.Log("Location " + i + " has " + Respawn_Manager.respawn_Locations_List[i].number_Of_Objects_In_Trigger + " objects inside.");
+//			Debug.Log("Location " + i + " has " + Respawn_Manager.respawn_Locations_List[i].number_Of_Objects_In_Trigger + " objects inside.");
 			if(Respawn_Manager.respawn_Locations_List[i].number_Of_Objects_In_Trigger <= lowest_Object_Count)
 			{
 				if(Respawn_Manager.respawn_Locations_List[i].number_Of_Objects_In_Trigger < lowest_Object_Count)
@@ -42,7 +42,7 @@ public class Respawn_Manager : MonoBehaviour
 				best_Respawn_Locations.Add(Respawn_Manager.respawn_Locations_List[i]);
 			}
 		}
-		Debug.Log("There are " + best_Respawn_Locations.Count + " good respawn locations.");
+//		Debug.Log("There are " + best_Respawn_Locations.Count + " good respawn locations.");
 		int best_Respawn_Location_Index = Random.Range(0, best_Respawn_Locations.Count);
 		Vector3 best_Respawn_Location = best_Respawn_Locations[best_Respawn_Location_Index].transform.position + (Vector3)Random.insideUnitCircle * best_Respawn_Locations[best_Respawn_Location_Index].respawn_Radius;
 		return best_Respawn_Location;

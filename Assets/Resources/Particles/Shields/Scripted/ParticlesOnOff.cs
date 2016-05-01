@@ -48,7 +48,7 @@ public class ParticlesOnOff : MonoBehaviour {
 	{
 		//print ("Damage Check");
 		if ((shieldPercentage + 5) < shieldPercentageLast) {
-			print ("Major Damage 1!");
+//			print ("Major Damage 1!");
 			if (DamageBurst1.isStopped)
 				DamageBurst1.Play ();
             shieldLvl1.Clear();
@@ -58,13 +58,13 @@ public class ParticlesOnOff : MonoBehaviour {
 
         }
 		if ((shieldPercentage + 10) < shieldPercentageLast) {
-			print ("Major Damage2!");
+//			print ("Major Damage2!");
 			if (DamageBurst2.isStopped)
 				DamageBurst2.Play ();
 
 		}
 		if ((shieldPercentage + 15) < shieldPercentageLast) {
-			print ("Major Damage3!");
+//			print ("Major Damage3!");
 			if (DamageBurst3.isStopped)
 				DamageBurst3.Play ();
 
