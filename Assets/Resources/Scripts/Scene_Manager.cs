@@ -17,11 +17,12 @@ public class Scene_Manager : MonoBehaviour
 	{
 		if(PhotonNetwork.playerList[owner_Index] == PhotonNetwork.player)
 		{
-			GameObject player_Ship = PhotonNetwork.Instantiate(GameObject.Find("GameMenuManager").GetComponent<GameManager>().returnNameofShip(), Respawn_Manager.find_Best_Respawn_Location(), Quaternion.identity, 0);
-			player_Ship.GetComponent<PhotonView>().TransferOwnership(PhotonNetwork.playerList[owner_Index]);
 			Scene_Manager.scores["Kills"] = 0;
 			Scene_Manager.scores["Deaths"] = 0;
+			Scene_Manager.scores["Team"] = GameObject.Find("GameMenuManager").GetComponent<GameManager>().team;
 			PhotonNetwork.player.SetCustomProperties(Scene_Manager.scores);
+			GameObject player_Ship = PhotonNetwork.Instantiate(GameObject.Find("GameMenuManager").GetComponent<GameManager>().returnNameofShip(), Respawn_Manager.find_Best_Respawn_Location(), Quaternion.identity, 0);
+			player_Ship.GetComponent<PhotonView>().TransferOwnership(PhotonNetwork.playerList[owner_Index]);
 		}
 	}
 

@@ -24,6 +24,8 @@ public class Shield_Statistics : MonoBehaviour {
     private float shield_Regen_Start_Time;
 
     public bool regenActive = true;
+	[HideInInspector]
+	public Health_Statistics.Team team = Health_Statistics.Team.None;
 
     private void FixedUpdate()
     {
@@ -46,9 +48,6 @@ public class Shield_Statistics : MonoBehaviour {
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        shield_Regen_Start_Time = Time.fixedTime + shield_Regeneration_Delay;
-
-        regenActive = false;
         if (collision.gameObject.tag != "Bullet" && collision.gameObject.tag != "Plasma" && collision.gameObject.tag != "Explosive")
         {
             float relative_Velocity_Magnitude = collision.relativeVelocity.magnitude;
@@ -65,29 +64,38 @@ public class Shield_Statistics : MonoBehaviour {
             {
                 this.shield_Strength = 0;
             }
+			shield_Regen_Start_Time = Time.fixedTime + shield_Regeneration_Delay;
+
+			regenActive = false;
         }
         else
         {
             Projectile projectile = collision.gameObject.GetComponent<Projectile>();
+			PhotonPlayer projectile_Owner = projectile.GetComponent<PhotonView>().owner;
+			if(this.team == Health_Statistics.Team.None || (Health_Statistics.Team)projectile_Owner.customProperties["Team"] != this.team)
+			{
+				if (projectile.tag == "Plasma")
+				{
+					this.projectile_Damage_Modifier = .25f;
+				}
+				else if (projectile.tag == "Explosive")
+				{
+					this.projectile_Damage_Modifier = -.75f;
+				}
 
-            if (projectile.tag == "Plasma")
-            {
-                this.projectile_Damage_Modifier = .25f;
-            }
-            else if (projectile.tag == "Explosive")
-            {
-                this.projectile_Damage_Modifier = -.75f;
-            }
+				if (projectile.tag != "Bullet")
+				{
+					this.shield_Strength = this.shield_Strength - (projectile.damage - projectile.damage * this.shield_Damage_Resistance + projectile.damage * this.projectile_Damage_Modifier);
+					if(this.shield_Strength < 0)
+					{
+						this.shield_Strength = 0;
+					}
+					this.projectile_Damage_Modifier = 0;
+				}
+				shield_Regen_Start_Time = Time.fixedTime + shield_Regeneration_Delay;
 
-            if (projectile.tag != "Bullet")
-            {
-                this.shield_Strength = this.shield_Strength - (projectile.damage - projectile.damage * this.shield_Damage_Resistance + projectile.damage * this.projectile_Damage_Modifier);
-                if(this.shield_Strength < 0)
-                {
-                    this.shield_Strength = 0;
-                }
-                this.projectile_Damage_Modifier = 0;
-            }
+				regenActive = false;
+			}
         }
     }
 }

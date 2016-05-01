@@ -29,6 +29,8 @@ public class GameManager : MonoBehaviour
  
     }
     private CurrentShip userShip;
+	[HideInInspector]
+	public Health_Statistics.Team team = Health_Statistics.Team.None;
 
     //script ship rotation grab
     private ShipRotation ClassShipRotation;

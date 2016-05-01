@@ -29,7 +29,7 @@ public class Health_Statistics : MonoBehaviour
 	public float respawn_Delay;
 	public string death_Explosion_Name;
 	[HideInInspector]
-	public Team team = Health_Statistics.Team.None;
+	public Health_Statistics.Team team = Health_Statistics.Team.None;
 	[HideInInspector]
 	public PhotonPlayer last_Damaged_By = null;
 //	public string owner;
@@ -83,18 +83,21 @@ public class Health_Statistics : MonoBehaviour
             {
                 Projectile projectile = collision.gameObject.GetComponent<Projectile>();
 				PhotonPlayer projectile_Owner = projectile.GetComponent<PhotonView>().owner;
-				if(projectile_Owner != null && projectile_Owner != PhotonNetwork.player)
+				if(this.team == Health_Statistics.Team.None || (Health_Statistics.Team)projectile_Owner.customProperties["Team"] != this.team)
 				{
-					this.last_Damaged_By = projectile_Owner;
-				}
+					if(projectile_Owner != null && projectile_Owner != PhotonNetwork.player)
+					{
+						this.last_Damaged_By = projectile_Owner;
+					}
 
-                float hull_Damage_Suffered;
-                hull_Damage_Suffered = projectile.damage;
-                this.hull_Integrity = this.hull_Integrity - (hull_Damage_Suffered - hull_Damage_Suffered * hull_Damage_Resistance);
+					float hull_Damage_Suffered;
+					hull_Damage_Suffered = projectile.damage;
+					this.hull_Integrity = this.hull_Integrity - (hull_Damage_Suffered - hull_Damage_Suffered * hull_Damage_Resistance);
 
-                if(this.hull_Integrity <= 0)
-                {
-					this.handle_Death();
+					if(this.hull_Integrity <= 0)
+					{
+						this.handle_Death();
+					}
 				}
             }
         }
