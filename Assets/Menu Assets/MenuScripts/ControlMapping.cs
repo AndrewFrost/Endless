@@ -1340,8 +1340,6 @@ public class ControlMapping : MonoBehaviour
         {
             //keyboard
             leftmap.GetComponentInChildren<Text>().text = scriptFinder.userControlsKeyboard.moveLeft.name;
-            Debug.Log("Leftmap is " + leftmap.GetComponentInChildren<Text>().text);
-            Debug.Log("scriptFinder moveLeft is " + scriptFinder.userControlsKeyboard.moveLeft.name);
             rightmap.GetComponentInChildren<Text>().text = scriptFinder.userControlsKeyboard.moveRight.name;
             backmap.GetComponentInChildren<Text>().text = scriptFinder.userControlsKeyboard.moveBack.name;
             forwardmap.GetComponentInChildren<Text>().text = scriptFinder.userControlsKeyboard.moveForward.name;
@@ -1399,8 +1397,6 @@ public class ControlMapping : MonoBehaviour
         scriptFinder.iverson.ps4weapon1 = weapon1mapPS4.GetComponentInChildren<Text>().text;
         scriptFinder.iverson.ps4weapon2 = weapon2mapPS4.GetComponentInChildren<Text>().text;
         scriptFinder.iverson.ps4boost = boostPS4.GetComponentInChildren<Text>().text;
-        //Debug.Log("PS4 mapping goes to IVY " + scriptFinder.iverson.ps4boost);
-        //Debug.Log("PS4 mapping goes to Ibut " + boostPS4.GetComponentInChildren<Text>().text);
         scriptFinder.iverson.ps4selectIG = settingsIGPS4.GetComponentInChildren<Text>().text;
         scriptFinder.iverson.ps4backM = MenuBackbPS4.GetComponentInChildren<Text>().text;
         scriptFinder.iverson.ps4selectM = MenuSelectbPS4.GetComponentInChildren<Text>().text;
@@ -1416,7 +1412,7 @@ public class ControlMapping : MonoBehaviour
         scriptFinder.iverson.Xweapon2 = weapon2X.GetComponentInChildren<Text>().text;
         scriptFinder.iverson.Xboost = boostX.GetComponentInChildren<Text>().text;
         scriptFinder.iverson.XselectIG =  settingsIGX.GetComponentInChildren<Text>().text;
-        scriptFinder.iverson.XbackM =  MenuBackbPS4.GetComponentInChildren<Text>().text;
+        scriptFinder.iverson.XbackM = MbackX.GetComponentInChildren<Text>().text;
         scriptFinder.iverson.XselectM =  MSelX.GetComponentInChildren<Text>().text;
         scriptFinder.iverson.XtraverseUPM = MTraverseUX.GetComponentInChildren<Text>().text;
         scriptFinder.iverson.XtraverseDOWNM = MTraverseDX.GetComponentInChildren<Text>().text;

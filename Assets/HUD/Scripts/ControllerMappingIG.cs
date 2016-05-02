@@ -1505,7 +1505,7 @@ public class ControllerMappingIG : MonoBehaviour {
     public void LoadMappingsAcrossScenes()
     {
 
-            Debug.Log("LOADING MAPPINGS ACROSS SCENES IN ");
+            Debug.Log("--Mapping Keys Across Scenes--");
          
             
             //keyboard
@@ -1543,11 +1543,8 @@ public class ControllerMappingIG : MonoBehaviour {
             forwardmapPS4.GetComponentInChildren<Text>().text = scriptFinder.iverson.ps4moveforward;
             backmapPS4.GetComponentInChildren<Text>().text = scriptFinder.iverson.ps4moveback;
             weapon1mapPS4.GetComponentInChildren<Text>().text = scriptFinder.iverson.ps4weapon1;
-            weapon2mapPS4.GetComponentInChildren<Text>().text = scriptFinder.iverson.ps4weapon2;
-            
+            weapon2mapPS4.GetComponentInChildren<Text>().text = scriptFinder.iverson.ps4weapon2;          
             boostPS4.GetComponentInChildren<Text>().text = scriptFinder.iverson.ps4boost;
-            Debug.Log("PS4 mapping goes to IVYYY" + scriptFinder.iverson.ps4boost);
-            Debug.Log("PS4 mapping goes to BUTTONM" + boostPS4.GetComponentInChildren<Text>().text);
             settingsIGPS4.GetComponentInChildren<Text>().text = scriptFinder.iverson.ps4selectIG;
             MenuBackbPS4.GetComponentInChildren<Text>().text = scriptFinder.iverson.ps4backM;
             MenuSelectbPS4.GetComponentInChildren<Text>().text = scriptFinder.iverson.ps4selectM;
@@ -1569,15 +1566,12 @@ public class ControllerMappingIG : MonoBehaviour {
             scriptFinder.iverson.ps4moveback = backmapPS4.GetComponentInChildren<Text>().text;
             scriptFinder.iverson.ps4weapon1 = weapon1mapPS4.GetComponentInChildren<Text>().text;
             scriptFinder.iverson.ps4weapon2 = weapon2mapPS4.GetComponentInChildren<Text>().text;
-            
             scriptFinder.iverson.ps4boost = boostPS4.GetComponentInChildren<Text>().text;
-            Debug.Log("PS4 mapping goes to " + scriptFinder.iverson.ps4boost);
             scriptFinder.iverson.ps4selectIG = settingsIGPS4.GetComponentInChildren<Text>().text;
             scriptFinder.iverson.ps4backM = MenuBackbPS4.GetComponentInChildren<Text>().text;
             scriptFinder.iverson.ps4selectM = MenuSelectbPS4.GetComponentInChildren<Text>().text;
             scriptFinder.iverson.ps4traverseUPM = MenuTraversebPS4.GetComponentInChildren<Text>().text;
             scriptFinder.iverson.ps4traverseDOWNM = MenutraversebDownPS4.GetComponentInChildren<Text>().text;
-
             //xbox
             scriptFinder.iverson.Xmoveleft = leftX.GetComponentInChildren<Text>().text;
             scriptFinder.iverson.Xmoveright = rightX.GetComponentInChildren<Text>().text;
@@ -1587,7 +1581,7 @@ public class ControllerMappingIG : MonoBehaviour {
             scriptFinder.iverson.Xweapon2 = weapon2X.GetComponentInChildren<Text>().text;
             scriptFinder.iverson.Xboost = boostX.GetComponentInChildren<Text>().text;
             scriptFinder.iverson.XselectIG = settingsIGX.GetComponentInChildren<Text>().text;
-            scriptFinder.iverson.XbackM = MenuBackbPS4.GetComponentInChildren<Text>().text;
+            scriptFinder.iverson.XbackM = MbackX.GetComponentInChildren<Text>().text;
             scriptFinder.iverson.XselectM = MSelX.GetComponentInChildren<Text>().text;
             scriptFinder.iverson.XtraverseUPM = MTraverseUX.GetComponentInChildren<Text>().text;
             scriptFinder.iverson.XtraverseDOWNM = MTraverseDX.GetComponentInChildren<Text>().text;
