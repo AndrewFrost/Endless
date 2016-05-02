@@ -121,6 +121,9 @@ public class Ship_Controls : MonoBehaviour
 
 	private GameManager game_Manager;
     private MainHUD main_hud;
+    private GameObject MiniMap;
+    private RadarMap radar_map;
+    
 
     //May need to change to public and just hide in editor so changes in maximum velocity can be updated or add a setter tied to Velocity and Velocity_Squared
     [HideInInspector]
@@ -243,6 +246,9 @@ public class Ship_Controls : MonoBehaviour
 
 		this.game_Manager = GameObject.Find("GameMenuManager").GetComponent<GameManager>();
         this.main_hud = GameObject.Find("MainHUDObject").GetComponent<MainHUD>();
+        MiniMap = GameObject.Find("MiniMap");
+        this.radar_map = MiniMap.GetComponent<RadarMap>();
+        
 
 		this.maximum_Ship_Velocity_Squared = this.maximum_Ship_Velocity * this.maximum_Ship_Velocity;
 
@@ -257,7 +263,8 @@ public class Ship_Controls : MonoBehaviour
 			this.health_Statistics.shieldStats.team = this.health_Statistics.team;
 		}
 		else
-		{
+        {
+            this.radar_map.RegisterRadarObject(this.gameObject,radar_map.EnemyImage);
 			this.player_Controlled = false;
 			this.health_Statistics.death_Explosion_Name = "";
 		}

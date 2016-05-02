@@ -34,8 +34,8 @@ public class RadarMap : MonoBehaviour
     void Start()
     {
         dead = false;
-        StartCoroutine(GrabPlayers());
-       
+        //StartCoroutine(GrabPlayers());
+        //InvokeRepeating("UpdateRemove", 3, 1.0f);
         
     }
 
@@ -51,13 +51,15 @@ public class RadarMap : MonoBehaviour
             {
                 if (Ship_Controls.active_Ships_List[i].player_Controlled == true)
                 {
-//                    
+//                    Debug.Log("Generating My Player at" + Ship_Controls.active_Ships_List[i].transform.position);
                     playerPos = Ship_Controls.active_Ships_List[i].transform;
                 }
                 else
                 {
-//                    
+//                    Debug.Log("Generating 1 Enemy " + Ship_Controls.active_Ships_List[i].transform.position);
+                    //Ship_Controls.active_Ships_List[i].gameObject.AddComponent<GenerateRadarObject>();
                     RegisterRadarObject(Ship_Controls.active_Ships_List[i].gameObject, EnemyImage);
+                    Debug.Log("Object Name " + Ship_Controls.active_Ships_List[i].gameObject.name);
                 }
 
             }
@@ -90,17 +92,35 @@ public class RadarMap : MonoBehaviour
             for (int i = 0; i < Ship_Controls.active_Ships_List.Count; i++)
             {
 
-                
-                    if(radObjects.Count == 0 && radObjects.Count <= Ship_Controls.active_Ships_List.Count -1)
+
+                if (radObjects.Count == 0 || radObjects.Count < Ship_Controls.active_Ships_List.Count)
+                {
+                    if (Ship_Controls.active_Ships_List[i].player_Controlled == false)
                     {
-                        if (Ship_Controls.active_Ships_List[i].player_Controlled == false)
+                        if (radObjects.Count == 0)
                         {
                             Debug.Log("Added Ship Radar---------------");
                             RegisterRadarObject(Ship_Controls.active_Ships_List[i].gameObject, EnemyImage);
+                            Debug.Log("Object Name " + Ship_Controls.active_Ships_List[i].gameObject);
                         }
+                        //else
+                        // {
+                        //for (int z = 0; z < radObjects.Count; z++)
+                        //  {
+                        // if (Ship_Controls.active_Ships_List[i].gameObject != radObjects[z].owner.gameObject)
+                        //  {
+                        //  Debug.Log("Added Ship Radar---------------");
+                        ////   RegisterRadarObject(Ship_Controls.active_Ships_List[i].gameObject, EnemyImage);
+                        //  Debug.Log("Object Name " + Ship_Controls.active_Ships_List[i].gameObject.name);
+                        //  }
+                        // }
 
+                        // }
+                        // }
                     }
-                   
+                }
+              
+                
         
             }
         
@@ -116,10 +136,10 @@ public class RadarMap : MonoBehaviour
        Debug.Log("Radar Objects Count " + radObjects.Count);
        Debug.Log("Ship Count " + Ship_Controls.active_Ships_List.Count);
        CheckMyPosition();
-        if(playerPos != null)
-        {
-            CheckShipArray();
-        }
+       // if(playerPos != null)
+        //{
+            //CheckShipArray();
+        //}
        CheckNulls();
        DrawRadarDots();
 
@@ -129,7 +149,7 @@ public class RadarMap : MonoBehaviour
     //should run on the player not as the user being controlled
     //prefab coming accross
     //adds radarobject to list
-    public static void RegisterRadarObject(GameObject o, Image i)
+    public void RegisterRadarObject(GameObject o, Image i)
     {
 
         Image EnemyImage = Instantiate(i);
@@ -170,7 +190,7 @@ public class RadarMap : MonoBehaviour
 
             
     }
-    void CheckNulls()
+    public void CheckNulls()
     {
 
         foreach (RadarObject ro in radObjects)
@@ -182,13 +202,13 @@ public class RadarMap : MonoBehaviour
             }
             else
             {
-                Debug.Log("Postion of RO " + ro.owner.transform.position);
+                ///Debug.Log("Postion of RO " + ro.owner.transform.position);
             }
         }
 
     }
 
-    void DrawRadarDots()
+    public void DrawRadarDots()
     {
 
         if (playerPos == null)
