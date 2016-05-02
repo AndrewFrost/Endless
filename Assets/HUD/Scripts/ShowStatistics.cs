@@ -51,9 +51,7 @@ public class ShowStatistics : MonoBehaviour
 
     public void GrabPlayerList()
     { 
-            
-        //yield return new WaitForSeconds(4.0f);
-
+        
         //get the length of playerList
         playerlist = PhotonNetwork.playerList;
 
@@ -159,6 +157,32 @@ public class ShowStatistics : MonoBehaviour
                 k4.gameObject.SetActive(true);
                 d4.gameObject.SetActive(true);
                 //user5
+                u5.gameObject.SetActive(false);
+                k5.gameObject.SetActive(false);
+                d5.gameObject.SetActive(false);
+                //user6
+                u6.gameObject.SetActive(false);
+                k6.gameObject.SetActive(false);
+                d6.gameObject.SetActive(false);
+                break;
+            case 5:
+                //user 1
+                u1.gameObject.SetActive(true);
+                k1.gameObject.SetActive(true);
+                d1.gameObject.SetActive(true);
+                //user 2
+                u2.gameObject.SetActive(true);
+                k2.gameObject.SetActive(true);
+                d2.gameObject.SetActive(true);
+                //user3
+                u3.gameObject.SetActive(true);
+                k3.gameObject.SetActive(true);
+                d3.gameObject.SetActive(true);
+                //user4
+                u4.gameObject.SetActive(true);
+                k4.gameObject.SetActive(true);
+                d4.gameObject.SetActive(true);
+                //user5
                 u5.gameObject.SetActive(true);
                 k5.gameObject.SetActive(true);
                 d5.gameObject.SetActive(true);
@@ -167,7 +191,7 @@ public class ShowStatistics : MonoBehaviour
                 k6.gameObject.SetActive(false);
                 d6.gameObject.SetActive(false);
                 break;
-            case 5:
+            case 6:
                 //user 1
                 u1.gameObject.SetActive(true);
                 k1.gameObject.SetActive(true);
@@ -264,7 +288,7 @@ public class ShowStatistics : MonoBehaviour
                 k3.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[2].customProperties["Kills"].ToString();
                 d3.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[2].customProperties["Deaths"].ToString();
                 //4
-                u4.GetComponentInChildren<Text>().text = playerlist[2].name;
+                u4.GetComponentInChildren<Text>().text = playerlist[3].name;
                 k4.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[3].customProperties["Kills"].ToString();
                 d4.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[3].customProperties["Deaths"].ToString();
                 //5
@@ -286,7 +310,7 @@ public class ShowStatistics : MonoBehaviour
                 k3.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[2].customProperties["Kills"].ToString();
                 d3.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[2].customProperties["Deaths"].ToString();
                 //4
-                u4.GetComponentInChildren<Text>().text = playerlist[2].name;
+                u4.GetComponentInChildren<Text>().text = playerlist[3].name;
                 k4.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[3].customProperties["Kills"].ToString();
                 d4.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[3].customProperties["Deaths"].ToString();
                 //5
