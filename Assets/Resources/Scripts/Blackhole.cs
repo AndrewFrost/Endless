@@ -3,9 +3,6 @@ using System.Collections;
 
 public class Blackhole : MonoBehaviour {
 
-    public GameObject target;
-    public float force;
-
     void OnTriggerStay2D ( Collider2D other )
     {
         //disables player control while in black hole
