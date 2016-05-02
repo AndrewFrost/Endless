@@ -146,9 +146,6 @@ public class MainHUD : MonoBehaviour
 
         spinImage();
 
-        Debug.Log("InController " + InController);
-        Debug.Log("InCenter " + InCenter);
-        Debug.Log("InStats " + InStats);
 
         if (ControllerMenu.activeSelf == false && StatsPanel.activeSelf == false && ControllerMenu.activeSelf == false)
         {
@@ -179,12 +176,7 @@ public class MainHUD : MonoBehaviour
             checkwhichResponse();
         }
 
-       // if (InCenter == false && InController == false)
-       // {
-           // thatMainHUD.SetActive(true);
-      //  }
-
-
+ 
         //playerlist = PhotonNetwork.playerList;
         //for (int i = 0; i < playerlist.Length; i++)
        // { 

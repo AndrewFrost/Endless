@@ -20,6 +20,7 @@ public class RadarMap : MonoBehaviour
     //center player
     public Transform playerPos;
     public Image EnemyImage;
+    private bool dead;
 
     //increase decrease the distance between objects in radar
     //float mapScale = 0.100f;
@@ -32,15 +33,16 @@ public class RadarMap : MonoBehaviour
     // Use this for initialization
     void Start()
     {
-
+        dead = false;
         StartCoroutine(GrabPlayers());
-        //InvokeRepeating("UpdatePlayers", 3, 0.5f);
+       
         
     }
 
+
     IEnumerator GrabPlayers()
     {
-        yield return new WaitForSeconds(2.0f);
+        yield return new WaitForSeconds(4.0f);
 
 //        Debug.Log("Ship Count is " + Ship_Controls.active_Ships_List.Count);
         if (Ship_Controls.active_Ships_List.Count != 0)
@@ -49,12 +51,12 @@ public class RadarMap : MonoBehaviour
             {
                 if (Ship_Controls.active_Ships_List[i].player_Controlled == true)
                 {
-//                    Debug.Log("Generating My Player at" + Ship_Controls.active_Ships_List[i].transform.position);
+//                    
                     playerPos = Ship_Controls.active_Ships_List[i].transform;
                 }
                 else
                 {
-//                    Debug.Log("Generating 1 Enemy " + Ship_Controls.active_Ships_List[i].transform.position);
+//                    
                     RegisterRadarObject(Ship_Controls.active_Ships_List[i].gameObject, EnemyImage);
                 }
 
@@ -65,46 +67,61 @@ public class RadarMap : MonoBehaviour
     
     
     }
-    public void UpdatePlayers()
-    {
 
-//        Debug.Log("Ship Count is " + Ship_Controls.active_Ships_List.Count);
-        if (Ship_Controls.active_Ships_List.Count != 0)
+
+    public void CheckMyPosition()
+    {
+        for (int i = 0; i < Ship_Controls.active_Ships_List.Count; i++)
         {
+            if (Ship_Controls.active_Ships_List[i].player_Controlled == true)
+            {  
+                playerPos = Ship_Controls.active_Ships_List[i].transform;
+            }
+
+        }
+
+    }
+    public void CheckShipArray()
+    {
+        Debug.Log("Radar Objects Count " + radObjects.Count);
+        Debug.Log("Ship Count " + Ship_Controls.active_Ships_List.Count);
+
+        
             for (int i = 0; i < Ship_Controls.active_Ships_List.Count; i++)
             {
 
                 
-                if (Ship_Controls.active_Ships_List[i].player_Controlled == true)
-                {
-//                    Debug.Log("Generating My Player at" + Ship_Controls.active_Ships_List[i].transform.position);
-                    playerPos = Ship_Controls.active_Ships_List[i].transform;
-                }
-                else
-                {
-//                    Debug.Log("Generating 1 Enemy " + Ship_Controls.active_Ships_List[i].transform.position);
-                    Ship_Controls.active_Ships_List[i].gameObject.AddComponent<GenerateRadarObject>();
-                    RegisterRadarObject(Ship_Controls.active_Ships_List[i].gameObject, EnemyImage);
-                }
+                    if(radObjects.Count == 0 && radObjects.Count <= Ship_Controls.active_Ships_List.Count -1)
+                    {
+                        if (Ship_Controls.active_Ships_List[i].player_Controlled == false)
+                        {
+                            Debug.Log("Added Ship Radar---------------");
+                            RegisterRadarObject(Ship_Controls.active_Ships_List[i].gameObject, EnemyImage);
+                        }
 
+                    }
+                   
+        
             }
-        }
-
-
+        
 
 
     }
+   
 
     // Update is called once per frame
     void Update()
     {
-
        
-        UpdatePlayers();
-        DrawRadarDots();
-        //UpdatePlayers();
-
-
+       Debug.Log("Radar Objects Count " + radObjects.Count);
+       Debug.Log("Ship Count " + Ship_Controls.active_Ships_List.Count);
+       CheckMyPosition();
+        if(playerPos != null)
+        {
+            CheckShipArray();
+        }
+       CheckNulls();
+       DrawRadarDots();
 
     }
 
@@ -121,11 +138,12 @@ public class RadarMap : MonoBehaviour
     
     }
 
-
+  
     public static void RemoveRadarObject(GameObject o)
     {
 
         List<RadarObject> newList = new List<RadarObject>();
+        
         for (int i = 0; i < radObjects.Count; i++)
         {
 
@@ -133,6 +151,7 @@ public class RadarMap : MonoBehaviour
             {
                 //remove from radar display
                 Destroy(radObjects[i].icon);
+                Debug.Log("Removed Blip");
                 continue;
 
 
@@ -146,64 +165,60 @@ public class RadarMap : MonoBehaviour
         }
         
         radObjects.RemoveRange(0, radObjects.Count);
+       
         radObjects.AddRange(newList);
 
             
+    }
+    void CheckNulls()
+    {
+
+        foreach (RadarObject ro in radObjects)
+        {
+            if (ro.owner == null)
+            {
+                Debug.Log("RO IS BEING DELETED!");
+                RemoveRadarObject(ro.owner.gameObject);
+            }
+            else
+            {
+                Debug.Log("Postion of RO " + ro.owner.transform.position);
+            }
+        }
+
     }
 
     void DrawRadarDots()
     {
 
-        //assign playerpos
         if (playerPos == null)
         {
-            if (Ship_Controls.active_Ships_List.Count != 0)
+            Debug.Log("Position Not Set Yet");
+
+        }
+        else
+        {
+            foreach (RadarObject ro in radObjects)
             {
-                for (int i = 0; i < Ship_Controls.active_Ships_List.Count; i++)
+
+                 //gets owner position determines its position vs main player
+                
+                ro.icon.transform.SetParent(this.transform);
+                if (ro.owner != null)
                 {
-                    if (Ship_Controls.active_Ships_List[i].player_Controlled == true)
-                    {
-//                        Debug.Log("Generating My Player at" + Ship_Controls.active_Ships_List[i].transform.position);
-                        playerPos = Ship_Controls.active_Ships_List[i].transform;
-                    }
+                    ro.icon.transform.localPosition = (ro.owner.transform.position - playerPos.position) * mapScale;
                 }
 
             }
         }
-        else
-        {
-
-            foreach (RadarObject ro in radObjects)
-            {
-
-               //gets owner position determines its position vs main player
-              
-                        ro.icon.transform.SetParent(this.transform);
-						ro.icon.transform.localPosition = (ro.owner.transform.position - playerPos.position) * mapScale;
-
-                    }
-                }
 
 
 
-            
-        
-    
-    
-    
-    
-    
-    
-    }
+
+       }
+
   
 
-    void OnDestroy()
-    {
-        
-        RadarMap.RemoveRadarObject(this.gameObject);
-
-    }
-
-
+ 
 
 }

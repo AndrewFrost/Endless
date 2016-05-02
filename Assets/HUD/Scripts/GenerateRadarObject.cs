@@ -7,6 +7,13 @@ public class GenerateRadarObject : MonoBehaviour {
     //public Image image;
     public Image EnemyImage;
 
+
+    void Start()
+    {
+
+      
+    
+    }
 	
 	void Update () 
     {
@@ -20,4 +27,5 @@ public class GenerateRadarObject : MonoBehaviour {
         RadarMap.RemoveRadarObject(this.gameObject);
     
     }
+  
 }
