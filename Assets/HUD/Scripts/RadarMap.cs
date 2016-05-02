@@ -53,8 +53,8 @@ public class RadarMap : MonoBehaviour
     void Update()
     {
        
-       Debug.Log("Radar Objects Count " + radObjects.Count);
-       Debug.Log("Ship Count " + Ship_Controls.active_Ships_List.Count);
+       //Debug.Log("Radar Objects Count " + radObjects.Count);
+       //Debug.Log("Ship Count " + Ship_Controls.active_Ships_List.Count);
        CheckMyPosition();
        DrawRadarDots();
 
@@ -104,7 +104,7 @@ public class RadarMap : MonoBehaviour
 
         if (playerPos == null)
         {
-            Debug.Log("Position Not Set Yet");
+            Debug.Log("Radar Map -- Position Not Set Yet -- Radar Map");
 
         }
         else

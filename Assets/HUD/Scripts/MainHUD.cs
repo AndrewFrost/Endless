@@ -24,7 +24,6 @@ public class MainHUD : MonoBehaviour
     //stats panel
     public GameObject StatsPanel;
  
-
     //game manager object
     private GameObject GameMenuManager;
     private GameManager script;
@@ -61,6 +60,9 @@ public class MainHUD : MonoBehaviour
     //controller menu
     private List<ActiveButtons> ControlButtons;
 
+    //game stats menu
+    private List<ActiveButtons> StatsButtons;
+
     //for controller axis movements
     public bool InController;
     public bool InCenter;
@@ -68,8 +70,11 @@ public class MainHUD : MonoBehaviour
 
     //buttons
     public Button controller;
+    public Button stats;
     public Button exitgame;
     public Button backtoingame;
+    public Button Sbacktomenu;
+    public Button Sbacktogame;
     public Button Cleft;
     public Button Cright;
     public Button Cdown;
@@ -171,7 +176,13 @@ public class MainHUD : MonoBehaviour
 
         }
 
-        if (InController == true || InCenter == true)
+        if(StatsPanel.activeSelf == true)
+        {
+            InController = false;
+            InCenter = false;
+        }
+
+        if (InController == true || InCenter == true || InStats == true)
         {
             checkwhichResponse();
         }
@@ -193,15 +204,36 @@ public class MainHUD : MonoBehaviour
         //check which menu should be active
         if (InCenter == true)
         {
+            //Debug.Log("Count ins Main is " + count);
+            if(count > MainButtons.Count - 1)
+            {
+                count = 0;
+            }
             MakeResponsive(MainButtons);
             //Debug.Log("Main Menu is true");
            // thatMainHUD.SetActive(false);
         }
         else if (InController == true)
         {
+           // Debug.Log("Count ins Settings is " + count);
+            if (count > ControlButtons.Count - 1)
+            {
+                count = 0;
+            }
             MakeResponsive(ControlButtons);
             //Debug.Log("Controller is true");
             //thatMainHUD.SetActive(false);
+        }
+        else if(InStats == true)
+        {
+            //Debug.Log("Count ins Stats is " + count);
+            if (count > StatsButtons.Count - 1)
+            {
+                count = 0;
+            }
+            MakeResponsive(StatsButtons);
+           
+
         }
        
     }
@@ -345,10 +377,26 @@ public class MainHUD : MonoBehaviour
         themBs.button = backtoingame;
         themBs.isActive = false;
         MainButtons.Add(themBs);
+        //stats
+        themBs.button = stats;
+        themBs.isActive = false;
+        MainButtons.Add(themBs);
         //exit
         themBs.button = exitgame;
         themBs.isActive = false;
         MainButtons.Add(themBs);
+        
+
+        //stats menu
+        StatsButtons = new System.Collections.Generic.List<ActiveButtons>();
+        //stats back to menu
+        themBs.button = Sbacktomenu;
+        themBs.isActive = false;
+        StatsButtons.Add(themBs);
+        //stats back to game
+        themBs.button = Sbacktogame;
+        themBs.isActive = false;
+        StatsButtons.Add(themBs);
        
 
         //controller menu
@@ -588,6 +636,20 @@ public class MainHUD : MonoBehaviour
                 }
             
         }
+        else if(InStats == true)
+        {
+
+            if (Input.GetKeyDown((KeyCode)script.userControlsKeyboard.Mbackmenu.keyCode)
+               || Input.GetKeyDown((KeyCode)script.userControlsKeyboard.ACMbackmenu.keyCode))
+            {
+
+                Sbacktomenu.onClick.Invoke();
+                count = 0;
+            }
+
+
+
+        }
     }
     //leave the game
     public void leaveGame()
@@ -596,6 +658,7 @@ public class MainHUD : MonoBehaviour
       
         InCenter = false;
         InController = false;
+        InStats = false;
         //PhotonNetwork.LeaveRoom();
         // PhotonNetwork.Disconnect();
         // Application.LoadLevel("Menu");
@@ -629,10 +692,7 @@ public class MainHUD : MonoBehaviour
 
                     //sheild statistics
                     sheildBar.value = Ship_Controls.active_Ships_List[i].health_Statistics.shieldStats.shield_Strength;
-
-//                    Debug.Log("My Health is -------" + Ship_Controls.active_Ships_List[i].health_Statistics.hull_Integrity);
-//                    Debug.Log("SLIDER HEALTH IS ====== " + healthBar.value);
-
+                 
                 }
 
 

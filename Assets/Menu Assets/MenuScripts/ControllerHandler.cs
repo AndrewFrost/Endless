@@ -285,8 +285,7 @@ public class ControllerHandler : MonoBehaviour
         checkwhichResponse();
         makeSure();
         //Debug.Log("Count is: " + count);
-        detectPressedKeyOrButton();
-        
+        //detectPressedKeyOrButton();     
         //Debug.Log(Application.platform);
 
     }
@@ -1152,7 +1151,7 @@ public class ControllerHandler : MonoBehaviour
         foreach (KeyCode kcode in Enum.GetValues(typeof(KeyCode)))
         {
             if (Input.GetKeyDown(kcode))
-                Debug.Log("KeyCode down: " + kcode);
+                Debug.Log("--KeyCode down: " + kcode + " --");
         }
     }
 
