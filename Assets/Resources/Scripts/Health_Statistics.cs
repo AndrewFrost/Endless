@@ -59,7 +59,7 @@ public class Health_Statistics : MonoBehaviour
 				if(collision.gameObject.tag == "Ship")
 				{
 					PhotonPlayer ship_Owner = collision.gameObject.GetComponent<PhotonView>().owner;
-					if(ship_Owner != null)
+					if(ship_Owner != null && (this.team == Health_Statistics.Team.None || (Health_Statistics.Team)ship_Owner.customProperties["Team"] != this.team))
 					{
 						this.last_Damaged_By = ship_Owner;
 					}
@@ -118,26 +118,26 @@ public class Health_Statistics : MonoBehaviour
 				ship_Generator.ship_To_Instantiate = this.derived_From_Prefab;
 				ship_Generator.time_To_Generate_Ship = Time.fixedTime + this.respawn_Delay;
 				ship_Generator.GetComponent<PhotonView>().TransferOwnership(PhotonNetwork.player);
-				Scene_Manager.scores["Deaths"] = (int)PhotonNetwork.player.customProperties["Deaths"] + 1;
-				Scene_Manager.scores["Kills"] = (int)PhotonNetwork.player.customProperties["Kills"];
-				PhotonNetwork.player.SetCustomProperties(Scene_Manager.scores);
+				Scene_Manager.deaths["Deaths"] = (int)PhotonNetwork.player.customProperties["Deaths"] + 1;
+//				Scene_Manager.scores["Kills"] = (int)PhotonNetwork.player.customProperties["Kills"];
+				PhotonNetwork.player.SetCustomProperties(Scene_Manager.deaths);
 				if(this.last_Damaged_By != null && this.last_Damaged_By != PhotonNetwork.player)
 				{
-					ExitGames.Client.Photon.Hashtable enemy_Score = new ExitGames.Client.Photon.Hashtable();
-					enemy_Score["Deaths"] = (int)this.last_Damaged_By.customProperties["Deaths"];
-					enemy_Score["Kills"] = (int)this.last_Damaged_By.customProperties["Kills"] + 1;
-					this.last_Damaged_By.SetCustomProperties(enemy_Score);
+//					ExitGames.Client.Photon.Hashtable enemy_Score = new ExitGames.Client.Photon.Hashtable();
+//					enemy_Score["Deaths"] = (int)this.last_Damaged_By.customProperties["Deaths"];
+					Scene_Manager.kills["Kills"] = (int)this.last_Damaged_By.customProperties["Kills"] + 1;
+					this.last_Damaged_By.SetCustomProperties(Scene_Manager.kills);
 					if((Health_Statistics.Team)this.last_Damaged_By.customProperties["Team"] == Health_Statistics.Team.Red)
 					{
-						ExitGames.Client.Photon.Hashtable enemy_Team_Score = new ExitGames.Client.Photon.Hashtable();
-						enemy_Team_Score["Red"] = (int)PhotonNetwork.room.customProperties["Red"] + 1;
-						PhotonNetwork.room.SetCustomProperties(enemy_Team_Score);
+//						ExitGames.Client.Photon.Hashtable enemy_Team_Score = new ExitGames.Client.Photon.Hashtable();
+						Scene_Manager.red_Team_Score["Red"] = (int)PhotonNetwork.room.customProperties["Red"] + 1;
+						PhotonNetwork.room.SetCustomProperties(Scene_Manager.red_Team_Score);
 					}
 					else if((Health_Statistics.Team)this.last_Damaged_By.customProperties["Team"] == Health_Statistics.Team.Blue)
 					{
-						ExitGames.Client.Photon.Hashtable enemy_Team_Score = new ExitGames.Client.Photon.Hashtable();
-						enemy_Team_Score["Blue"] = (int)PhotonNetwork.room.customProperties["Blue"] + 1;
-						PhotonNetwork.room.SetCustomProperties(enemy_Team_Score);
+//						ExitGames.Client.Photon.Hashtable enemy_Team_Score = new ExitGames.Client.Photon.Hashtable();
+						Scene_Manager.blue_Team_Score["Blue"] = (int)PhotonNetwork.room.customProperties["Blue"] + 1;
+						PhotonNetwork.room.SetCustomProperties(Scene_Manager.blue_Team_Score);
 					}
 
 				}

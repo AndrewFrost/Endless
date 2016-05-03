@@ -2,8 +2,11 @@
 
 public class Scene_Manager : MonoBehaviour
 {
-	public static ExitGames.Client.Photon.Hashtable scores = new ExitGames.Client.Photon.Hashtable();
-	public static ExitGames.Client.Photon.Hashtable team_Scores = new ExitGames.Client.Photon.Hashtable();
+	public static ExitGames.Client.Photon.Hashtable kills = new ExitGames.Client.Photon.Hashtable();	//Not reliably local player kills
+	public static ExitGames.Client.Photon.Hashtable deaths = new ExitGames.Client.Photon.Hashtable();	//Should always contain local player deaths after launch
+	public static ExitGames.Client.Photon.Hashtable team = new ExitGames.Client.Photon.Hashtable();		//Should always contain the local player's team after launch
+	public static ExitGames.Client.Photon.Hashtable red_Team_Score = new ExitGames.Client.Photon.Hashtable();	//Not reliably team kills
+	public static ExitGames.Client.Photon.Hashtable blue_Team_Score = new ExitGames.Client.Photon.Hashtable();	//Not reliably team kills
 
 	void OnLevelWasLoaded(int level_Loaded)
 	{
@@ -18,10 +21,12 @@ public class Scene_Manager : MonoBehaviour
 	{
 		if(PhotonNetwork.playerList[owner_Index] == PhotonNetwork.player)
 		{
-			Scene_Manager.scores["Kills"] = 0;
-			Scene_Manager.scores["Deaths"] = 0;
-			Scene_Manager.scores["Team"] = GameObject.Find("GameMenuManager").GetComponent<GameManager>().team;
-			PhotonNetwork.player.SetCustomProperties(Scene_Manager.scores);
+			Scene_Manager.kills["Kills"] = 0;
+			Scene_Manager.deaths["Deaths"] = 0;
+			Scene_Manager.team["Team"] = GameObject.Find("GameMenuManager").GetComponent<GameManager>().team;
+			PhotonNetwork.player.SetCustomProperties(Scene_Manager.kills);
+			PhotonNetwork.player.SetCustomProperties(Scene_Manager.deaths);
+			PhotonNetwork.player.SetCustomProperties(Scene_Manager.team);
 			GameObject player_Ship = PhotonNetwork.Instantiate(GameObject.Find("GameMenuManager").GetComponent<GameManager>().returnNameofShip(), Respawn_Manager.find_Best_Respawn_Location(), Quaternion.identity, 0);
 			player_Ship.GetComponent<PhotonView>().TransferOwnership(PhotonNetwork.playerList[owner_Index]);
 		}
