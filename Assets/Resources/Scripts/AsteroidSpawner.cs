@@ -20,10 +20,10 @@ public class AsteroidSpawner : MonoBehaviour {
 	
 	}
 
-	public Vector2 location = new Vector2 (2000, -400);
-	public Vector2 min = new Vector2(-50, -100);
+	public Vector2 location = new Vector2 (1500, 0);
+	public Vector2 min = new Vector2(-1000, -1000);
 	//Vector2 max = Camera.main.ViewportToWorldPoint ( new Vector2 (1, 1));
-	public Vector2 max = new Vector2(50, 100);
+	public Vector2 max = new Vector2(1000, 1000);
     void SpawnAsteroid()
     {
         //Vector2 min = Camera.main.ViewportToWorldPoint ( new Vector2 (0, 0));
