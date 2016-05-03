@@ -146,6 +146,8 @@ public class MainHUD : MonoBehaviour
     {
         //get health for player
         //findMainPlayer();
+        //Debug.Log("Red Health Stats " + Health_Statistics.Team.Red);
+        //Debug.Log("Red Health Stats " + Health_Statistics.Team.Blue);
 
         LightUp();
 

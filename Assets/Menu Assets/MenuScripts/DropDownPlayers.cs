@@ -535,7 +535,7 @@ public class DropDownPlayerChild
                         //b.normalColor = Color.blue;
                        // b.highlightedColor = Color.blue;
                         //b.pressedColor = Color.blue;
-                        childText.color = Color.red;
+                        childText.color = Color.green;
 
                     }
                 }
