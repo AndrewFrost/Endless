@@ -204,7 +204,8 @@ public class PreGameLobbyScript : MonoBehaviour
            
             PhotonNetwork.player.SetCustomProperties(new ExitGames.Client.Photon.Hashtable()
             {      
-            {"Ready", true}
+            {"Ready", true},
+			{"Loaded", false }
             });
 
         }
@@ -298,7 +299,8 @@ public class PreGameLobbyScript : MonoBehaviour
         PhotonNetwork.player.SetCustomProperties(new ExitGames.Client.Photon.Hashtable()
         {
             
-            {"Ready", true}
+            {"Ready", true},
+            {"Loaded", false }
         
         });
 
@@ -334,8 +336,15 @@ public class PreGameLobbyScript : MonoBehaviour
 			Scene_Manager.blue_Team_Score["Blue"] = 0;
 			PhotonNetwork.room.SetCustomProperties(Scene_Manager.red_Team_Score);
 			PhotonNetwork.room.SetCustomProperties(Scene_Manager.blue_Team_Score);
-            PhotonNetwork.LoadLevel("AsteroidField");
-            Object.FindObjectOfType<Scene_Manager>().delay_Launch_Level_Public();
+			if((int)PhotonNetwork.room.customProperties["GameType"] == 1)
+			{
+				PhotonNetwork.LoadLevel("AsteroidField");
+			}
+			else if((int)PhotonNetwork.room.customProperties["GameType"] == 2)
+			{
+				PhotonNetwork.LoadLevel("TeamDeathMatch");
+			}
+			Object.FindObjectOfType<Scene_Manager>().wait_For_Players_To_Load();
             PhotonNetwork.room.open = false;
             Debug.Log("---Launching Level---");
 
@@ -362,7 +371,8 @@ public class PreGameLobbyScript : MonoBehaviour
         PhotonNetwork.player.SetCustomProperties(new ExitGames.Client.Photon.Hashtable()
         {
             
-            {"Ready", false}
+            {"Ready", false},
+			{"Loaded", false }
         
         });
 
@@ -405,9 +415,6 @@ public class PreGameLobbyScript : MonoBehaviour
         
         });
     }
-
-    
- 
 
 
 }
