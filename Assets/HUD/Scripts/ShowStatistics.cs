@@ -40,6 +40,12 @@ public class ShowStatistics : MonoBehaviour
     public Button d6;
     public Button d7;
     public Button d8;
+    
+    //teams
+    public Button redTeam;
+    public Button blueTeam;
+    public Button redScore;
+    public Button blueScore;
 
 
 
@@ -52,7 +58,8 @@ public class ShowStatistics : MonoBehaviour
 	// Update is called once per frame
 	void Update () 
     {
-	
+       // Debug.Log("Red Score " + (int)PhotonNetwork.room.customProperties["Red"]);
+       // Debug.Log("Blue Score " + (int)PhotonNetwork.room.customProperties["Blue"]);
 	}
 
     public void GrabPlayerList()
@@ -93,13 +100,33 @@ public class ShowStatistics : MonoBehaviour
                 k6.gameObject.SetActive(false);
                 d6.gameObject.SetActive(false);
                 //user7
-                u6.gameObject.SetActive(false);
-                k6.gameObject.SetActive(false);
-                d6.gameObject.SetActive(false);
+                u7.gameObject.SetActive(false);
+                k7.gameObject.SetActive(false);
+                d7.gameObject.SetActive(false);
                 //user8
-                u6.gameObject.SetActive(false);
-                k6.gameObject.SetActive(false);
-                d6.gameObject.SetActive(false);
+                u8.gameObject.SetActive(false);
+                k8.gameObject.SetActive(false);
+                d8.gameObject.SetActive(false);
+                //TEAMS
+                if ((int)PhotonNetwork.room.customProperties["GameType"] == 2)
+                {
+                    //teamRed 
+                    redTeam.gameObject.SetActive(true);
+                    redScore.gameObject.SetActive(true);
+                    //blue team
+                    blueScore.gameObject.SetActive(true);
+                    blueTeam.gameObject.SetActive(true);
+
+                }
+                else
+                {
+                    //teamRed 
+                    redTeam.gameObject.SetActive(false);
+                    redScore.gameObject.SetActive(false);
+                    //blue team
+                    blueScore.gameObject.SetActive(false);
+                    blueTeam.gameObject.SetActive(false);
+                }
                 break;
             case 2:
                 //user 1
@@ -127,13 +154,33 @@ public class ShowStatistics : MonoBehaviour
                 k6.gameObject.SetActive(false);
                 d6.gameObject.SetActive(false);
                 //user7
-                u6.gameObject.SetActive(false);
-                k6.gameObject.SetActive(false);
-                d6.gameObject.SetActive(false);
+                u7.gameObject.SetActive(false);
+                k7.gameObject.SetActive(false);
+                d7.gameObject.SetActive(false);
                 //user8
-                u6.gameObject.SetActive(false);
-                k6.gameObject.SetActive(false);
-                d6.gameObject.SetActive(false);
+                u8.gameObject.SetActive(false);
+                k8.gameObject.SetActive(false);
+                d8.gameObject.SetActive(false);
+                //TEAMS
+                if ((int)PhotonNetwork.room.customProperties["GameType"] == 2)
+                {
+                    //teamRed 
+                    redTeam.gameObject.SetActive(true);
+                    redScore.gameObject.SetActive(true);
+                    //blue team
+                    blueScore.gameObject.SetActive(true);
+                    blueTeam.gameObject.SetActive(true);
+
+                }
+                else
+                {
+                    //teamRed 
+                    redTeam.gameObject.SetActive(false);
+                    redScore.gameObject.SetActive(false);
+                    //blue team
+                    blueScore.gameObject.SetActive(false);
+                    blueTeam.gameObject.SetActive(false);
+                }
                 break;
             case 3:
                 //user 1
@@ -161,13 +208,33 @@ public class ShowStatistics : MonoBehaviour
                 k6.gameObject.SetActive(false);
                 d6.gameObject.SetActive(false);
                 //user7
-                u6.gameObject.SetActive(false);
-                k6.gameObject.SetActive(false);
-                d6.gameObject.SetActive(false);
+                u7.gameObject.SetActive(false);
+                k7.gameObject.SetActive(false);
+                d7.gameObject.SetActive(false);
                 //user8
-                u6.gameObject.SetActive(false);
-                k6.gameObject.SetActive(false);
-                d6.gameObject.SetActive(false);
+                u8.gameObject.SetActive(false);
+                k8.gameObject.SetActive(false);
+                d8.gameObject.SetActive(false);
+                //TEAMS
+                if ((int)PhotonNetwork.room.customProperties["GameType"] == 2)
+                {
+                    //teamRed 
+                    redTeam.gameObject.SetActive(true);
+                    redScore.gameObject.SetActive(true);
+                    //blue team
+                    blueScore.gameObject.SetActive(true);
+                    blueTeam.gameObject.SetActive(true);
+
+                }
+                else
+                {
+                    //teamRed 
+                    redTeam.gameObject.SetActive(false);
+                    redScore.gameObject.SetActive(false);
+                    //blue team
+                    blueScore.gameObject.SetActive(false);
+                    blueTeam.gameObject.SetActive(false);
+                }
                 break;
             case 4:
                 //user 1
@@ -195,13 +262,33 @@ public class ShowStatistics : MonoBehaviour
                 k6.gameObject.SetActive(false);
                 d6.gameObject.SetActive(false);
                 //user7
-                u6.gameObject.SetActive(false);
-                k6.gameObject.SetActive(false);
-                d6.gameObject.SetActive(false);
+                u7.gameObject.SetActive(false);
+                k7.gameObject.SetActive(false);
+                d7.gameObject.SetActive(false);
                 //user8
-                u6.gameObject.SetActive(false);
-                k6.gameObject.SetActive(false);
-                d6.gameObject.SetActive(false);
+                u8.gameObject.SetActive(false);
+                k8.gameObject.SetActive(false);
+                d8.gameObject.SetActive(false);
+                //TEAMS
+                if ((int)PhotonNetwork.room.customProperties["GameType"] == 2)
+                {
+                    //teamRed 
+                    redTeam.gameObject.SetActive(true);
+                    redScore.gameObject.SetActive(true);
+                    //blue team
+                    blueScore.gameObject.SetActive(true);
+                    blueTeam.gameObject.SetActive(true);
+
+                }
+                else
+                {
+                    //teamRed 
+                    redTeam.gameObject.SetActive(false);
+                    redScore.gameObject.SetActive(false);
+                    //blue team
+                    blueScore.gameObject.SetActive(false);
+                    blueTeam.gameObject.SetActive(false);
+                }
                 break;
             case 5:
                 //user 1
@@ -229,13 +316,33 @@ public class ShowStatistics : MonoBehaviour
                 k6.gameObject.SetActive(false);
                 d6.gameObject.SetActive(false);
                 //user7
-                u6.gameObject.SetActive(false);
-                k6.gameObject.SetActive(false);
-                d6.gameObject.SetActive(false);
+                u7.gameObject.SetActive(false);
+                k7.gameObject.SetActive(false);
+                d7.gameObject.SetActive(false);
                 //user8
-                u6.gameObject.SetActive(false);
-                k6.gameObject.SetActive(false);
-                d6.gameObject.SetActive(false);
+                u8.gameObject.SetActive(false);
+                k8.gameObject.SetActive(false);
+                d8.gameObject.SetActive(false);
+                //TEAMS
+                if ((int)PhotonNetwork.room.customProperties["GameType"] == 2)
+                {
+                    //teamRed 
+                    redTeam.gameObject.SetActive(true);
+                    redScore.gameObject.SetActive(true);
+                    //blue team
+                    blueScore.gameObject.SetActive(true);
+                    blueTeam.gameObject.SetActive(true);
+
+                }
+                else
+                {
+                    //teamRed 
+                    redTeam.gameObject.SetActive(false);
+                    redScore.gameObject.SetActive(false);
+                    //blue team
+                    blueScore.gameObject.SetActive(false);
+                    blueTeam.gameObject.SetActive(false);
+                }
                 break;
             case 6:
                 //user 1
@@ -263,13 +370,33 @@ public class ShowStatistics : MonoBehaviour
                 k6.gameObject.SetActive(true);
                 d6.gameObject.SetActive(true);
                 //user7
-                u6.gameObject.SetActive(false);
-                k6.gameObject.SetActive(false);
-                d6.gameObject.SetActive(false);
+                u7.gameObject.SetActive(false);
+                k7.gameObject.SetActive(false);
+                d7.gameObject.SetActive(false);
                 //user8
-                u6.gameObject.SetActive(false);
-                k6.gameObject.SetActive(false);
-                d6.gameObject.SetActive(false);
+                u8.gameObject.SetActive(false);
+                k8.gameObject.SetActive(false);
+                d8.gameObject.SetActive(false);
+                //TEAMS
+                if ((int)PhotonNetwork.room.customProperties["GameType"] == 2)
+                {
+                    //teamRed 
+                    redTeam.gameObject.SetActive(true);
+                    redScore.gameObject.SetActive(true);
+                    //blue team
+                    blueScore.gameObject.SetActive(true);
+                    blueTeam.gameObject.SetActive(true);
+
+                }
+                else
+                {
+                    //teamRed 
+                    redTeam.gameObject.SetActive(false);
+                    redScore.gameObject.SetActive(false);
+                    //blue team
+                    blueScore.gameObject.SetActive(false);
+                    blueTeam.gameObject.SetActive(false);
+                }
                 break;
             case 7:
                 //user 1
@@ -297,13 +424,33 @@ public class ShowStatistics : MonoBehaviour
                 k6.gameObject.SetActive(true);
                 d6.gameObject.SetActive(true);
                 //user7
-                u6.gameObject.SetActive(true);
-                k6.gameObject.SetActive(true);
-                d6.gameObject.SetActive(true);
+                u7.gameObject.SetActive(true);
+                k7.gameObject.SetActive(true);
+                d7.gameObject.SetActive(true);
                 //user8
                 u6.gameObject.SetActive(false);
                 k6.gameObject.SetActive(false);
                 d6.gameObject.SetActive(false);
+                //TEAMS
+                if ((int)PhotonNetwork.room.customProperties["GameType"] == 2)
+                {
+                    //teamRed 
+                    redTeam.gameObject.SetActive(true);
+                    redScore.gameObject.SetActive(true);
+                    //blue team
+                    blueScore.gameObject.SetActive(true);
+                    blueTeam.gameObject.SetActive(true);
+
+                }
+                else
+                {
+                    //teamRed 
+                    redTeam.gameObject.SetActive(false);
+                    redScore.gameObject.SetActive(false);
+                    //blue team
+                    blueScore.gameObject.SetActive(false);
+                    blueTeam.gameObject.SetActive(false);
+                }
                 break;
             case 8:
                 //user 1
@@ -331,13 +478,33 @@ public class ShowStatistics : MonoBehaviour
                 k6.gameObject.SetActive(true);
                 d6.gameObject.SetActive(true);
                 //user7
-                u6.gameObject.SetActive(true);
-                k6.gameObject.SetActive(true);
-                d6.gameObject.SetActive(true);
+                u7.gameObject.SetActive(true);
+                k7.gameObject.SetActive(true);
+                d7.gameObject.SetActive(true);
                 //user8
-                u6.gameObject.SetActive(true);
-                k6.gameObject.SetActive(true);
-                d6.gameObject.SetActive(true);
+                u8.gameObject.SetActive(true);
+                k8.gameObject.SetActive(true);
+                d8.gameObject.SetActive(true);
+                //TEAMS
+                if ((int)PhotonNetwork.room.customProperties["GameType"] == 2)
+                {
+                    //teamRed 
+                    redTeam.gameObject.SetActive(true);
+                    redScore.gameObject.SetActive(true);
+                    //blue team
+                    blueScore.gameObject.SetActive(true);
+                    blueTeam.gameObject.SetActive(true);
+
+                }
+                else
+                {
+                    //teamRed 
+                    redTeam.gameObject.SetActive(false);
+                    redScore.gameObject.SetActive(false);
+                    //blue team
+                    blueScore.gameObject.SetActive(false);
+                    blueTeam.gameObject.SetActive(false);
+                }
                 break;
         
         
@@ -362,6 +529,15 @@ public class ShowStatistics : MonoBehaviour
                 u1.GetComponentInChildren<Text>().text = playerlist[0].name;
                 k1.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[0].customProperties["Kills"].ToString();
                 d1.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[0].customProperties["Deaths"].ToString();
+                //TEAMS
+                if ((int)PhotonNetwork.room.customProperties["GameType"] == 2)
+                {
+                    
+                    redScore.GetComponentInChildren<Text>().text = PhotonNetwork.room.customProperties["Red"].ToString();
+                    blueScore.GetComponentInChildren<Text>().text = PhotonNetwork.room.customProperties["Blue"].ToString();
+                   
+
+                }
                 break;
             case 2:
                 u1.GetComponentInChildren<Text>().text = playerlist[0].name;
@@ -370,6 +546,15 @@ public class ShowStatistics : MonoBehaviour
                 u2.GetComponentInChildren<Text>().text = playerlist[1].name;
                 k2.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[1].customProperties["Kills"].ToString();
                 d2.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[1].customProperties["Deaths"].ToString();
+                //TEAMS
+                if ((int)PhotonNetwork.room.customProperties["GameType"] == 2)
+                {
+
+                    redScore.GetComponentInChildren<Text>().text = PhotonNetwork.room.customProperties["Red"].ToString();
+                    blueScore.GetComponentInChildren<Text>().text = PhotonNetwork.room.customProperties["Blue"].ToString();
+
+
+                }
                 break;
             case 3:
                 u1.GetComponentInChildren<Text>().text = playerlist[0].name;
@@ -381,6 +566,15 @@ public class ShowStatistics : MonoBehaviour
                 u3.GetComponentInChildren<Text>().text = playerlist[2].name;
                 k3.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[2].customProperties["Kills"].ToString();
                 d3.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[2].customProperties["Deaths"].ToString();
+                //TEAMS
+                if ((int)PhotonNetwork.room.customProperties["GameType"] == 2)
+                {
+
+                    redScore.GetComponentInChildren<Text>().text = PhotonNetwork.room.customProperties["Red"].ToString();
+                    blueScore.GetComponentInChildren<Text>().text = PhotonNetwork.room.customProperties["Blue"].ToString();
+
+
+                }
                 break;
             case 4:
                 u1.GetComponentInChildren<Text>().text = playerlist[0].name;
@@ -395,6 +589,15 @@ public class ShowStatistics : MonoBehaviour
                 u4.GetComponentInChildren<Text>().text = playerlist[3].name;
                 k4.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[3].customProperties["Kills"].ToString();
                 d4.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[3].customProperties["Deaths"].ToString();
+                //TEAMS
+                if ((int)PhotonNetwork.room.customProperties["GameType"] == 2)
+                {
+
+                    redScore.GetComponentInChildren<Text>().text = PhotonNetwork.room.customProperties["Red"].ToString();
+                    blueScore.GetComponentInChildren<Text>().text = PhotonNetwork.room.customProperties["Blue"].ToString();
+
+
+                }
                 break;
             case 5:
                 //1
@@ -417,6 +620,15 @@ public class ShowStatistics : MonoBehaviour
                 u5.GetComponentInChildren<Text>().text = playerlist[4].name;
                 k5.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[4].customProperties["Kills"].ToString();
                 d5.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[4].customProperties["Deaths"].ToString();
+                //TEAMS
+                if ((int)PhotonNetwork.room.customProperties["GameType"] == 2)
+                {
+
+                    redScore.GetComponentInChildren<Text>().text = PhotonNetwork.room.customProperties["Red"].ToString();
+                    blueScore.GetComponentInChildren<Text>().text = PhotonNetwork.room.customProperties["Blue"].ToString();
+
+
+                }
                 break;
             case 6:
                 //1
@@ -443,6 +655,15 @@ public class ShowStatistics : MonoBehaviour
                 u6.GetComponentInChildren<Text>().text = playerlist[5].name;
                 k6.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[5].customProperties["Kills"].ToString();
                 d6.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[5].customProperties["Deaths"].ToString();
+                //TEAMS
+                if ((int)PhotonNetwork.room.customProperties["GameType"] == 2)
+                {
+
+                    redScore.GetComponentInChildren<Text>().text = PhotonNetwork.room.customProperties["Red"].ToString();
+                    blueScore.GetComponentInChildren<Text>().text = PhotonNetwork.room.customProperties["Blue"].ToString();
+
+
+                }
                 break;
             case 7:
                 //1
@@ -473,6 +694,15 @@ public class ShowStatistics : MonoBehaviour
                 u6.GetComponentInChildren<Text>().text = playerlist[6].name;
                 k6.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[6].customProperties["Kills"].ToString();
                 d6.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[6].customProperties["Deaths"].ToString();
+                //TEAMS
+                if ((int)PhotonNetwork.room.customProperties["GameType"] == 2)
+                {
+
+                    redScore.GetComponentInChildren<Text>().text = PhotonNetwork.room.customProperties["Red"].ToString();
+                    blueScore.GetComponentInChildren<Text>().text = PhotonNetwork.room.customProperties["Blue"].ToString();
+
+
+                }
                 break;
             case 8:
                 //1
@@ -507,6 +737,15 @@ public class ShowStatistics : MonoBehaviour
                 u6.GetComponentInChildren<Text>().text = playerlist[7].name;
                 k6.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[7].customProperties["Kills"].ToString();
                 d6.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[7].customProperties["Deaths"].ToString();
+                //TEAMS
+                if ((int)PhotonNetwork.room.customProperties["GameType"] == 2)
+                {
+
+                    redScore.GetComponentInChildren<Text>().text = PhotonNetwork.room.customProperties["Red"].ToString();
+                    blueScore.GetComponentInChildren<Text>().text = PhotonNetwork.room.customProperties["Blue"].ToString();
+
+
+                }
                 break;
 
         }
@@ -517,7 +756,7 @@ public class ShowStatistics : MonoBehaviour
 
     public void FinalSet()
     {
-
+        
         GrabPlayerList();
         SetStats();
     

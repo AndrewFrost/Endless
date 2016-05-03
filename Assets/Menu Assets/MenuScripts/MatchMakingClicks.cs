@@ -70,12 +70,12 @@ public class MatchMakingClicks : MonoBehaviour
         if(scriptFinder.returnGameType() == "FFA")
         {
             DetermineGameType = 1;
-            Debug.Log("GameType is FFA" + DetermineGameType);
+            Debug.Log("GameType is FFA " + DetermineGameType);
         }
         else if (scriptFinder.returnGameType() == "Team Deathmatch")
         {
             DetermineGameType = 2;
-            Debug.Log("GameType is TD" + DetermineGameType);
+            Debug.Log("GameType is TD " + DetermineGameType);
         }
         else
         {
