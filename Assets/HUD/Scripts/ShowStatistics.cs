@@ -18,6 +18,8 @@ public class ShowStatistics : MonoBehaviour
     public Button u4;
     public Button u5;
     public Button u6;
+    public Button u7;
+    public Button u8;
 
     //kills
     public Button k1;
@@ -26,6 +28,8 @@ public class ShowStatistics : MonoBehaviour
     public Button k4;
     public Button k5;
     public Button k6;
+    public Button k7;
+    public Button k8;
 
     //deaths
     public Button d1;
@@ -34,6 +38,8 @@ public class ShowStatistics : MonoBehaviour
     public Button d4;
     public Button d5;
     public Button d6;
+    public Button d7;
+    public Button d8;
 
 
 
@@ -86,6 +92,14 @@ public class ShowStatistics : MonoBehaviour
                 u6.gameObject.SetActive(false);
                 k6.gameObject.SetActive(false);
                 d6.gameObject.SetActive(false);
+                //user7
+                u6.gameObject.SetActive(false);
+                k6.gameObject.SetActive(false);
+                d6.gameObject.SetActive(false);
+                //user8
+                u6.gameObject.SetActive(false);
+                k6.gameObject.SetActive(false);
+                d6.gameObject.SetActive(false);
                 break;
             case 2:
                 //user 1
@@ -109,6 +123,14 @@ public class ShowStatistics : MonoBehaviour
                 k5.gameObject.SetActive(false);
                 d5.gameObject.SetActive(false);
                 //user6
+                u6.gameObject.SetActive(false);
+                k6.gameObject.SetActive(false);
+                d6.gameObject.SetActive(false);
+                //user7
+                u6.gameObject.SetActive(false);
+                k6.gameObject.SetActive(false);
+                d6.gameObject.SetActive(false);
+                //user8
                 u6.gameObject.SetActive(false);
                 k6.gameObject.SetActive(false);
                 d6.gameObject.SetActive(false);
@@ -138,6 +160,14 @@ public class ShowStatistics : MonoBehaviour
                 u6.gameObject.SetActive(false);
                 k6.gameObject.SetActive(false);
                 d6.gameObject.SetActive(false);
+                //user7
+                u6.gameObject.SetActive(false);
+                k6.gameObject.SetActive(false);
+                d6.gameObject.SetActive(false);
+                //user8
+                u6.gameObject.SetActive(false);
+                k6.gameObject.SetActive(false);
+                d6.gameObject.SetActive(false);
                 break;
             case 4:
                 //user 1
@@ -161,6 +191,14 @@ public class ShowStatistics : MonoBehaviour
                 k5.gameObject.SetActive(false);
                 d5.gameObject.SetActive(false);
                 //user6
+                u6.gameObject.SetActive(false);
+                k6.gameObject.SetActive(false);
+                d6.gameObject.SetActive(false);
+                //user7
+                u6.gameObject.SetActive(false);
+                k6.gameObject.SetActive(false);
+                d6.gameObject.SetActive(false);
+                //user8
                 u6.gameObject.SetActive(false);
                 k6.gameObject.SetActive(false);
                 d6.gameObject.SetActive(false);
@@ -190,6 +228,14 @@ public class ShowStatistics : MonoBehaviour
                 u6.gameObject.SetActive(false);
                 k6.gameObject.SetActive(false);
                 d6.gameObject.SetActive(false);
+                //user7
+                u6.gameObject.SetActive(false);
+                k6.gameObject.SetActive(false);
+                d6.gameObject.SetActive(false);
+                //user8
+                u6.gameObject.SetActive(false);
+                k6.gameObject.SetActive(false);
+                d6.gameObject.SetActive(false);
                 break;
             case 6:
                 //user 1
@@ -213,6 +259,82 @@ public class ShowStatistics : MonoBehaviour
                 k5.gameObject.SetActive(true);
                 d5.gameObject.SetActive(true);
                 //user6
+                u6.gameObject.SetActive(true);
+                k6.gameObject.SetActive(true);
+                d6.gameObject.SetActive(true);
+                //user7
+                u6.gameObject.SetActive(false);
+                k6.gameObject.SetActive(false);
+                d6.gameObject.SetActive(false);
+                //user8
+                u6.gameObject.SetActive(false);
+                k6.gameObject.SetActive(false);
+                d6.gameObject.SetActive(false);
+                break;
+            case 7:
+                //user 1
+                u1.gameObject.SetActive(true);
+                k1.gameObject.SetActive(true);
+                d1.gameObject.SetActive(true);
+                //user 2
+                u2.gameObject.SetActive(true);
+                k2.gameObject.SetActive(true);
+                d2.gameObject.SetActive(true);
+                //user3
+                u3.gameObject.SetActive(true);
+                k3.gameObject.SetActive(true);
+                d3.gameObject.SetActive(true);
+                //user4
+                u4.gameObject.SetActive(true);
+                k4.gameObject.SetActive(true);
+                d4.gameObject.SetActive(true);
+                //user5
+                u5.gameObject.SetActive(true);
+                k5.gameObject.SetActive(true);
+                d5.gameObject.SetActive(true);
+                //user6
+                u6.gameObject.SetActive(true);
+                k6.gameObject.SetActive(true);
+                d6.gameObject.SetActive(true);
+                //user7
+                u6.gameObject.SetActive(true);
+                k6.gameObject.SetActive(true);
+                d6.gameObject.SetActive(true);
+                //user8
+                u6.gameObject.SetActive(false);
+                k6.gameObject.SetActive(false);
+                d6.gameObject.SetActive(false);
+                break;
+            case 8:
+                //user 1
+                u1.gameObject.SetActive(true);
+                k1.gameObject.SetActive(true);
+                d1.gameObject.SetActive(true);
+                //user 2
+                u2.gameObject.SetActive(true);
+                k2.gameObject.SetActive(true);
+                d2.gameObject.SetActive(true);
+                //user3
+                u3.gameObject.SetActive(true);
+                k3.gameObject.SetActive(true);
+                d3.gameObject.SetActive(true);
+                //user4
+                u4.gameObject.SetActive(true);
+                k4.gameObject.SetActive(true);
+                d4.gameObject.SetActive(true);
+                //user5
+                u5.gameObject.SetActive(true);
+                k5.gameObject.SetActive(true);
+                d5.gameObject.SetActive(true);
+                //user6
+                u6.gameObject.SetActive(true);
+                k6.gameObject.SetActive(true);
+                d6.gameObject.SetActive(true);
+                //user7
+                u6.gameObject.SetActive(true);
+                k6.gameObject.SetActive(true);
+                d6.gameObject.SetActive(true);
+                //user8
                 u6.gameObject.SetActive(true);
                 k6.gameObject.SetActive(true);
                 d6.gameObject.SetActive(true);
@@ -321,6 +443,70 @@ public class ShowStatistics : MonoBehaviour
                 u6.GetComponentInChildren<Text>().text = playerlist[5].name;
                 k6.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[5].customProperties["Kills"].ToString();
                 d6.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[5].customProperties["Deaths"].ToString();
+                break;
+            case 7:
+                //1
+                u1.GetComponentInChildren<Text>().text = playerlist[0].name;
+                k1.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[0].customProperties["Kills"].ToString();
+                d1.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[0].customProperties["Deaths"].ToString();
+                //2
+                u2.GetComponentInChildren<Text>().text = playerlist[1].name;
+                k2.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[1].customProperties["Kills"].ToString();
+                d2.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[1].customProperties["Deaths"].ToString();
+                //3
+                u3.GetComponentInChildren<Text>().text = playerlist[2].name;
+                k3.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[2].customProperties["Kills"].ToString();
+                d3.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[2].customProperties["Deaths"].ToString();
+                //4
+                u4.GetComponentInChildren<Text>().text = playerlist[3].name;
+                k4.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[3].customProperties["Kills"].ToString();
+                d4.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[3].customProperties["Deaths"].ToString();
+                //5
+                u5.GetComponentInChildren<Text>().text = playerlist[4].name;
+                k5.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[4].customProperties["Kills"].ToString();
+                d5.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[4].customProperties["Deaths"].ToString();
+                //6
+                u6.GetComponentInChildren<Text>().text = playerlist[5].name;
+                k6.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[5].customProperties["Kills"].ToString();
+                d6.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[5].customProperties["Deaths"].ToString();
+                //7
+                u6.GetComponentInChildren<Text>().text = playerlist[6].name;
+                k6.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[6].customProperties["Kills"].ToString();
+                d6.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[6].customProperties["Deaths"].ToString();
+                break;
+            case 8:
+                //1
+                u1.GetComponentInChildren<Text>().text = playerlist[0].name;
+                k1.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[0].customProperties["Kills"].ToString();
+                d1.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[0].customProperties["Deaths"].ToString();
+                //2
+                u2.GetComponentInChildren<Text>().text = playerlist[1].name;
+                k2.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[1].customProperties["Kills"].ToString();
+                d2.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[1].customProperties["Deaths"].ToString();
+                //3
+                u3.GetComponentInChildren<Text>().text = playerlist[2].name;
+                k3.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[2].customProperties["Kills"].ToString();
+                d3.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[2].customProperties["Deaths"].ToString();
+                //4
+                u4.GetComponentInChildren<Text>().text = playerlist[3].name;
+                k4.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[3].customProperties["Kills"].ToString();
+                d4.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[3].customProperties["Deaths"].ToString();
+                //5
+                u5.GetComponentInChildren<Text>().text = playerlist[4].name;
+                k5.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[4].customProperties["Kills"].ToString();
+                d5.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[4].customProperties["Deaths"].ToString();
+                //6
+                u6.GetComponentInChildren<Text>().text = playerlist[5].name;
+                k6.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[5].customProperties["Kills"].ToString();
+                d6.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[5].customProperties["Deaths"].ToString();
+                //7
+                u6.GetComponentInChildren<Text>().text = playerlist[6].name;
+                k6.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[6].customProperties["Kills"].ToString();
+                d6.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[6].customProperties["Deaths"].ToString();
+                //8
+                u6.GetComponentInChildren<Text>().text = playerlist[7].name;
+                k6.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[7].customProperties["Kills"].ToString();
+                d6.GetComponentInChildren<Text>().text = PhotonNetwork.playerList[7].customProperties["Deaths"].ToString();
                 break;
 
         }

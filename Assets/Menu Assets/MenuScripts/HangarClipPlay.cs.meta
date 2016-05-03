@@ -1,10 +1,15 @@
 fileFormatVersion: 2
 guid: 9987dfda15dae284dbb857d5365406f1
-timeCreated: 1461952994
+timeCreated: 1462220811
 licenseType: Free
 MonoImporter:
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - MechaMovie: {fileID: 15200000, guid: 93d7a8ff633915447a26f7faf7bc9796, type: 3}
+  - JupiterMovie: {fileID: 15200000, guid: b3ecf20f4df09c347a89e26e489c8a36, type: 3}
+  - SoulMovie: {fileID: 15200000, guid: a9db3268a98c35347b26344163db8147, type: 3}
+  - LockOnMovie: {fileID: 15200000, guid: 88df02cdc8f562b4abce5aa6c12e56ff, type: 3}
+  - ArbiterMovie: {fileID: 15200000, guid: 0b62014dfb399e44088a5685db5ceef5, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

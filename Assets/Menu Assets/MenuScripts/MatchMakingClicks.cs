@@ -19,7 +19,7 @@ public class MatchMakingClicks : MonoBehaviour
     public Button thebutton;
     public InputField RoomInputField;
     private GameObject GameMenuManager;
-    //private GameManager scriptFinder;
+    private GameManager scriptFinder;
     private string Room;
    // private RoomInfo[] roomsList;
     
@@ -31,6 +31,13 @@ public class MatchMakingClicks : MonoBehaviour
     public Button roomSelectionButton;
     public bool Selected;
     public int once;
+    private int DetermineGameType;
+
+    private GameObject Canvas;
+    private MenuManager MMscript;
+
+    public GameObject FFAmenu;
+    public GameObject TDmenu;
 
 
 
@@ -43,12 +50,14 @@ public class MatchMakingClicks : MonoBehaviour
         Selected = false;
         Room = "";
         //gamemanager
-        //GameMenuManager = GameObject.Find("GameMenuManager");
-        //scriptFinder = GameMenuManager.GetComponent<GameManager>();
-       // GameMenuManager = GameObject.Find("GameMenuManager");
-       // scriptFinder = GameMenuManager.GetComponent<GameManager>();
+       GameMenuManager = GameObject.Find("GameMenuManager");
+       scriptFinder = GameMenuManager.GetComponent<GameManager>();
 
        InvokeRepeating("BlinkingRooms", 2, 0.75f);
+
+        //canvas grab
+       Canvas = GameObject.Find("Canvas");
+       MMscript = Canvas.GetComponent<MenuManager>();
 
 	}	
 	// Update is called once per frame
@@ -56,19 +65,49 @@ public class MatchMakingClicks : MonoBehaviour
     {
 
 	}
+    public void getGameType()
+    {
+        if(scriptFinder.returnGameType() == "FFA")
+        {
+            DetermineGameType = 1;
+            Debug.Log("GameType is FFA" + DetermineGameType);
+        }
+        else if (scriptFinder.returnGameType() == "Team Deathmatch")
+        {
+            DetermineGameType = 2;
+            Debug.Log("GameType is TD" + DetermineGameType);
+        }
+        else
+        {
+            Debug.Log(" -- Major Error Within Setting the Game Type -- ");
+        }
+
+
+    }
+    public int returnGTYPE()
+    {
+        return DetermineGameType;
+    }
 
     ///joins a room with the name, or there is no room is creates then joins it
     public void CreateButtonClick()
     {
         if (Room != null && Room != "")
         {
-            
+            RoomOptions newRoomOptions = new RoomOptions();
+            newRoomOptions.isVisible = true;
+            newRoomOptions.maxPlayers = 8;
+            newRoomOptions.isOpen = true;
+            newRoomOptions.customRoomProperties = new ExitGames.Client.Photon.Hashtable();
+            newRoomOptions.customRoomProperties.Add("GameType", DetermineGameType);
+            newRoomOptions.customRoomPropertiesForLobby = new string [] {"GameType"};
 
-            RoomOptions roomO = new RoomOptions() { isVisible = true, maxPlayers = 6 };
-            if( PhotonNetwork.JoinOrCreateRoom(Room, roomO, TypedLobby.Default) )
+            //RoomOptions roomO = new RoomOptions() { isVisible = true, maxPlayers = 6 };
+            if( PhotonNetwork.JoinOrCreateRoom(Room, newRoomOptions, TypedLobby.Default) )
             {
                
                 Debug.Log("Room Created with Room " + Room);
+                //Debug.Log("Room has a game type of " + PhotonNetwork.room.customProperties["GameType"].ToString());
                
             }
         }
@@ -76,12 +115,20 @@ public class MatchMakingClicks : MonoBehaviour
             { ///if you click create it creates a room with player name
 
                 Room = "RandomRoomChoice";
+                RoomOptions newRoomOptions = new RoomOptions();
+                newRoomOptions.isVisible = true;
+                newRoomOptions.maxPlayers = 8;
+                newRoomOptions.isOpen = true;
+                newRoomOptions.customRoomProperties = new ExitGames.Client.Photon.Hashtable();
+                newRoomOptions.customRoomProperties.Add("GameType", DetermineGameType);
+                newRoomOptions.customRoomPropertiesForLobby = new string[] { "GameType" };
                 
                 RoomOptions roomO = new RoomOptions() { isVisible = true, maxPlayers = 6 };
-                if (PhotonNetwork.JoinOrCreateRoom(Room, roomO, TypedLobby.Default))
+                if (PhotonNetwork.JoinOrCreateRoom(Room, newRoomOptions, TypedLobby.Default))
                 {
 
                     Debug.Log("Room Created with Room " + Room);
+                    //Debug.Log("Room has a game type of " + PhotonNetwork.room.customProperties["GameType"].ToString());
 
                 }
 
@@ -139,7 +186,7 @@ public class MatchMakingClicks : MonoBehaviour
     }
     public void BlinkingRooms()
     {
-        //Debug.Log(" B Once is " + once);
+        
 
         if (once > 3)
         {
@@ -182,12 +229,26 @@ public class MatchMakingClicks : MonoBehaviour
 
             once++;
 
-            //Debug.Log(" A Once is " + once);
+          
 
 
         }
 
     }
+
+    public void DictateRoom()
+    {
+        if (DetermineGameType == 2)
+        {
+            MMscript.ShowMenu(TDmenu.GetComponent<Menu>());
+        }
+        else if(DetermineGameType == 1)
+        {
+            MMscript.ShowMenu(FFAmenu.GetComponent<Menu>());
+        }
+
+    }
+ 
 
 
 

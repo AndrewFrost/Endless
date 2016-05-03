@@ -31,9 +31,14 @@ public class LoginClick : MonoBehaviour {
         PhotonNetwork.player.SetCustomProperties(new ExitGames.Client.Photon.Hashtable()
         {
             
-            {"Ready", false}
+            {"Ready", false},
+            {"Red", false},
+            {"Blue", false}
         
         });
+
+       
+      
 
 
     }

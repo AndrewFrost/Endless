@@ -35,7 +35,6 @@ public class ModeClicked : MonoBehaviour
         }
         else
         {
-            //Debug.Log("Team Deathmatch Clicked");
             script.setGameType("Team Deathmatch");
 
         }

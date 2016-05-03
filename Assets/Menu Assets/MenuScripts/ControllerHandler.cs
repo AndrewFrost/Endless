@@ -482,7 +482,7 @@ public class ControllerHandler : MonoBehaviour
             {
                 matchmenu = false;
             }
-            else if(stringzz != "RoomMenu")
+            else if(stringzz != "RoomMenuTD" || stringzz != "RoomMenuFFA")
             {
                 roommenu = false;
             }
@@ -572,7 +572,7 @@ public class ControllerHandler : MonoBehaviour
 
 
             }
-            else if(stringzz == "RoomMenu")
+            else if(stringzz == "RoomMenuFFA" || stringzz == "RoomMenuTD")
             {
                 roommenu = true;
                 matchmenu = false;

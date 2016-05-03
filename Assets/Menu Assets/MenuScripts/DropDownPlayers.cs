@@ -31,14 +31,44 @@ public class DropDownPlayers : MonoBehaviour, IPointerEnterHandler, IPointerExit
     private GameObject GameMenuManager;
     private GameManager scriptFinder;
 
+    private bool red;
+    private bool blue;
+    private bool ffa;
 
+    private GameObject controller;
+    private ControllerHandler CH;
     
 
     // Use this for initialization
     void Start()
     {
+        red = false;
+        blue = false;
+        ffa = false;
 
-        container = transform.FindChild("Container").GetComponent<RectTransform>();
+        if(gameObject.name == "DropDownBlue")
+        {
+            container = transform.FindChild("ContainerBlue").GetComponent<RectTransform>();
+            blue = true;
+        }
+        else if(gameObject.name == "DropDownPlayersFFA")
+        {
+            container = transform.FindChild("Container").GetComponent<RectTransform>();
+            ffa = true;
+        }
+        else if(gameObject.name == "DropDownRed")
+        {
+            container = transform.FindChild("ContainerRed").GetComponent<RectTransform>();
+            red = true;
+        }
+
+
+
+        controller = GameObject.Find("ControllerHandler");
+        CH = controller.GetComponent<ControllerHandler>();
+
+
+        //container = transform.FindChild("Container").GetComponent<RectTransform>();
         isOpen = true;
         this.children = new System.Collections.Generic.List<DropDownPlayerChild>();
 
@@ -90,23 +120,87 @@ public class DropDownPlayers : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
         //Debug.Log("Player List count is " + playerlist.Length);
 
-
-        if (playerlist.Length > 0)
+        if (CH.roommenu == true)
         {
-            for (int i = 0; i < playerlist.Length; i++)
+
+            if (ffa == true)
             {
-                if(playerlist[i].name != "")
+                if (playerlist.Length > 0)
                 {
-                    AddPlayer(playerlist[i].name);
-                    //Debug.Log("Children Created " + playerlist[i].name);
+                    for (int i = 0; i < playerlist.Length; i++)
+                    {
+                        if (playerlist[i].name != "")
+                        {
+                            AddPlayer(playerlist[i].name);
+                            //Debug.Log("Children Created " + playerlist[i].name);
+
+                        }
+
+                    }
 
                 }
-                
+            }
+            else if (blue == true)
+            {
+
+
+                if (playerlist.Length > 0)
+                {
+                    for (int i = 0; i < playerlist.Length; i++)
+                    {
+
+                        if ((bool)playerlist[i].customProperties["Blue"] == true)
+                        {
+                            if (playerlist[i].name != "")
+                            {
+                                AddPlayer(playerlist[i].name);
+
+
+                            }
+                        }
+
+
+                    }
+
+                }
+
+
+
+
+
+
+            }
+            else if (red == true)
+            {
+
+                if (playerlist.Length > 0)
+                {
+                    for (int i = 0; i < playerlist.Length; i++)
+                    {
+
+                        if ((bool)playerlist[i].customProperties["Red"] == true)
+                        {
+                            if (playerlist[i].name != "")
+                            {
+                                AddPlayer(playerlist[i].name);
+
+
+                            }
+                        }
+
+
+                    }
+
+                }
+
+
+
+
+
             }
 
+
         }
-
-
 
 
     }
@@ -251,29 +345,6 @@ public class DropDownPlayers : MonoBehaviour, IPointerEnterHandler, IPointerExit
     }
 
 
-
-
-
-
-
-    //OnReceivedRoomListUpdate();
-    //OnJoinedRoom();
-
-    //private PhotonPlayer[] playerlist;
-    // roomsList = PhotonNetwork.GetRoomList();
-    // Debug.Log("Size is " + roomsList.Length);
-    // if(roomsList.Length > 0)
-    // {
-    // for (int i = 0; i < roomsList.Length; i++)
-    // {
-    //  Debug.Log("Room Information for Room# " + (i+1) );
-    //  Debug.Log("Roomlist " + roomsList[i].name);
-    // Debug.Log("Max Players " + roomsList[i].maxPlayers);
-    // }
-
-    //  }
-        
-
   
 
 }
@@ -311,6 +382,8 @@ public class DropDownPlayerChild
     //private GameObject LobbyBuddy;
     //private PreGameLobbyScript ScriptBuddy;
     private PhotonPlayer[] playerlist;
+    private GameObject GameMenuManager;
+    private GameManager scriptFinder;
 
    
     
@@ -319,6 +392,9 @@ public class DropDownPlayerChild
     public DropDownPlayerChild(DropDownPlayers parent, string nameinUnity, string playerName)
     {
         
+        //gamemanager
+        GameMenuManager = GameObject.Find("GameMenuManager");
+        scriptFinder = GameMenuManager.GetComponent<GameManager>();
 
         this.player = playerName;
 
@@ -333,8 +409,40 @@ public class DropDownPlayerChild
 
         childEvents = button.onClick;
 
-        playerButton = GameObject.Find("DropDownPlayers");
+        //Debug.Log(childobj.transform.parent.name);
 
+     //   if (scriptFinder.returnGameType() == "FFA")
+     //   {
+           // playerButton = GameObject.Find("DropDownPlayersFFA");
+      //  }
+        //  else if(scriptFinder.team == Health_Statistics.Team.Blue)
+          //  {
+             ///   playerButton = GameObject.Find("DropDownBlue");
+//
+          //  }
+          //  else if(scriptFinder.team == Health_Statistics.Team.Red)
+           // {
+               // playerButton = GameObject.Find("DropDownRed");
+           // }
+
+        if(childobj.transform.parent.name == "Container")
+        {
+            playerButton = GameObject.Find("DropDownPlayersFFA");
+
+        }
+        else if (childobj.transform.parent.name == "ContainerRed")
+        {
+            playerButton = GameObject.Find("DropDownRed");
+        }
+        else if (childobj.transform.parent.name == "ContainerBlue")
+        {
+            playerButton = GameObject.Find("DropDownBlue");
+
+        }
+        
+    
+            
+        
 
 
        
@@ -364,37 +472,40 @@ public class DropDownPlayerChild
         if (childobj == null)
             return false;
 
-        float efloat = playerButton.GetComponent<RectTransform>().rect.height;
-        ///set layout element minhieght
-        element.minHeight = efloat;
+        if (playerButton != null)
+        {
+            float efloat = playerButton.GetComponent<RectTransform>().rect.height;
 
-        ///set image sprite and type
-        image.sprite = parent.image.sprite;
-        image.type = parent.image.type;
-        
-        ///set button noraml, highlighted pressed colors
-        
-     
-        //get vector of rotation and placement
-        Vector3 yahs = playerButton.transform.rotation.eulerAngles;
-        float z = playerButton.transform.position.z;
-        float x = playerButton.transform.position.x;
-        float y = playerButton.transform.position.y;
+            ///set layout element minhieght
+            element.minHeight = efloat;
 
-      
-        
+            ///set image sprite and type
+            image.sprite = parent.image.sprite;
+            image.type = parent.image.type;
+
+            ///set button noraml, highlighted pressed colors
 
 
-        //Debug.Log("player button z " + playerButton.transform.position.z);
-        //Debug.Log("player button x " + playerButton.transform.position.x);
-        //Debug.Log("player button y " + playerButton.transform.position.y);
+            //get vector of rotation and placement
+            Vector3 yahs = playerButton.transform.rotation.eulerAngles;
+            float z = playerButton.transform.position.z;
+            float x = playerButton.transform.position.x;
+            float y = playerButton.transform.position.y;
 
-        //set them to the new childobj
-        childobj.transform.position = new Vector3(x, y, z );
-        childobj.transform.Rotate(yahs);
 
-        //childobj.transform.Rotate(new Vector3(0.0f, 1.5f, 0.0f));
 
+
+
+            //Debug.Log("player button z " + playerButton.transform.position.z);
+            //Debug.Log("player button x " + playerButton.transform.position.x);
+            //Debug.Log("player button y " + playerButton.transform.position.y);
+
+            //set them to the new childobj
+            childobj.transform.position = new Vector3(x, y, z);
+            childobj.transform.Rotate(yahs);
+
+            //childobj.transform.Rotate(new Vector3(0.0f, 1.5f, 0.0f));
+        }
 
         playerlist = PhotonNetwork.playerList;
 

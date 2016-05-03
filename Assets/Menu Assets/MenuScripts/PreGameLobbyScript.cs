@@ -30,13 +30,15 @@ public class PreGameLobbyScript : MonoBehaviour
 
     public GameObject ContObject;
     public ControllerHandler script;
-    
+
+ 
 
     
 
     //sets up the lobby for the player
     public void OnLoad()
     {
+        
 		PhotonNetwork.automaticallySyncScene = true;
 
         this.finalLauncher = 0;
@@ -48,6 +50,7 @@ public class PreGameLobbyScript : MonoBehaviour
         //gamemanager
         GameMenuManager = GameObject.Find("GameMenuManager");
         scriptFinder = GameMenuManager.GetComponent<GameManager>();
+
 
         //matchmaking
         MatchActionButton = GameObject.Find("ButtonActionObject");
@@ -267,7 +270,7 @@ public class PreGameLobbyScript : MonoBehaviour
             scriptFinder.setUsername(name + rndvlue.ToString());
             Debug.Log("New Name is " + (name + rndvlue.ToString()));
             PhotonNetwork.player.name = scriptFinder.returnUserName();
-            Debug.Log("Changed the Name");
+            Debug.Log("--Changed the Name due to Username Clashes--");
         }
 
   
@@ -308,7 +311,7 @@ public class PreGameLobbyScript : MonoBehaviour
     {
 
         playerlist = PhotonNetwork.playerList;
-        Debug.Log("FinalLauncher is set to " + finalLauncher);
+        //Debug.Log("FinalLauncher is set to " + finalLauncher);
 
         if (playerlist.Length > 0)
         {
@@ -332,14 +335,15 @@ public class PreGameLobbyScript : MonoBehaviour
 			PhotonNetwork.room.SetCustomProperties(Scene_Manager.team_Scores);
             PhotonNetwork.LoadLevel("AsteroidField");
             Object.FindObjectOfType<Scene_Manager>().delay_Launch_Level_Public();
+            PhotonNetwork.room.open = false;
+            Debug.Log("---Launching Level---");
 
-            Debug.Log("FUCKING LAUNCH IT BEBEB");
 
         }
         else
         {
             finalLauncher = 0;
-            Debug.Log("Not Launching");
+            Debug.Log("---Error Launching---");
         }
 
 
@@ -363,6 +367,42 @@ public class PreGameLobbyScript : MonoBehaviour
 
       
 
+    }
+
+
+    public void SetBlueTeam()
+    {
+        scriptFinder.team = Health_Statistics.Team.Blue;
+        PhotonNetwork.player.SetCustomProperties(new ExitGames.Client.Photon.Hashtable()
+        {
+            
+            {"Blue", true},
+            {"Red", false}
+        
+        });
+    }
+    public void SetRedTeam()
+    {
+
+        scriptFinder.team = Health_Statistics.Team.Red;
+        PhotonNetwork.player.SetCustomProperties(new ExitGames.Client.Photon.Hashtable()
+        {
+            
+            {"Red", true},
+            {"Blue", false}
+        
+        });
+    }
+    public void ResetTeam()
+    {
+        scriptFinder.team = Health_Statistics.Team.None;
+        PhotonNetwork.player.SetCustomProperties(new ExitGames.Client.Photon.Hashtable()
+        {
+            
+            {"Red", false},
+            {"Blue", false}
+        
+        });
     }
 
     

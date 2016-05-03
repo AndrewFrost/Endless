@@ -26,7 +26,12 @@ public class DropDownRoom : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     public string font = "Arial";
     public DropdownChild room;
     private RoomInfo[] roomsList;
+    //GM
+    private GameObject BO;
+    private MatchMakingClicks BOscript;
 
+    private GameObject controller;
+    private ControllerHandler CH;
     
     
     
@@ -38,6 +43,11 @@ public class DropDownRoom : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         container = transform.FindChild("Container").GetComponent<RectTransform>();
         isOpen = true;
         this.children = new System.Collections.Generic.List<DropdownChild>();
+
+        BO = GameObject.Find("ButtonActionObject");
+        BOscript = BO.GetComponent<MatchMakingClicks>();
+
+      
 
         InvokeRepeating("CheckThemRooms", 2, 2.0f);
             
@@ -95,11 +105,19 @@ public class DropDownRoom : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 
             if (roomsList.Length > 0)
             {
+
                 for (int i = 0; i < roomsList.Length; i++)
                 {
                     if (roomsList[i].playerCount > 0)
                     {
-                        AddRoom(roomsList[i].name);
+                        if (roomsList[i].customProperties["GameType"].ToString() == BOscript.returnGTYPE().ToString())
+                        {
+                            if (roomsList[i].open == true)
+                            {
+                                AddRoom(roomsList[i].name);
+                            }
+                            
+                        }
                     }
                   
                  

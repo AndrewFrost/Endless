@@ -19,6 +19,9 @@ public class ShipRotation : MonoBehaviour {
     public Text secondWeapon;
     public Text roomshipN;
     public Image roomShipImage;
+    //for ffa
+    public Text FFAroomshipN;
+    public Image FFAroomShipImage;
     
     
     private struct shipvalues
@@ -168,10 +171,12 @@ public class ShipRotation : MonoBehaviour {
         {
             shipimage.GetComponentInChildren<Image>().sprite = spriteRotation[count];
             roomShipImage.GetComponentInChildren<Image>().sprite = spriteRotation[count];
+            FFAroomShipImage.GetComponentInChildren<Image>().sprite = spriteRotation[count];
             if (shipInfo[count].rotationNumber == count)
             {
                 shipN.GetComponentInChildren<Text>().text = "Ship Name: " + shipInfo[count].shipname;
                 roomshipN.GetComponentInChildren<Text>().text = "Ship Name: " + shipInfo[count].shipname;
+                FFAroomshipN.GetComponentInChildren<Text>().text = "Ship Name: " + shipInfo[count].shipname;
                 CurrentShip = shipInfo[count].shipname;
                 CurrentPath = shipInfo[count].path;
                 hullV.GetComponentInChildren<Text>().text = "Hull value: " + shipInfo[count].hullvalue;
@@ -228,10 +233,12 @@ public class ShipRotation : MonoBehaviour {
         {
             shipimage.GetComponentInChildren<Image>().sprite = spriteRotation[count];
             roomShipImage.GetComponentInChildren<Image>().sprite = spriteRotation[count];
+            FFAroomShipImage.GetComponentInChildren<Image>().sprite = spriteRotation[count];
             if (shipInfo[count].rotationNumber == count)
             {
                 shipN.GetComponentInChildren<Text>().text = "Ship Name: " + shipInfo[count].shipname;
                 roomshipN.GetComponentInChildren<Text>().text = "Ship Name: " + shipInfo[count].shipname;
+                FFAroomshipN.GetComponentInChildren<Text>().text = "Ship Name: " + shipInfo[count].shipname;
                 hullV.GetComponentInChildren<Text>().text = "Hull value: " + shipInfo[count].hullvalue;
                 CurrentShip = shipInfo[count].shipname;
                 CurrentPath = shipInfo[count].path;
