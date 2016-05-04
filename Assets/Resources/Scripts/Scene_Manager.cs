@@ -16,6 +16,7 @@ public class Scene_Manager : MonoBehaviour
 		{
 			MenuManager.menu_Manager.gameObject.SetActive(true);
 			MenuManager.menu_Manager.ShowMenu(GameObject.Find("MainMenu").GetComponent<Menu>());
+			Start_Menu_Camera.start_Menu_Camera.gameObject.SetActive(true);
 			Scene_Manager.player_Loaded["Loaded"] = false;
 			PhotonNetwork.player.SetCustomProperties(Scene_Manager.player_Loaded);
 			Ship_Controls.active_Ships_List.Clear();
@@ -23,6 +24,7 @@ public class Scene_Manager : MonoBehaviour
 		else
 		{
 			MenuManager.menu_Manager.gameObject.SetActive(false);
+			Start_Menu_Camera.start_Menu_Camera.gameObject.SetActive(false);
 			Scene_Manager.player_Loaded["Loaded"] = true;
 			PhotonNetwork.player.SetCustomProperties(Scene_Manager.player_Loaded);
 		}
