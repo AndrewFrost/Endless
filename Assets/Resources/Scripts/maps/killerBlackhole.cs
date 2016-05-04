@@ -8,9 +8,7 @@ public class killerBlackhole : MonoBehaviour {
         other.gameObject.GetComponentInParent<Rigidbody2D>().drag = 0.5f;
         Debug.Log(other.gameObject.transform.parent);
         StartCoroutine(LerpFunction(.3f, other));
-
-        other.gameObject.GetComponentInParent<Health_Statistics>().hull_Integrity = -1f;
-        //Destroy(other.gameObject.transform.parent, 2);
+        other.gameObject.GetComponentInParent<Rigidbody2D>().isKinematic = true;
     }
 
     IEnumerator LerpFunction(float time, Collider2D other)
@@ -26,6 +24,8 @@ public class killerBlackhole : MonoBehaviour {
             other.gameObject.transform.parent.transform.localScale = Vector3.Lerp(targetScale, originalScale, time / originalTime);
             yield return null;
         }
+
+        other.gameObject.GetComponentInParent<Health_Statistics>().handle_Death();
 
     }
 }
