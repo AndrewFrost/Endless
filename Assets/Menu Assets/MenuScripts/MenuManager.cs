@@ -4,12 +4,24 @@ using UnityEngine.UI;
 
 public class MenuManager : MonoBehaviour 
 {
-
+	public static MenuManager menu_Manager = null;
      
 
     public Menu CurrentMenu;
     public string currentMenuname;
 
+	void Awake()
+	{
+		if(MenuManager.menu_Manager == null)
+		{
+			Object.DontDestroyOnLoad(this.gameObject);
+			MenuManager.menu_Manager = this;
+		}
+		else if(MenuManager.menu_Manager != this)
+		{
+			Object.DestroyImmediate(this.gameObject);
+		}
+	}
     
     /// shows the current menu uses ShowMenu
     public void Start()

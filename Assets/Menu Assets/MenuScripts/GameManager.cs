@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour 
 {
+	public static GameObject game_Manager = null;
     
     /// <summary>
     /// Main Game Information Object. Collects User Inforamtion Data
@@ -122,6 +123,19 @@ public class GameManager : MonoBehaviour
 
     //for savings the mapping from control window to control window
     public TheMappingsSaved iverson;
+
+	void Awake()
+	{
+		if(GameManager.game_Manager == null)
+		{
+			Object.DontDestroyOnLoad(this.gameObject);
+			GameManager.game_Manager= this.gameObject;
+		}
+		else if(GameManager.game_Manager != this.gameObject)
+		{
+			Object.DestroyImmediate(this.gameObject);
+		}
+	}
 
 	// Use this for initialization
 	void Start () 
