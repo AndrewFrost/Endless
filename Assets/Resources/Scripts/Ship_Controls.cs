@@ -265,21 +265,27 @@ public class Ship_Controls : MonoBehaviour
 		}
 
 		SpriteRenderer sprite_Renderer = this.gameObject.GetComponentInChildren<SpriteRenderer>();
-		if(this.health_Statistics.team == Health_Statistics.Team.Blue)
+        Transform body = transform.FindChild("Body");
+
+        if (this.health_Statistics.team == Health_Statistics.Team.Blue)
 		{
 			switch(this.health_Statistics.derived_From_Prefab)
 			{
 				case "Arbiter":
 					sprite_Renderer.sprite = Resources.Load<Sprite>("Sprites/Ship/Barbiter");
-					break;
+                    body.gameObject.transform.localScale = new Vector3(.3f, .3f, 1.0f);
+                    break;
 
 				case "Clank R7":
 					sprite_Renderer.sprite = Resources.Load<Sprite>("Sprites/Ship/Bclank");
-					break;
+                    body.gameObject.transform.localScale = new Vector3(.13f, .13f, 1.0f);
+                    break;
 
 				case "Jupiter":
 					sprite_Renderer.sprite = Resources.Load<Sprite>("Sprites/Ship/Bjupiter");
-					break;
+                    body.gameObject.transform.localScale = new Vector3(.45f, .45f, 1.0f);
+                    body.gameObject.transform.localRotation = new Quaternion(180, 0, 0, 0);
+                    break;
 
 				case "Lock On":
 					sprite_Renderer.sprite = Resources.Load<Sprite>("Sprites/Ship/Blockon");
@@ -300,7 +306,8 @@ public class Ship_Controls : MonoBehaviour
 			{
 				case "Arbiter":
 					sprite_Renderer.sprite = Resources.Load<Sprite>("Sprites/Ship/Rarbiter");
-					break;
+                    body.gameObject.transform.localScale = new Vector3(.3f, .3f, 1.0f);
+                    break;
 
 				case "Clank R7":
 					//FFA version is colored properly already
@@ -308,7 +315,9 @@ public class Ship_Controls : MonoBehaviour
 
 				case "Jupiter":
 					sprite_Renderer.sprite = Resources.Load<Sprite>("Sprites/Ship/Rjupiter");
-					break;
+                    body.gameObject.transform.localScale = new Vector3(.45f, .45f, 1.0f);
+                    body.gameObject.transform.localRotation = new Quaternion(180, 0, 0, 0);
+                    break;
 
 				case "Lock On":
 					sprite_Renderer.sprite = Resources.Load<Sprite>("Sprites/Ship/Rlockon");
