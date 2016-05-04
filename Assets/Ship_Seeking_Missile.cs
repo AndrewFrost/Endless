@@ -10,7 +10,6 @@ public class Ship_Seeking_Missile : MonoBehaviour
 	void Start()
 	{
 		this.projectile_Owner = this.GetComponentInParent<PhotonView>().owner;
-//		this.projectile_Owner_Team = (Health_Statistics.Team)this.projectile_Owner.customProperties["Team"];
 		this.rigid_Body_2D = this.GetComponentInParent<Rigidbody2D>();
 	}
 
@@ -27,7 +26,7 @@ public class Ship_Seeking_Missile : MonoBehaviour
 	{
 		if(this.ship_Transform_Locked_On == null)
 		{
-			if(other.gameObject.tag == "Ship" && ((Health_Statistics.Team)this.projectile_Owner.customProperties["Team"] == Health_Statistics.Team.None || (Health_Statistics.Team)other.gameObject.GetComponentInParent<PhotonView>().owner.customProperties["Team"] != (Health_Statistics.Team)this.projectile_Owner.customProperties["Team"]))
+			if(other.gameObject.tag == "Ship" && this.projectile_Owner != other.gameObject.GetComponentInParent<PhotonView>().owner && ((Health_Statistics.Team)this.projectile_Owner.customProperties["Team"] == Health_Statistics.Team.None || (Health_Statistics.Team)other.gameObject.GetComponentInParent<PhotonView>().owner.customProperties["Team"] != (Health_Statistics.Team)this.projectile_Owner.customProperties["Team"]))
 			{
 				this.ship_Transform_Locked_On = other.gameObject.transform;
 			}
