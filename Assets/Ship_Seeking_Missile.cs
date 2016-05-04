@@ -22,7 +22,7 @@ public class Ship_Seeking_Missile : MonoBehaviour
 		}
 	}
 
-	void OnTriggerStay2D(Collider2D other)
+	void OnTriggerEnter2D(Collider2D other)
 	{
 		if(this.ship_Transform_Locked_On == null)
 		{
