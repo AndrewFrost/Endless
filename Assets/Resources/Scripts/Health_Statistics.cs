@@ -103,7 +103,7 @@ public class Health_Statistics : MonoBehaviour
         }
 	}
 
-	private void handle_Death()
+	public void handle_Death()
 	{
 		if (this.is_Alive == true)
         {

@@ -661,10 +661,9 @@ public class MainHUD : MonoBehaviour
         InCenter = false;
         InController = false;
         InStats = false;
-        //PhotonNetwork.LeaveRoom();
-        // PhotonNetwork.Disconnect();
-        // Application.LoadLevel("Menu");
-        
+        PhotonNetwork.LeaveRoom();
+        PhotonNetwork.Disconnect();
+		UnityEngine.SceneManagement.SceneManager.LoadScene("Menu");
     }
 
     //rotates the ship sprite
