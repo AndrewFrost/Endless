@@ -92,6 +92,9 @@ public class Health_Statistics : MonoBehaviour
 
 					float hull_Damage_Suffered;
 					hull_Damage_Suffered = projectile.damage;
+                    if (projectile.tag == "Bullet" && shieldStats.shield_Strength > 0)
+                        projectile.damage *= .25f;
+
 					this.hull_Integrity = this.hull_Integrity - (hull_Damage_Suffered - hull_Damage_Suffered * hull_Damage_Resistance);
 
 					if(this.hull_Integrity <= 0)

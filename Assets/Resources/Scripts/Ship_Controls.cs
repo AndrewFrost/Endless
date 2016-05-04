@@ -132,6 +132,7 @@ public class Ship_Controls : MonoBehaviour
 
     public float next_Fire_Available;
     public bool canFireBothWeapons;
+    public float next_Primary_Available, next_Secondary_Available;
 
 	static Ship_Controls()
 	{
@@ -162,6 +163,8 @@ public class Ship_Controls : MonoBehaviour
 		this.primary_Projectile_Settings.time_Of_Last_Burst_Fired = -this.primary_Projectile_Settings.projectile_Burst_Delay;
 		this.secondary_Projectile_Settings.time_Of_Last_Burst_Fired = -this.secondary_Projectile_Settings.projectile_Burst_Delay;
         next_Fire_Available = 0;
+        next_Primary_Available = 0;
+        next_Secondary_Available = 0;
 
 		//Particle Systems and Audio Sources may change to being retrieved from GetComponentsInChildren at a later date- more research and testing is required.
 		this.primary_Projectile_Particle_Systems = get_Valid_Particle_Systems_Array(this.primary_Projectile_Settings.projectile_Locations_And_Effects);
@@ -429,9 +432,11 @@ public class Ship_Controls : MonoBehaviour
                 //			if(Input.GetButton("Fire1"))
                 if (Input.GetAxis("Fire1") > 0 || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.weapon1.keyCode) == true || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.ACweapon1.keyCode) == true)
                 {
-                    if (Time.fixedTime > next_Fire_Available && this.is_Boosting == false)
+                    if (Time.fixedTime > next_Fire_Available && this.is_Boosting == false && !canFireBothWeapons ||
+                        (canFireBothWeapons && Time.fixedTime > next_Primary_Available && !this.is_Boosting))
                     {
                         next_Fire_Available = Time.fixedTime + this.primary_Projectile_Settings.projectile_Burst_Delay;
+                        next_Primary_Available = Time.fixedTime + this.primary_Projectile_Settings.projectile_Burst_Delay;
                         for (int i = 0; i < this.primary_Projectile_Settings.projectiles_Per_Burst; i++)
                         {
                             GameObject primary_Projectile = PhotonNetwork.Instantiate(this.primary_Projectile_Settings.projectile, this.primary_Projectile_Settings.projectile_Locations_And_Effects[this.primary_Projectile_Settings.projectile_Sequence_Number].transform.position, this.primary_Projectile_Settings.projectile_Locations_And_Effects[this.primary_Projectile_Settings.projectile_Sequence_Number].transform.rotation, 0);
@@ -491,9 +496,11 @@ public class Ship_Controls : MonoBehaviour
                 //			if(Input.GetAxis("Fire2") > 0)
                 if (Input.GetAxis("Fire2") > 0 || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.weapon2.keyCode) == true || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.ACweapon2.keyCode) == true)
                 {
-                    if (next_Fire_Available < Time.fixedTime && this.is_Boosting == false)
+                    if (next_Fire_Available < Time.fixedTime && this.is_Boosting == false && !canFireBothWeapons ||
+                        (canFireBothWeapons && next_Secondary_Available < Time.fixedTime && !this.is_Boosting))
                     {
                         next_Fire_Available = Time.fixedTime + this.secondary_Projectile_Settings.projectile_Burst_Delay;
+                        next_Secondary_Available = Time.fixedTime + this.secondary_Projectile_Settings.projectile_Burst_Delay;
                         for (int i = 0; i < this.secondary_Projectile_Settings.projectiles_Per_Burst; i++)
                         {
                             GameObject secondary_Projectile = PhotonNetwork.Instantiate(this.secondary_Projectile_Settings.projectile, this.secondary_Projectile_Settings.projectile_Locations_And_Effects[this.secondary_Projectile_Settings.projectile_Sequence_Number].transform.position, this.secondary_Projectile_Settings.projectile_Locations_And_Effects[this.secondary_Projectile_Settings.projectile_Sequence_Number].transform.rotation, 0);

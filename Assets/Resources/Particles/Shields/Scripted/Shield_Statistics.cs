@@ -76,7 +76,7 @@ public class Shield_Statistics : MonoBehaviour {
 			{
 				if (projectile.tag == "Plasma")
 				{
-					this.projectile_Damage_Modifier = .25f;
+					this.projectile_Damage_Modifier = 1f;
 				}
 				else if (projectile.tag == "Explosive")
 				{
