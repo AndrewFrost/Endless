@@ -39,7 +39,6 @@ public class Scene_Manager : MonoBehaviour
 			PhotonNetwork.player.SetCustomProperties(Scene_Manager.kills);
 			PhotonNetwork.player.SetCustomProperties(Scene_Manager.deaths);
 			PhotonNetwork.player.SetCustomProperties(Scene_Manager.team);
-			Debug.Log(GameObject.Find("GameMenuManager").GetComponent<GameManager>().returnNameofShip());
 			GameObject player_Ship = PhotonNetwork.Instantiate(GameObject.Find("GameMenuManager").GetComponent<GameManager>().returnNameofShip(), Respawn_Manager.find_Best_Respawn_Location(), Quaternion.identity, 0);
 			player_Ship.GetComponent<PhotonView>().TransferOwnership(PhotonNetwork.playerList[owner_Index]);
 		}

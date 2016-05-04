@@ -246,25 +246,82 @@ public class Ship_Controls : MonoBehaviour
 		this.game_Manager = GameObject.Find("GameMenuManager").GetComponent<GameManager>();
         this.main_hud = GameObject.Find("MainHUDObject").GetComponent<MainHUD>();
        
-        
-
 		this.maximum_Ship_Velocity_Squared = this.maximum_Ship_Velocity * this.maximum_Ship_Velocity;
 
-		this.health_Statistics.is_Alive = true;
+		this.health_Statistics.team = (Health_Statistics.Team)this.GetComponent<PhotonView>().owner.customProperties["Team"];
+		this.health_Statistics.shieldStats.team = this.health_Statistics.team;
 
 		if(PhotonNetwork.player == this.gameObject.GetComponent<PhotonView>().owner)
 		{
 			this.player_Controlled = true;
 			this.player_Camera = GameObject.Find("Ship Camera").GetComponent<Camera>();
 			this.player_Camera.GetComponent<Ship_Camera>().attached_To = this.gameObject;
-			this.health_Statistics.team = (Health_Statistics.Team)PhotonNetwork.player.customProperties["Team"];
-			this.health_Statistics.shieldStats.team = this.health_Statistics.team;
 		}
 		else
         {
             this.gameObject.AddComponent<GenerateRadarObject>();
 			this.player_Controlled = false;
 			this.health_Statistics.death_Explosion_Name = "";
+		}
+
+		SpriteRenderer sprite_Renderer = this.gameObject.GetComponentInChildren<SpriteRenderer>();
+		if(this.health_Statistics.team == Health_Statistics.Team.Blue)
+		{
+			switch(this.health_Statistics.derived_From_Prefab)
+			{
+				case "Arbiter":
+					sprite_Renderer.sprite = Resources.Load<Sprite>("Sprites/Ship/Barbiter");
+					break;
+
+				case "Clank R7":
+					sprite_Renderer.sprite = Resources.Load<Sprite>("Sprites/Ship/Bclank");
+					break;
+
+				case "Jupiter":
+					sprite_Renderer.sprite = Resources.Load<Sprite>("Sprites/Ship/Bjupiter");
+					break;
+
+				case "Lock On":
+					sprite_Renderer.sprite = Resources.Load<Sprite>("Sprites/Ship/Blockon");
+					break;
+
+				case "Mecha":
+					sprite_Renderer.sprite = Resources.Load<Sprite>("Sprites/Ship/Bmecha");
+					break;
+
+				case "SoulEater":
+					sprite_Renderer.sprite = Resources.Load<Sprite>("Sprites/Ship/Bsoul");
+					break;
+			}
+		}
+		else if(this.health_Statistics.team == Health_Statistics.Team.Red)
+		{
+			switch(this.health_Statistics.derived_From_Prefab)
+			{
+				case "Arbiter":
+					sprite_Renderer.sprite = Resources.Load<Sprite>("Sprites/Ship/Rarbiter");
+					break;
+
+				case "Clank R7":
+					//FFA version is colored properly already
+					break;
+
+				case "Jupiter":
+					sprite_Renderer.sprite = Resources.Load<Sprite>("Sprites/Ship/Rjupiter");
+					break;
+
+				case "Lock On":
+					sprite_Renderer.sprite = Resources.Load<Sprite>("Sprites/Ship/Rlockon");
+					break;
+
+				case "Mecha":
+					//FFA version is colored properly already
+					break;
+
+				case "SoulEater":
+					//FFA version is colored properly already
+					break;
+			}
 		}
 	}
 
