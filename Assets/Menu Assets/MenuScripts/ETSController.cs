@@ -33,7 +33,7 @@ public class ETSController : MonoBehaviour
         GameMenuManager = GameObject.Find("GameMenuManager");
         script = GameMenuManager.GetComponent<GameManager>();
 
-        GCP = GameObject.Find("RawImage");
+        GCP = GameObject.Find("ClipImage");
         clips = GCP.GetComponent<GameModeClipPLay>();
 
         //clips.PlayMovie();
@@ -42,8 +42,8 @@ public class ETSController : MonoBehaviour
 	}
     public void PlayClip()
     {
-        clips.FFAmovie.Stop();
-        clips.TDmovie.Stop();
+        //clips.FFAmovie.Stop();
+        //clips.TDmovie.Stop();
         clips.PlayMovie();
     }
     public void StopClips()
