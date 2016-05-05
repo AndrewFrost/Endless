@@ -20,11 +20,12 @@ public class RadarMap : MonoBehaviour
     //center player
     public Transform playerPos;
     public Image EnemyImage;
+    public Image AllyImage;
     
 
     //increase decrease the distance between objects in radar
     //float mapScale = 0.100f;
-    float mapScale = 0.150f;
+    float mapScale = 0.029f;
 
     public static List<RadarObject> radObjects = new List<RadarObject>();
     
@@ -53,8 +54,6 @@ public class RadarMap : MonoBehaviour
     void Update()
     {
        
-       //Debug.Log("Radar Objects Count " + radObjects.Count);
-       //Debug.Log("Ship Count " + Ship_Controls.active_Ships_List.Count);
        CheckMyPosition();
        DrawRadarDots();
 

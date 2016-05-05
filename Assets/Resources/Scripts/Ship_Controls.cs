@@ -261,8 +261,35 @@ public class Ship_Controls : MonoBehaviour
 			this.player_Camera.GetComponent<Ship_Camera>().attached_To = this.gameObject;
 		}
 		else
-        {
-            this.gameObject.AddComponent<GenerateRadarObject>();
+        {   //determining radar objects and ally radar objects
+            if(this.game_Manager.team == Health_Statistics.Team.None)
+            {
+                this.gameObject.AddComponent<GenerateRadarObject>();
+            }
+            else if(this.game_Manager.team == Health_Statistics.Team.Blue)
+            {
+                if (this.health_Statistics.team == Health_Statistics.Team.Blue)
+                {
+                    this.gameObject.AddComponent<GenerateAllyObject>();
+                }
+                else
+                {
+                    this.gameObject.AddComponent<GenerateRadarObject>();
+                }
+            }
+            else if(this.game_Manager.team == Health_Statistics.Team.Red)
+            {
+                if (this.health_Statistics.team == Health_Statistics.Team.Red)
+                {
+                    this.gameObject.AddComponent<GenerateAllyObject>();
+                }
+                else
+                {
+                    this.gameObject.AddComponent<GenerateRadarObject>();
+                }
+            }
+          
+            //this.gameObject.AddComponent<GenerateRadarObject>();
 			this.player_Controlled = false;
 			this.health_Statistics.death_Explosion_Name = "";
 		}
