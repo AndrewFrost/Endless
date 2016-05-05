@@ -5,7 +5,8 @@ using System.Collections;
 public class LoginClick : MonoBehaviour {
 
 
-  
+    private GameObject GameMenuManager;
+    private GameManager script;
 
 	
     ///
@@ -13,6 +14,8 @@ public class LoginClick : MonoBehaviour {
     /// 
     public void OnClick()
     {
+        GameMenuManager = GameObject.Find("GameMenuManager");
+        script = GameMenuManager.GetComponent<GameManager>();
         ///connect to cloud service
         PhotonNetwork.ConnectUsingSettings("v4.2");
         //PhotonNetwork.autoJoinLobby = true;
@@ -37,8 +40,8 @@ public class LoginClick : MonoBehaviour {
         
         });
 
-       
-      
+        //setting team back to none
+        script.team = Health_Statistics.Team.None;
 
 
     }

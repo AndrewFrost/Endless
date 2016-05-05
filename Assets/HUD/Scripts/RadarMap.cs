@@ -103,7 +103,7 @@ public class RadarMap : MonoBehaviour
 
         if (playerPos == null)
         {
-            Debug.Log("Radar Map -- Position Not Set Yet -- Radar Map");
+            //Debug.Log("Radar Map -- Position Not Set Yet -- Radar Map");
 
         }
         else

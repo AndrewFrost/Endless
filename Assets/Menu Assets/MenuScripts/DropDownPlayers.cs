@@ -120,7 +120,7 @@ public class DropDownPlayers : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
         //Debug.Log("Player List count is " + playerlist.Length);
 
-        if (CH.roommenu == true)
+        if (CH.roommenu == true || CH.roommenuTD == true)
         {
 
             if (ffa == true)

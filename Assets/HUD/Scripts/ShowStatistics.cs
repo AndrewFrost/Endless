@@ -20,6 +20,7 @@ public class ShowStatistics : MonoBehaviour
     public Button u6;
     public Button u7;
     public Button u8;
+    
 
     //kills
     public Button k1;
@@ -47,11 +48,28 @@ public class ShowStatistics : MonoBehaviour
     public Button redScore;
     public Button blueScore;
 
+    //winners
+    public Text WinName;
+    private bool WinnerFound;
+
+    //main hud
+    //center menu GUI object
+    private GameObject mainHUD;
+    private MainHUD MH;
+
+
 
 
 	// Use this for initialization
-	void Start () 
+	void Start ()
     {
+        //find gamemanager
+        mainHUD = GameObject.Find("MainHUDObject");
+        MH = mainHUD.GetComponent<MainHUD>();
+
+
+        WinnerFound = false;
+        WinName.gameObject.SetActive(false);
         InvokeRepeating("FinalSet", 5, 2.0f);
 	}
 	
@@ -753,12 +771,71 @@ public class ShowStatistics : MonoBehaviour
 
 
     }
+    public void CheckWins()
+    {
+
+        if (WinnerFound != true)
+        {
+
+            if ((int)PhotonNetwork.room.customProperties["GameType"] == 2)
+            {
+                //checking TD winner
+
+                //red team wins
+                if ((int)PhotonNetwork.room.customProperties["Red"] >= 20)
+                {
+                    Debug.Log("Red Team Wins");
+                    WinName.gameObject.SetActive(true);
+                    WinName.text = "Red Teams Wins!";
+                    WinnerFound = true;
+                    MH.SetStatsActive();
+                    
+                }
+
+                //blue teams wins
+                if ((int)PhotonNetwork.room.customProperties["Blue"] >= 20)
+                {
+                    Debug.Log("Blue Team Wins");
+                    WinName.gameObject.SetActive(true);
+                    WinName.text = "Blue Teams Wins!";
+                    WinnerFound = true;
+                    MH.SetStatsActive();
+                }
+
+            }
+            else if ((int)PhotonNetwork.room.customProperties["GameType"] == 1)
+            {
+                //checking FFA winner 
+
+                for (int i = 0; i < PhotonNetwork.playerList.Length; i++)
+                {
+                    if ((int)PhotonNetwork.playerList[i].customProperties["Kills"] >= 20)
+                    {
+                        Debug.Log("Player " + PhotonNetwork.playerList[i].name + " Wins!");
+                        WinName.gameObject.SetActive(true);
+                        WinName.text = "Player " + PhotonNetwork.playerList[i].name + " Wins!";
+                        WinnerFound = true;
+                        MH.SetStatsActive();
+
+                    }
+
+
+                }
+
+
+
+            }
+        }
+
+
+    }
 
     public void FinalSet()
     {
         
         GrabPlayerList();
         SetStats();
+        CheckWins();
     
     
     }

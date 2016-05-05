@@ -182,8 +182,7 @@ public class GameManager : MonoBehaviour
 
         }
 
-
-
+     
 
 	}
     //initz
