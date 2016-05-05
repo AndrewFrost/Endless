@@ -26,26 +26,26 @@ public struct Projectile_Settings
 	public float time_Of_Last_Burst_Fired;
 }
 
-[System.Serializable]
-public struct Thruster_Settings
-{
+//[System.Serializable]
+//public struct Thruster_Settings
+//{
 //	[Tooltip("The rate at which the corresponding movement action should accelerate the ship in the corresponding direction, measured in Meters per Second Squared for directional actions and is not applied for rotational actions ([Newton Meters]* for rotational actions).")]	//Verify that the Torque forces are actually Newton Meters, maybe convert to degrees per second squared if not equivalent?
 //	public float rate_Of_Acceleration;
 //	[Tooltip("The velocity at which acceleration will no longer be applied- a ship may exceed this velocity by outside forces and from the acceleration applied just prior to exceeding the velocity. To limit the directional velocity from any forces, change the field \"Maximum_Ship_Velocity\" found as the first item under the Thruster Settings, and for rotational velocity, change the field \"Maximum_Ship_Rotational_Velocity\" found as the second item under the Thruster Settings; even these velocities may still be exceeded slightly for a Physics frame while a force acts on the ship. The units of measurement for this velocity are Meters per Second for directional actions and Degrees per Second for rotational actions.")]
 //	public float maximum_Velocity;
-	[Tooltip("The areas where the corresponding movement action should activate Particle Systems and Audio Sources. Forces are applied independent of these locations and are instead based on the ship's direction.")]
-	public GameObject[] thruster_Locations_And_Effects;
+//	[Tooltip("The areas where the corresponding movement action should activate Particle Systems and Audio Sources. Forces are applied independent of these locations and are instead based on the ship's direction.")]
+//	public GameObject[] thruster_Locations_And_Effects;
 
 //	[HideInInspector]
 //	public float maximum_Velocity_Squared;
-}
+//}
 
-[System.Serializable]
-public struct Rotational_Thruster_Settings
-{
+//[System.Serializable]
+//public struct Rotational_Thruster_Settings
+//{
 //	public float rotational_Velocity;
-	public GameObject[] thruster_Locations_And_Effects;
-}
+//	public GameObject[] thruster_Locations_And_Effects;
+//}
 
 public class Ship_Controls : MonoBehaviour
 {
@@ -65,16 +65,16 @@ public class Ship_Controls : MonoBehaviour
 	public float rate_Of_Acceleration;
 	public float maximum_Rotational_Velocity;
     //	public float maximum_Ship_Rotational_Velocity;
-    public Thruster_Settings forward_Thrusters;
+    public GameObject[] forward_Thrusters;
 //	public Thruster_Settings backward_Thrusters;
 //	public Thruster_Settings leftward_Thrusters;
 //	public Thruster_Settings rightward_Thrusters;
-	public Rotational_Thruster_Settings left_Rotational_Thrusters;
-	public Rotational_Thruster_Settings right_Rotational_Thrusters;
+	public GameObject[] left_Rotational_Thrusters;
+	public GameObject[] right_Rotational_Thrusters;
 
 	[Header("Other")]
-	[HideInInspector]
-	public Camera player_Camera;
+//	[HideInInspector]
+//	public Camera player_Camera;
 	public Transform center_Of_Mass;
 	public bool player_Controlled;
 
@@ -83,13 +83,15 @@ public class Ship_Controls : MonoBehaviour
     [HideInInspector]
 	public Health_Statistics health_Statistics;
 
-	public ParticleSystem[] primary_Projectile_Particle_Systems;
+	private ParticleSystem[] primary_Projectile_Particle_Systems;
 	private ParticleSystem.EmissionModule[] primary_Projectile_Emissions;
 	private AudioSource[] primary_Projectile_Audio_Sources;
+//	private float[] primary_Projectile_Audio_Sources_Original_Volume;
 
 	private ParticleSystem[] secondary_Projectile_Particle_Systems;
 	private ParticleSystem.EmissionModule[] secondary_Projectile_Emissions;
 	private AudioSource[] secondary_Projectile_Audio_Sources;
+//	private float[] secondary_Projectile_Audio_Sources_Original_Volume;
 
 //	private ParticleSystem[] special_Projectile_Particle_Systems;
 //	private ParticleSystem.EmissionModule[] special_Projectile_Emissions;
@@ -98,6 +100,7 @@ public class Ship_Controls : MonoBehaviour
 	private ParticleSystem[] forward_Thruster_Particle_Systems;
 	private ParticleSystem.EmissionModule[] forward_Thruster_Emissions;
 	private AudioSource[] forward_Thruster_Audio_Sources;
+	private float[] forward_Thruster_Audio_Sources_Original_Volume;
 
 //	private ParticleSystem[] backward_Thruster_Particle_Systems;
 //	private ParticleSystem.EmissionModule[] backward_Thruster_Emissions;
@@ -114,10 +117,12 @@ public class Ship_Controls : MonoBehaviour
 	private ParticleSystem[] left_Rotational_Thruster_Particle_Systems;
 	private ParticleSystem.EmissionModule[] left_Rotational_Thruster_Emissions;
 	private AudioSource[] left_Rotational_Thruster_Audio_Sources;
+	private float[] left_Rotational_Thruster_Audio_Sources_Original_Volume;
 
 	private ParticleSystem[] right_Rotational_Thruster_Particle_Systems;
 	private ParticleSystem.EmissionModule[] right_Rotational_Thruster_Emissions;
 	private AudioSource[] right_Rotational_Thruster_Audio_Sources;
+	private float[] right_Rotational_Thruster_Audio_Sources_Original_Volume;
 
 	private GameManager game_Manager;
     private MainHUD main_hud;
@@ -138,10 +143,6 @@ public class Ship_Controls : MonoBehaviour
 	{
 		Ship_Controls.active_Ships_List = new System.Collections.Generic.List<Ship_Controls>();
 	}
-
-    private void Awake()
-    {
-    }
 
 	private void Start()
 	{
@@ -191,13 +192,18 @@ public class Ship_Controls : MonoBehaviour
 //		}
 //		this.special_Projectile_Audio_Sources = get_Valid_Audio_Sources_Array(this.special_Projectile_Settings.projectile_Locations_And_Effects);
 
-		this.forward_Thruster_Particle_Systems = get_Valid_Particle_Systems_Array(this.forward_Thrusters.thruster_Locations_And_Effects);
+		this.forward_Thruster_Particle_Systems = get_Valid_Particle_Systems_Array(this.forward_Thrusters);
 		this.forward_Thruster_Emissions = new ParticleSystem.EmissionModule[this.forward_Thruster_Particle_Systems.Length];
 		for(int i = 0; i < this.forward_Thruster_Emissions.Length; i++)
 		{
 			this.forward_Thruster_Emissions[i] = this.forward_Thruster_Particle_Systems[i].emission;
 		}
-		this.forward_Thruster_Audio_Sources = get_Valid_Audio_Sources_Array(this.forward_Thrusters.thruster_Locations_And_Effects);
+		this.forward_Thruster_Audio_Sources = get_Valid_Audio_Sources_Array(this.forward_Thrusters);
+		this.forward_Thruster_Audio_Sources_Original_Volume = new float[this.forward_Thruster_Audio_Sources.Length];
+		for(int i = 0; i < this.forward_Thruster_Audio_Sources_Original_Volume.Length; i++)
+		{
+			this.forward_Thruster_Audio_Sources_Original_Volume[i] = this.forward_Thruster_Audio_Sources[i].volume;
+		}
 
 //		this.backward_Thruster_Particle_Systems = get_Valid_Particle_Systems_Array(this.backward_Thrusters.thruster_Locations_And_Effects);
 //		this.backward_Thruster_Emissions = new ParticleSystem.EmissionModule[this.backward_Thruster_Particle_Systems.Length];
@@ -223,21 +229,31 @@ public class Ship_Controls : MonoBehaviour
 //		}
 //		this.rightward_Thruster_Audio_Sources = get_Valid_Audio_Sources_Array(this.rightward_Thrusters.thruster_Locations_And_Effects);
 
-		this.left_Rotational_Thruster_Particle_Systems = get_Valid_Particle_Systems_Array(this.left_Rotational_Thrusters.thruster_Locations_And_Effects);
+		this.left_Rotational_Thruster_Particle_Systems = get_Valid_Particle_Systems_Array(this.left_Rotational_Thrusters);
 		this.left_Rotational_Thruster_Emissions = new ParticleSystem.EmissionModule[this.left_Rotational_Thruster_Particle_Systems.Length];
 		for(int i = 0; i < this.left_Rotational_Thruster_Emissions.Length; i++)
 		{
 			this.left_Rotational_Thruster_Emissions[i] = this.left_Rotational_Thruster_Particle_Systems[i].emission;
 		}
-		this.left_Rotational_Thruster_Audio_Sources = get_Valid_Audio_Sources_Array(this.left_Rotational_Thrusters.thruster_Locations_And_Effects);
+		this.left_Rotational_Thruster_Audio_Sources = get_Valid_Audio_Sources_Array(this.left_Rotational_Thrusters);
+		this.left_Rotational_Thruster_Audio_Sources_Original_Volume = new float[this.left_Rotational_Thruster_Audio_Sources.Length];
+		for(int i = 0; i < this.left_Rotational_Thruster_Audio_Sources_Original_Volume.Length; i++)
+		{
+			this.left_Rotational_Thruster_Audio_Sources_Original_Volume[i] = this.left_Rotational_Thruster_Audio_Sources[i].volume;
+		}
 
-		this.right_Rotational_Thruster_Particle_Systems = get_Valid_Particle_Systems_Array(this.right_Rotational_Thrusters.thruster_Locations_And_Effects);
+		this.right_Rotational_Thruster_Particle_Systems = get_Valid_Particle_Systems_Array(this.right_Rotational_Thrusters);
 		this.right_Rotational_Thruster_Emissions = new ParticleSystem.EmissionModule[this.right_Rotational_Thruster_Particle_Systems.Length];
 		for(int i = 0; i < this.right_Rotational_Thruster_Emissions.Length; i++)
 		{
 			this.right_Rotational_Thruster_Emissions[i] = this.right_Rotational_Thruster_Particle_Systems[i].emission;
 		}
-		this.right_Rotational_Thruster_Audio_Sources = get_Valid_Audio_Sources_Array(this.right_Rotational_Thrusters.thruster_Locations_And_Effects);
+		this.right_Rotational_Thruster_Audio_Sources = get_Valid_Audio_Sources_Array(this.right_Rotational_Thrusters);
+		this.right_Rotational_Thruster_Audio_Sources_Original_Volume = new float[this.right_Rotational_Thruster_Audio_Sources.Length];
+		for(int i = 0; i < this.right_Rotational_Thruster_Audio_Sources_Original_Volume.Length; i++)
+		{
+			this.right_Rotational_Thruster_Audio_Sources_Original_Volume[i] = this.right_Rotational_Thruster_Audio_Sources[i].volume;
+		}
 
 //		this.forward_Thrusters.maximum_Velocity_Squared = this.forward_Thrusters.maximum_Velocity * this.forward_Thrusters.maximum_Velocity;
 //		this.backward_Thrusters.maximum_Velocity_Squared = this.backward_Thrusters.maximum_Velocity * this.backward_Thrusters.maximum_Velocity;
@@ -257,8 +273,7 @@ public class Ship_Controls : MonoBehaviour
 		if(PhotonNetwork.player == this.gameObject.GetComponent<PhotonView>().owner)
 		{
 			this.player_Controlled = true;
-			this.player_Camera = GameObject.Find("Ship Camera").GetComponent<Camera>();
-			this.player_Camera.GetComponent<Ship_Camera>().attached_To = this.gameObject;
+			GameObject.Find("Ship Camera").GetComponent<Camera>().GetComponent<Ship_Camera>().attached_To = this.gameObject;
 		}
 		else
         {   //determining radar objects and ally radar objects
@@ -455,7 +470,6 @@ public class Ship_Controls : MonoBehaviour
                 }
 
                 //Primary weapon fire- creates the object placed in the primary_Projectile_Settings.projectile field at a number of positions in the primary_Projectile_Settings.projectile_Locations_And_Effects array based on a combination of the primary_Projectile_Settings.projectile_Sequence_Number, projectiles_Per_Burst, and  with an initial velocity and direction equal to the ship's rigid body and transforms with the addition of a forward velocity of the value in the primary_Projectile_Settings.projectile_Initial_Velocity public field
-                //			if(Input.GetButton("Fire1"))
                 if (Input.GetAxis("Fire1") > 0 || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.weapon1.keyCode) == true || Input.GetKey((UnityEngine.KeyCode)this.game_Manager.userControlsKeyboard.ACweapon1.keyCode) == true)
                 {
                     if (Time.fixedTime > next_Fire_Available && this.is_Boosting == false && !canFireBothWeapons ||
@@ -632,7 +646,7 @@ public class Ship_Controls : MonoBehaviour
                     }
                     for (int i = 0; i < this.forward_Thruster_Audio_Sources.Length; i++)
                     {
-                        this.forward_Thruster_Audio_Sources[i].volume = 1.0f;
+                        this.forward_Thruster_Audio_Sources[i].volume = this.forward_Thruster_Audio_Sources_Original_Volume[i];
                     }
                 }
             }
@@ -658,7 +672,7 @@ public class Ship_Controls : MonoBehaviour
 		Ship_Controls.active_Ships_List.Remove(this);
 	}
 
-	private ParticleSystem[] get_Valid_Particle_Systems_Array(GameObject[] game_Object_Array)
+	public static ParticleSystem[] get_Valid_Particle_Systems_Array(GameObject[] game_Object_Array)
 	{
 		int number_Of_Valid_Particle_Systems = 0;
 		for(int i = 0; i < game_Object_Array.Length; i++)
@@ -681,7 +695,7 @@ public class Ship_Controls : MonoBehaviour
 		return emissions;
 	}
 
-	private AudioSource[] get_Valid_Audio_Sources_Array(GameObject[] game_Object_Array)
+	public static AudioSource[] get_Valid_Audio_Sources_Array(GameObject[] game_Object_Array)
 	{
 		int number_Of_Valid_Audio_Sources = 0;
 		for(int i = 0; i < game_Object_Array.Length; i++)

@@ -22,6 +22,20 @@ public class Health_Statistics : MonoBehaviour
 	public GameObject[] on_Hull_Minor_Damage_Effects;
 	public GameObject[] on_Hull_Major_Damage_Effects;
 
+	private ParticleSystem[] on_Hull_Hit_Particle_Systems;
+	private ParticleSystem.EmissionModule[] on_Hull_Hit_Emissions;
+	private AudioSource[] on_Hull_Hit_Audio_Sources;
+
+	private ParticleSystem[] on_Hull_Minor_Damage_Particle_Systems;
+	private ParticleSystem.EmissionModule[] on_Hull_Minor_Damage_Emissions;
+	private AudioSource[] on_Hull_Minor_Damage_Audio_Sources;
+	private float[] on_Hull_Minor_Damage_Audio_Sources_Original_Volume;
+
+	private ParticleSystem[] on_Hull_Major_Damage_Particle_Systems;
+	private ParticleSystem.EmissionModule[] on_Hull_Major_Damage_Emissions;
+	private AudioSource[] on_Hull_Major_Damage_Audio_Sources;
+	private float[] on_Hull_Major_Damage_Audio_Sources_Original_Volume;
+
 
 	[Header("Other")]
 	public string derived_From_Prefab;	//Temporarily being used for ship respawning- ensure the string stored here refers to a valid prefabricated object. A menu for selecting your next ship will be used instead.
@@ -43,6 +57,46 @@ public class Health_Statistics : MonoBehaviour
 
     public Shield_Statistics shieldStats;
 
+	private void Start()
+	{
+		this.on_Hull_Hit_Particle_Systems = Ship_Controls.get_Valid_Particle_Systems_Array(this.on_Hull_Hit_Effects);
+		this.on_Hull_Hit_Emissions = new ParticleSystem.EmissionModule[this.on_Hull_Hit_Particle_Systems.Length];
+		for(int i = 0; i < this.on_Hull_Hit_Emissions.Length; i++)
+		{
+			this.on_Hull_Hit_Emissions[i] = this.on_Hull_Hit_Particle_Systems[i].emission;
+		}
+		this.on_Hull_Hit_Audio_Sources = Ship_Controls.get_Valid_Audio_Sources_Array(this.on_Hull_Hit_Effects);
+
+
+		this.on_Hull_Minor_Damage_Particle_Systems = Ship_Controls.get_Valid_Particle_Systems_Array(this.on_Hull_Minor_Damage_Effects);
+		this.on_Hull_Minor_Damage_Emissions = new ParticleSystem.EmissionModule[this.on_Hull_Minor_Damage_Particle_Systems.Length];
+		for(int i = 0; i < this.on_Hull_Minor_Damage_Emissions.Length; i++)
+		{
+			this.on_Hull_Minor_Damage_Emissions[i] = this.on_Hull_Minor_Damage_Particle_Systems[i].emission;
+		}
+		this.on_Hull_Minor_Damage_Audio_Sources = Ship_Controls.get_Valid_Audio_Sources_Array(this.on_Hull_Minor_Damage_Effects);
+		this.on_Hull_Minor_Damage_Audio_Sources_Original_Volume = new float[this.on_Hull_Minor_Damage_Audio_Sources.Length];
+		for(int i = 0; i < this.on_Hull_Minor_Damage_Audio_Sources_Original_Volume.Length; i++)
+		{
+			this.on_Hull_Minor_Damage_Audio_Sources_Original_Volume[i] = this.on_Hull_Minor_Damage_Audio_Sources[i].volume;
+			this.on_Hull_Minor_Damage_Audio_Sources[i].volume = 0.0f;
+		}
+
+		this.on_Hull_Major_Damage_Particle_Systems = Ship_Controls.get_Valid_Particle_Systems_Array(this.on_Hull_Major_Damage_Effects);
+		this.on_Hull_Major_Damage_Emissions = new ParticleSystem.EmissionModule[this.on_Hull_Major_Damage_Particle_Systems.Length];
+		for(int i = 0; i < this.on_Hull_Major_Damage_Emissions.Length; i++)
+		{
+			this.on_Hull_Major_Damage_Emissions[i] = this.on_Hull_Major_Damage_Particle_Systems[i].emission;
+		}
+		this.on_Hull_Major_Damage_Audio_Sources = Ship_Controls.get_Valid_Audio_Sources_Array(this.on_Hull_Major_Damage_Effects);
+		this.on_Hull_Major_Damage_Audio_Sources_Original_Volume = new float[this.on_Hull_Major_Damage_Audio_Sources.Length];
+		for(int i = 0; i < this.on_Hull_Major_Damage_Audio_Sources_Original_Volume.Length; i++)
+		{
+			this.on_Hull_Major_Damage_Audio_Sources_Original_Volume[i] = this.on_Hull_Major_Damage_Audio_Sources[i].volume;
+			this.on_Hull_Major_Damage_Audio_Sources[i].volume = 0.0f;
+		}
+	}
+
 	private void OnCollisionEnter2D(Collision2D collision)
 	{
 		if(shieldStats != null)
@@ -54,6 +108,15 @@ public class Health_Statistics : MonoBehaviour
 
         if (shieldStats == null || shieldStats.shield_Strength == 0 || collision.gameObject.tag == "Bullet")
         {
+			for(int i = 0; i < this.on_Hull_Hit_Emissions.Length; i++)
+			{
+				this.on_Hull_Hit_Emissions[i].enabled = true;
+				this.Invoke("disable_Burst_Emissions", 0.1f);
+            }
+			for(int i = 0; i < this.on_Hull_Hit_Audio_Sources.Length; i++)
+			{
+				this.on_Hull_Hit_Audio_Sources[i].Play();
+			}
             if (collision.gameObject.tag != "Bullet" && collision.gameObject.tag != "Plasma" && collision.gameObject.tag != "Explosive")
             {
 				if(collision.gameObject.tag == "Ship")
@@ -78,6 +141,28 @@ public class Health_Statistics : MonoBehaviour
                 {
                     this.handle_Death();
                 }
+				else if(this.hull_Integrity / this.maximum_Hull_Integrity <= 0.33333f)
+				{
+					for(int i = 0; i < this.on_Hull_Major_Damage_Emissions.Length; i++)
+					{
+						this.on_Hull_Major_Damage_Emissions[i].enabled = true;
+                    }
+					for(int i = 0; i < this.on_Hull_Major_Damage_Audio_Sources.Length; i++)
+					{
+						this.on_Hull_Major_Damage_Audio_Sources[i].volume = this.on_Hull_Major_Damage_Audio_Sources_Original_Volume[i];
+					}
+				}
+				else if(this.hull_Integrity / this.maximum_Hull_Integrity <= 0.66667f)
+				{
+					for(int i = 0; i < this.on_Hull_Minor_Damage_Emissions.Length; i++)
+					{
+						this.on_Hull_Minor_Damage_Emissions[i].enabled = true;
+                    }
+					for(int i = 0; i < this.on_Hull_Minor_Damage_Audio_Sources.Length; i++)
+					{
+						this.on_Hull_Minor_Damage_Audio_Sources[i].volume = this.on_Hull_Minor_Damage_Audio_Sources_Original_Volume[i];
+					}
+				}
             }
             else
             {
@@ -150,5 +235,13 @@ public class Health_Statistics : MonoBehaviour
 				PhotonNetwork.Destroy(this.gameObject);
 			}
 		}
+	}
+
+	private void disable_Burst_Emissions()
+	{
+		for(int i = 0; i < this.on_Hull_Hit_Emissions.Length; i++)
+		{
+			this.on_Hull_Hit_Emissions[i].enabled = false;
+        }
 	}
 }
