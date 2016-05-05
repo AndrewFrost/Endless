@@ -110,6 +110,7 @@ public class Health_Statistics : MonoBehaviour
         {
 			for(int i = 0; i < this.on_Hull_Hit_Emissions.Length; i++)
 			{
+				this.on_Hull_Hit_Particle_Systems[i].transform.position = collision.contacts[0].point;
 				this.on_Hull_Hit_Emissions[i].enabled = true;
 				this.Invoke("disable_Burst_Emissions", 0.1f);
             }
