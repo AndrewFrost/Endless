@@ -59,13 +59,14 @@ public class ControllerHandler : MonoBehaviour
     public Button Hswitch;
     public Button Hexit;
     private List<ActiveButtons> HangarButtons;
-    private bool hangarmenu;
+    public bool hangarmenu;
   
 
     //mode menu ->done
     public Button ModeFFA;
     public Button ModeTD;
     public Button ModeCancel;
+    public Button ModeSelect;
     private List<ActiveButtons> ModeButtons;
     public bool modemenu;
   
@@ -75,11 +76,23 @@ public class ControllerHandler : MonoBehaviour
     private bool matchmenu;
    
     
-    ///room menu -> done
+    ///room menu -> FFA
     public Button RMready;
     public Button RMlaunch;
     public Button RMback;
+    public Button RMswitch;
+    private List<ActiveButtons> RoomButtons;
     public bool roommenu;
+
+    //room menu -> TD
+    public Button RMTready;
+    public Button RMTlaunch;
+    public Button RMTback;
+    public Button RMTred;
+    public Button RMTblue;
+    public Button RMTswitch;
+    private List<ActiveButtons> RoomButtonsTD;
+    public bool roommenuTD;
 
     //controls menu
     public Button Cleft;
@@ -141,6 +154,7 @@ public class ControllerHandler : MonoBehaviour
         controlmenu = false;
         accountmenu = false;
         soundmenu = false;
+        roommenuTD = false;
 
        
         //load the lists with buttons
@@ -190,6 +204,52 @@ public class ControllerHandler : MonoBehaviour
         themBs.isActive = false;
         SettingsButtons.Add(themBs);
 
+        //room menu FFA
+        RoomButtons = new System.Collections.Generic.List<ActiveButtons>();
+        //switch
+        themBs.button = RMswitch;
+        themBs.isActive = false;
+        RoomButtons.Add(themBs);
+        //back
+        themBs.button = RMback;
+        themBs.isActive = false;
+        RoomButtons.Add(themBs);
+        //master launch
+        themBs.button = RMlaunch;
+        themBs.isActive = false;
+        RoomButtons.Add(themBs);
+        //readu
+        themBs.button = RMready;
+        themBs.isActive = false;
+        RoomButtons.Add(themBs);
+       
+        ///room menu TD
+        RoomButtonsTD = new System.Collections.Generic.List<ActiveButtons>();
+        //red
+        themBs.button = RMTred;
+        themBs.isActive = false;
+        RoomButtonsTD.Add(themBs);
+        //blue
+        themBs.button = RMTblue;
+        themBs.isActive = false;
+        RoomButtonsTD.Add(themBs);
+        //back
+        themBs.button = RMTback;
+        themBs.isActive = false;
+        RoomButtonsTD.Add(themBs);
+        //master launch
+        themBs.button = RMTlaunch;
+        themBs.isActive = false;
+        RoomButtonsTD.Add(themBs);
+        //ready
+        themBs.button = RMTready;
+        themBs.isActive = false;
+        RoomButtonsTD.Add(themBs);
+        //switch
+        themBs.button = RMTswitch;
+        themBs.isActive = false;
+        RoomButtonsTD.Add(themBs);
+
         ///hangar menu
         HangarButtons = new System.Collections.Generic.List<ActiveButtons>();
         //switch
@@ -209,6 +269,10 @@ public class ControllerHandler : MonoBehaviour
         ModeButtons.Add(themBs);
         //td
         themBs.button = ModeTD;
+        themBs.isActive = false;
+        ModeButtons.Add(themBs);
+        //select
+        themBs.button = ModeSelect;
         themBs.isActive = false;
         ModeButtons.Add(themBs);
         //cancel
@@ -284,9 +348,6 @@ public class ControllerHandler : MonoBehaviour
         checkwhichScript();
         checkwhichResponse();
         makeSure();
-        //Debug.Log("Count is: " + count);
-        //detectPressedKeyOrButton();     
-        //Debug.Log(Application.platform);
 
     }
     public void checkCoreRoutine()
@@ -314,6 +375,10 @@ public class ControllerHandler : MonoBehaviour
             CheckOpen();
         }
         else if(roommenu == false)
+        {
+            CheckOpen();
+        }
+        else if(roommenuTD == false)
         {
             CheckOpen();
         }
@@ -347,7 +412,7 @@ public class ControllerHandler : MonoBehaviour
             {
                 StartCoroutine(CheckStatusSettings());
             }
-            else if(stringzz == "HangarMenu")
+            else if(stringzz == "HangarClankMenu")
             {
                 StartCoroutine(CheckStatusHangarMenu());
             }
@@ -359,9 +424,13 @@ public class ControllerHandler : MonoBehaviour
             {
                 StartCoroutine(CheckStatusMatchMenu());
             }
-            else if(stringzz == "RoomMenu")
+            else if(stringzz == "RoomMenuFFA")
             {
                 StartCoroutine(CheckStatusRoomMenu());
+            }
+            else if(stringzz == "RoomMenuTD")
+            {
+                StartCoroutine(CheckStatusROOMmenuTD());
             }
             else if(stringzz == "ControlsMenu")
             {
@@ -440,6 +509,7 @@ public class ControllerHandler : MonoBehaviour
     }
     IEnumerator CheckStatusRoomMenu()
     {
+        //FFA
         yield return new WaitForSeconds(1.0f);
 
         roommenu = true;
@@ -451,6 +521,14 @@ public class ControllerHandler : MonoBehaviour
         yield return new WaitForSeconds(1.0f);
 
         controlmenu = true;
+        //count = 0;
+
+    }
+    IEnumerator CheckStatusROOMmenuTD()
+    {
+        yield return new WaitForSeconds(1.0f);
+
+        roommenuTD = true;
         //count = 0;
 
     }
@@ -470,7 +548,7 @@ public class ControllerHandler : MonoBehaviour
             {
                 settingsmenu = false;
             }
-            else if(stringzz != "HangarMenu")
+            else if(stringzz != "HangarClankMenu")
             {
                 hangarmenu = false;
             }
@@ -482,9 +560,13 @@ public class ControllerHandler : MonoBehaviour
             {
                 matchmenu = false;
             }
-            else if(stringzz != "RoomMenuTD" || stringzz != "RoomMenuFFA")
+            else if(stringzz != "RoomMenuFFA")
             {
                 roommenu = false;
+            }
+            else if(stringzz != "RoomMenuTD")
+            {
+                roommenuTD = false;
             }
             else if(stringzz != "ControlsMenu")
             {
@@ -520,6 +602,7 @@ public class ControllerHandler : MonoBehaviour
                 controlmenu = false;
                 accountmenu = false;
                 soundmenu = false;
+                roommenuTD = false;
             }
             else if (stringzz == "SettingsMenu")
             {
@@ -532,8 +615,9 @@ public class ControllerHandler : MonoBehaviour
                 controlmenu = false;
                 accountmenu = false;
                 soundmenu = false;
+                roommenuTD = false;
             }
-            else if (stringzz == "HangarMenu")
+            else if (stringzz == "HangarClankMenu")
             {
                 hangarmenu = true;
                 mainmenu = false;
@@ -544,6 +628,7 @@ public class ControllerHandler : MonoBehaviour
                 controlmenu = false;
                 accountmenu = false;
                 soundmenu = false;
+                roommenuTD = false;
             }
             else if (stringzz == "GM")
             {
@@ -556,6 +641,7 @@ public class ControllerHandler : MonoBehaviour
                 controlmenu = false;
                 accountmenu = false;
                 soundmenu = false;
+                roommenuTD = false;
 
             }
             else if (stringzz == "MatchMakingMenu")
@@ -569,10 +655,11 @@ public class ControllerHandler : MonoBehaviour
                 controlmenu = false;
                 accountmenu = false;
                 soundmenu = false;
+                roommenuTD = false;
 
 
             }
-            else if(stringzz == "RoomMenuFFA" || stringzz == "RoomMenuTD")
+            else if(stringzz == "RoomMenuFFA")
             {
                 roommenu = true;
                 matchmenu = false;
@@ -583,6 +670,20 @@ public class ControllerHandler : MonoBehaviour
                 controlmenu = false;
                 accountmenu = false;
                 soundmenu = false;
+                roommenuTD = false;
+            }
+            else if (stringzz == "RoomMenuTD")
+            {
+                roommenuTD = true;
+                matchmenu = false;
+                mainmenu = false;
+                settingsmenu = false;
+                hangarmenu = false;
+                modemenu = false;
+                controlmenu = false;
+                accountmenu = false;
+                soundmenu = false;
+                roommenu = false;
             }
             else if(stringzz == "ControlsMenu")
             {
@@ -595,6 +696,7 @@ public class ControllerHandler : MonoBehaviour
                 modemenu = false;
                 accountmenu = false;
                 soundmenu = false;
+                roommenuTD = false;
               
 
             }
@@ -609,6 +711,7 @@ public class ControllerHandler : MonoBehaviour
                 hangarmenu = false;
                 modemenu = false;
                 accountmenu = false;
+                roommenuTD = false;
                 
 
 
@@ -624,6 +727,7 @@ public class ControllerHandler : MonoBehaviour
                 settingsmenu = false;
                 hangarmenu = false;
                 modemenu = false;
+                roommenuTD = false;
 
 
             }
@@ -665,6 +769,10 @@ public class ControllerHandler : MonoBehaviour
         {
             checkRoomMenuMaking();
             //Debug.Log("room menu is true");
+        }
+        else if(roommenuTD == true)
+        {
+            makeResponsive(RoomButtonsTD);
         }
         else if(controlmenu == true)
         {
@@ -950,6 +1058,28 @@ public class ControllerHandler : MonoBehaviour
 
 
         }
+        else if (roommenuTD == true)
+        {
+
+            if (RMTback != null)
+            {
+
+                if (Input.GetKeyDown((KeyCode)script.userControlsKeyboard.Mbackmenu.keyCode)
+               || Input.GetKeyDown((KeyCode)script.userControlsKeyboard.ACMbackmenu.keyCode))
+                {
+
+                    RMTback.onClick.Invoke();
+                    count = 0;
+                    AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
+                }
+
+
+            }
+
+
+
+
+        }
   
 
 
@@ -999,6 +1129,7 @@ public class ControllerHandler : MonoBehaviour
 
         }
     }
+    //ffa
     public void checkRoomMenuMaking()
     {
 

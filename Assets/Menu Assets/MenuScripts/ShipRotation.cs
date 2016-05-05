@@ -49,6 +49,9 @@ public class ShipRotation : MonoBehaviour {
     private string CurrentShip;
     private string CurrentPath;
     public GameObject GameMenuManager;
+
+    private GameObject Controller;
+    private ControllerHandler CHS;
     
 
     //declares and sets all the ship information 
@@ -139,6 +142,11 @@ public class ShipRotation : MonoBehaviour {
 	// Use this for initialization
 	void Start () 
     {
+        //controller handler
+        Controller = GameObject.Find("ControllerHandler");
+        CHS = Controller.GetComponent<ControllerHandler>();
+
+
         GrabShipInformation();
 
         count = 0;
@@ -197,17 +205,20 @@ public class ShipRotation : MonoBehaviour {
         }
         
 	
-        //spin ship
-        if (shipimage != null)
-        {
-            InvokeRepeating("spinShipImage", 2, 0.05f);
-
-        }
-
 
         
 	
 	}
+    public void MakeItSpin()
+    {
+
+        InvokeRepeating("spinShipImage", 2, 0.05f);
+
+    }
+    public void CancelSpin()
+    {
+        CancelInvoke("spinShipImage");
+    }
    
 	
     //rotates the ship sprite

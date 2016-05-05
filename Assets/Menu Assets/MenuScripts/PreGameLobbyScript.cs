@@ -91,14 +91,7 @@ public class PreGameLobbyScript : MonoBehaviour
 
         }
 
-      
-
-        //spin ship
-        if (ShipImage != null)
-        {
-            InvokeRepeating("spinShipImage", 2, 0.05f);
-
-        }
+             
 
         
     }
@@ -108,6 +101,26 @@ public class PreGameLobbyScript : MonoBehaviour
         //Vector3 temp = new Vector3(6.103516e-05f, 0.0f, 1.0f + 1.0f);
 
         ShipImage.transform.Rotate(new Vector3(0.0f, 1.5f, 0.0f));
+
+    }
+    public void StartSpin()
+    {
+        //spin ship
+        if (ShipImage != null)
+        {
+            InvokeRepeating("spinShipImage", 2, 0.05f);
+
+        }
+
+    }
+    public void StopSpin()
+    {
+        //spin ship
+        if (ShipImage != null)
+        {
+            CancelInvoke("spinShipImage");
+
+        }
 
     }
 
@@ -391,6 +404,7 @@ public class PreGameLobbyScript : MonoBehaviour
             {"Red", false}
         
         });
+        Debug.Log("Blue Team Selected!");
     }
     public void SetRedTeam()
     {
@@ -403,6 +417,7 @@ public class PreGameLobbyScript : MonoBehaviour
             {"Blue", false}
         
         });
+        Debug.Log("Red Team Selected!");
     }
     public void ResetTeam()
     {
@@ -414,6 +429,7 @@ public class PreGameLobbyScript : MonoBehaviour
             {"Blue", false}
         
         });
+        Debug.Log("Reseting Team Selected");
     }
 
 
