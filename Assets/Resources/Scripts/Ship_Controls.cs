@@ -624,7 +624,7 @@ public class Ship_Controls : MonoBehaviour
 
                 if (Mathf.Abs(leftJoystick.x) > 0.01 || Mathf.Abs(leftJoystick.y) > 0.01)
                 {
-                    transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(0, 0, Mathf.Atan2(-(leftJoystick).x, (leftJoystick).y) * Mathf.Rad2Deg), this.maximum_Rotational_Velocity * Time.deltaTime);
+                    this.transform.rotation = Quaternion.Slerp(this.transform.rotation, Quaternion.Euler(0, 0, Mathf.Atan2(-(leftJoystick).x, (leftJoystick).y) * Mathf.Rad2Deg), this.maximum_Rotational_Velocity * Time.deltaTime);
 
                     for (int i = 0; i < this.forward_Thruster_Emissions.Length; i++)
                     {
