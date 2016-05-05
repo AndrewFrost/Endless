@@ -23,6 +23,8 @@ public class MainHUD : MonoBehaviour
 
     //stats panel
     public GameObject StatsPanel;
+
+    public GameObject AreYouPanel;
  
     //game manager object
     private GameObject GameMenuManager;
@@ -63,10 +65,14 @@ public class MainHUD : MonoBehaviour
     //game stats menu
     private List<ActiveButtons> StatsButtons;
 
+    //are you sure
+    private List<ActiveButtons> AUSButtons;
+
     //for controller axis movements
     public bool InController;
     public bool InCenter;
     public bool InStats;
+    public bool InAUS;
 
     //buttons
     public Button controller;
@@ -91,6 +97,8 @@ public class MainHUD : MonoBehaviour
     public Button PS4select;
     public Button PCselect;
     public Button XBOXselect;
+    public Button AUSleave;
+    public Button AUSreturn;
 
     private float minimal;
     private float maximal;
@@ -123,9 +131,11 @@ public class MainHUD : MonoBehaviour
         CenterMenu.SetActive(false);
         ControllerMenu.SetActive(false);
         StatsPanel.SetActive(false);
+        AreYouPanel.SetActive(false);
         InController = false;
         InCenter = false;
         InStats = false;
+        InAUS = false;
 
         //iterator
         minimal = 0;
@@ -154,11 +164,12 @@ public class MainHUD : MonoBehaviour
         spinImage();
 
 
-        if (ControllerMenu.activeSelf == false && StatsPanel.activeSelf == false && ControllerMenu.activeSelf == false)
+        if (ControllerMenu.activeSelf == false && StatsPanel.activeSelf == false && ControllerMenu.activeSelf == false && AreYouPanel.activeSelf == false)
         {
             InController = false;
             InCenter = false;
             InStats = false;
+            InAUS = false;
         }
 
         if (ControllerMenu.activeSelf == true)
@@ -166,6 +177,8 @@ public class MainHUD : MonoBehaviour
 
             InController = true;
             InCenter = false;
+            InAUS = false;
+            InStats = false;
            
         }
 
@@ -174,29 +187,36 @@ public class MainHUD : MonoBehaviour
         {
             InController = false;
             InCenter = true;
+            InAUS = false;
+            InStats = false;
             
 
         }
 
         if(StatsPanel.activeSelf == true)
         {
+            InStats = true;
             InController = false;
             InCenter = false;
+            InAUS = false;
         }
 
-        if (InController == true || InCenter == true || InStats == true)
+        if(AreYouPanel.activeSelf == true)
+        {
+            InController = false;
+            InCenter = false;
+            InAUS = true;
+            InStats = false;
+            
+
+        }
+
+        if (InController == true || InCenter == true || InStats == true || InAUS == true)
         {
             checkwhichResponse();
         }
 
  
-        //playerlist = PhotonNetwork.playerList;
-        //for (int i = 0; i < playerlist.Length; i++)
-       // { 
-           // Debug.Log("Name " + PhotonNetwork.playerList[i].name + " Kills " + PhotonNetwork.playerList[i].customProperties["Kills"]);
-           // Debug.Log("Name " + PhotonNetwork.playerList[i].name + " Deaths " + PhotonNetwork.playerList[i].customProperties["Deaths"]);
-       // }
-        
 	
 	}
     //check which response
@@ -212,8 +232,8 @@ public class MainHUD : MonoBehaviour
                 count = 0;
             }
             MakeResponsive(MainButtons);
-            //Debug.Log("Main Menu is true");
-           // thatMainHUD.SetActive(false);
+            
+
         }
         else if (InController == true)
         {
@@ -222,6 +242,7 @@ public class MainHUD : MonoBehaviour
             {
                 count = 0;
             }
+
             MakeResponsive(ControlButtons);
             //Debug.Log("Controller is true");
             //thatMainHUD.SetActive(false);
@@ -233,8 +254,18 @@ public class MainHUD : MonoBehaviour
             {
                 count = 0;
             }
+
             MakeResponsive(StatsButtons);
            
+        }
+        else if(InAUS == true)
+        {
+            if (count > AUSButtons.Count - 1)
+            {
+                count = 0;
+            }
+
+            MakeResponsive(AUSButtons);
 
         }
        
@@ -321,6 +352,29 @@ public class MainHUD : MonoBehaviour
         InStats = false;
 
     }
+    public void TriggerAreYouSure()
+    {
+        StatsPanel.SetActive(false);
+        CenterMenu.SetActive(false);
+        ControllerMenu.SetActive(false);
+        AreYouPanel.SetActive(true);
+        InAUS = true;
+        InController = false;
+        InCenter = false;
+        InStats = false;
+
+    }
+    public void UnTriggerAreYouSure()
+    {
+        StatsPanel.SetActive(false);
+        CenterMenu.SetActive(true);
+        ControllerMenu.SetActive(false);
+        AreYouPanel.SetActive(false);
+        InAUS = false;
+        InController = false;
+        InCenter = true;
+        InStats = false;
+    }
     //check if in controller menu may or may not use
     public void CheckControllerMenuStatus()
     {
@@ -388,6 +442,17 @@ public class MainHUD : MonoBehaviour
         themBs.isActive = false;
         MainButtons.Add(themBs);
         
+        //areyousure
+        AUSButtons = new System.Collections.Generic.List<ActiveButtons>();
+        //controller settings
+        themBs.button = AUSreturn;
+        themBs.isActive = false;
+        AUSButtons.Add(themBs);
+        //back to in game
+        themBs.button = AUSleave;
+        themBs.isActive = false;
+        AUSButtons.Add(themBs);
+      
 
         //stats menu
         StatsButtons = new System.Collections.Generic.List<ActiveButtons>();
@@ -652,6 +717,19 @@ public class MainHUD : MonoBehaviour
 
 
         }
+        else if(InAUS == true)
+        {
+
+            if (Input.GetKeyDown((KeyCode)script.userControlsKeyboard.Mbackmenu.keyCode)
+              || Input.GetKeyDown((KeyCode)script.userControlsKeyboard.ACMbackmenu.keyCode))
+            {
+
+                AUSreturn.onClick.Invoke();
+                count = 0;
+            }
+
+
+        }
     }
     //leave the game
     public void leaveGame()
@@ -661,6 +739,7 @@ public class MainHUD : MonoBehaviour
         InCenter = false;
         InController = false;
         InStats = false;
+        InAUS = false;
         PhotonNetwork.LeaveRoom();
         PhotonNetwork.Disconnect();
 		UnityEngine.SceneManagement.SceneManager.LoadScene("Menu");
