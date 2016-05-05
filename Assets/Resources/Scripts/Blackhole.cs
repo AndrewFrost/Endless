@@ -25,6 +25,9 @@ public class Blackhole : MonoBehaviour {
     void OnTriggerExit2D(Collider2D other)
     {
         //enable the players ship control when exiting the black hole
-        other.gameObject.GetComponentInParent<Ship_Controls>().enabled = true;
+        if (other.gameObject.GetComponentInParent<Ship_Controls>() != null)
+        {
+            other.gameObject.GetComponentInParent<Ship_Controls>().enabled = true;
+        }
     }
 }
