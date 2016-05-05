@@ -16,7 +16,10 @@ public class Blackhole : MonoBehaviour {
     void OnTriggerStay2D (Collider2D other)
     {
         //disable the players ship control while in black hole
-        other.gameObject.GetComponentInParent<Ship_Controls>().enabled = false;
+        if (other.gameObject.GetComponentInParent<Ship_Controls>() != null)
+        {
+            other.gameObject.GetComponentInParent<Ship_Controls>().enabled = false;
+        }
     }
 
     void OnTriggerExit2D(Collider2D other)
