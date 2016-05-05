@@ -67,7 +67,7 @@ public class ControllerHandler : MonoBehaviour
     public Button ModeTD;
     public Button ModeCancel;
     private List<ActiveButtons> ModeButtons;
-    private bool modemenu;
+    public bool modemenu;
   
     //matchmaking menu -> done
     public Button MMcreate;
@@ -351,7 +351,7 @@ public class ControllerHandler : MonoBehaviour
             {
                 StartCoroutine(CheckStatusHangarMenu());
             }
-            else if(stringzz == "GameModeMenu")
+            else if(stringzz == "GM")
             {
                 StartCoroutine(CheckStatusModeMenu());
             }
@@ -474,7 +474,7 @@ public class ControllerHandler : MonoBehaviour
             {
                 hangarmenu = false;
             }
-            else if(stringzz != "GameModeMenu")
+            else if(stringzz != "GM")
             {
                  modemenu = false;
             }
@@ -545,7 +545,7 @@ public class ControllerHandler : MonoBehaviour
                 accountmenu = false;
                 soundmenu = false;
             }
-            else if (stringzz == "GameModeMenu")
+            else if (stringzz == "GM")
             {
                 modemenu = true;
                 hangarmenu = false;

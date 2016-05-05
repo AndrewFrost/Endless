@@ -16,6 +16,7 @@ public class HangarClipPlay : MonoBehaviour
     public MovieTexture SoulMovie;
     public MovieTexture LockOnMovie;
     public MovieTexture ArbiterMovie;
+    public MovieTexture ClankMovie;
     //private AudioSource audio;
 
     //clips
@@ -53,6 +54,7 @@ public class HangarClipPlay : MonoBehaviour
             ArbiterMovie.Stop();
             JupiterMovie.Stop();
             MechaMovie.Stop();
+            ClankMovie.Stop();
            
         }
         else if (SR.returnCurrentShipName().Equals("Arbiter"))
@@ -64,6 +66,7 @@ public class HangarClipPlay : MonoBehaviour
            LockOnMovie.Stop();
            JupiterMovie.Stop();
            MechaMovie.Stop();
+           ClankMovie.Stop();
            
         }
         else if (SR.returnCurrentShipName().Equals("Mecha"))
@@ -75,6 +78,7 @@ public class HangarClipPlay : MonoBehaviour
             LockOnMovie.Stop();
             JupiterMovie.Stop();
             ArbiterMovie.Stop();
+            ClankMovie.Stop();
             
         }
         else if (SR.returnCurrentShipName().Equals("Jupiter"))
@@ -86,6 +90,7 @@ public class HangarClipPlay : MonoBehaviour
             LockOnMovie.Stop();
             MechaMovie.Stop();
             ArbiterMovie.Stop();
+            ClankMovie.Stop();
             
 
         }
@@ -98,7 +103,22 @@ public class HangarClipPlay : MonoBehaviour
             LockOnMovie.Stop();
             MechaMovie.Stop();
             ArbiterMovie.Stop();
+            ClankMovie.Stop();
             
+
+        }
+        else if (SR.returnCurrentShipName().Equals("Clank R7"))
+        {
+            Debug.Log("Clank is Active");
+            GetComponent<RawImage>().texture = ClankMovie as MovieTexture;
+            PlayMovie(ClankMovie);
+            JupiterMovie.Stop();
+            LockOnMovie.Stop();
+            MechaMovie.Stop();
+            ArbiterMovie.Stop();
+            SoulMovie.Stop();
+            
+
 
         }
     
@@ -145,6 +165,14 @@ public class HangarClipPlay : MonoBehaviour
             Debug.Log("SoulEater is active");
             GetComponent<RawImage>().texture = SoulMovie as MovieTexture;
             PlayMovie(SoulMovie);
+            //SoulMovie.Play();
+
+        }
+        else if (SR.returnCurrentShipName().Equals("Clank R7"))
+        {
+            Debug.Log("Clank is Active");
+            GetComponent<RawImage>().texture = ClankMovie as MovieTexture;
+            PlayMovie(ClankMovie);
             //SoulMovie.Play();
 
         }
