@@ -295,26 +295,24 @@ public class Ship_Controls : MonoBehaviour
 		}
 
 		SpriteRenderer sprite_Renderer = this.gameObject.GetComponentInChildren<SpriteRenderer>();
-        Transform body = transform.FindChild("Body");
-
         if (this.health_Statistics.team == Health_Statistics.Team.Blue)
 		{
 			switch(this.health_Statistics.derived_From_Prefab)
 			{
 				case "Arbiter":
 					sprite_Renderer.sprite = Resources.Load<Sprite>("Sprites/Ship/Barbiter");
-                    body.gameObject.transform.localScale = new Vector3(.3f, .3f, 1.0f);
+                    sprite_Renderer.transform.localScale = new Vector3(0.2925f, 0.2925f, 1.0f);
                     break;
 
 				case "Clank R7":
 					sprite_Renderer.sprite = Resources.Load<Sprite>("Sprites/Ship/Bclank");
-                    body.gameObject.transform.localScale = new Vector3(.13f, .13f, 1.0f);
+                    sprite_Renderer.transform.localScale = new Vector3(0.2f, 0.2f, 1.0f);
                     break;
 
 				case "Jupiter":
 					sprite_Renderer.sprite = Resources.Load<Sprite>("Sprites/Ship/Bjupiter");
-                    body.gameObject.transform.localScale = new Vector3(.45f, .45f, 1.0f);
-                    body.gameObject.transform.localRotation = new Quaternion(180, 0, 0, 0);
+                    sprite_Renderer.transform.localScale = new Vector3(0.465f, 0.465f, 1.0f);
+                    sprite_Renderer.transform.localRotation = new Quaternion(180, 0, 0, 0);
                     break;
 
 				case "Lock On":
@@ -323,6 +321,7 @@ public class Ship_Controls : MonoBehaviour
 
 				case "Mecha":
 					sprite_Renderer.sprite = Resources.Load<Sprite>("Sprites/Ship/Bmecha");
+					sprite_Renderer.transform.localScale = new Vector3(1.06f, 1.06f, 1.0f);
 					break;
 
 				case "SoulEater":
@@ -336,7 +335,7 @@ public class Ship_Controls : MonoBehaviour
 			{
 				case "Arbiter":
 					sprite_Renderer.sprite = Resources.Load<Sprite>("Sprites/Ship/Rarbiter");
-                    body.gameObject.transform.localScale = new Vector3(.3f, .3f, 1.0f);
+                    sprite_Renderer.transform.localScale = new Vector3(0.2925f, 0.2925f, 1.0f);
                     break;
 
 				case "Clank R7":
@@ -345,8 +344,8 @@ public class Ship_Controls : MonoBehaviour
 
 				case "Jupiter":
 					sprite_Renderer.sprite = Resources.Load<Sprite>("Sprites/Ship/Rjupiter");
-                    body.gameObject.transform.localScale = new Vector3(.45f, .45f, 1.0f);
-                    body.gameObject.transform.localRotation = new Quaternion(180, 0, 0, 0);
+                    sprite_Renderer.transform.localScale = new Vector3(0.465f, 0.465f, 1.0f);
+                    sprite_Renderer.transform.localRotation = new Quaternion(180, 0, 0, 0);
                     break;
 
 				case "Lock On":
