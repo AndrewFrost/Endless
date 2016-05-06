@@ -59,6 +59,10 @@ public class Health_Statistics : MonoBehaviour
 
 	private void Start()
 	{
+		if(this.gameObject.tag == "Ship" && this.GetComponent<Ship_Controls>().player_Controlled == true)
+		{
+			this.GetComponent<Ship_Controls>().main_hud.healthBar.value = this.hull_Integrity;
+		}
 		this.on_Hull_Hit_Particle_Systems = Ship_Controls.get_Valid_Particle_Systems_Array(this.on_Hull_Hit_Effects);
 		this.on_Hull_Hit_Emissions = new ParticleSystem.EmissionModule[this.on_Hull_Hit_Particle_Systems.Length];
 		for(int i = 0; i < this.on_Hull_Hit_Emissions.Length; i++)
@@ -138,6 +142,11 @@ public class Health_Statistics : MonoBehaviour
 
                 this.hull_Integrity = this.hull_Integrity - relative_Velocity_Magnitude * inverse_Relative_Mass * 0.25f;
 
+				if(this.gameObject.tag == "Ship" && this.GetComponent<Ship_Controls>().player_Controlled == true)
+				{
+					this.GetComponent<Ship_Controls>().main_hud.healthBar.value = this.hull_Integrity;
+				}
+
                 if (this.hull_Integrity <= 0)
                 {
                     this.handle_Death();
@@ -216,6 +225,11 @@ public class Health_Statistics : MonoBehaviour
                         hull_Damage_Suffered *= .25f;
 
 					this.hull_Integrity = this.hull_Integrity - (hull_Damage_Suffered - hull_Damage_Suffered * hull_Damage_Resistance);
+
+					if(this.gameObject.tag == "Ship" && this.GetComponent<Ship_Controls>().player_Controlled == true)
+					{
+						this.GetComponent<Ship_Controls>().main_hud.healthBar.value = this.hull_Integrity;
+					}
 
 					if(this.hull_Integrity <= 0)
 					{

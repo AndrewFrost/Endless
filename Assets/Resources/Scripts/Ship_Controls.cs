@@ -5,8 +5,6 @@ public struct Projectile_Settings
 {
 	[Tooltip("The name of the GameObject that will be instantiated on the corresponding fire action.")]
 	public string projectile;
-	[Tooltip("The amount of damage the projectile will deal when it collides with an enemy unit before modifiers.")]
-	public float projectile_Damage;	//No longer used, will need to do something differently with the LockOn
 	[Tooltip("The number of projectiles that will be produced on each fire action.")]
 	public int projectiles_Per_Burst;
 	[Tooltip("The amount of time that the ship will be unable to execute the corresponding fire action in seconds.")]
@@ -78,10 +76,10 @@ public class Ship_Controls : MonoBehaviour
 	public Transform center_Of_Mass;
 	public bool player_Controlled;
 
-	private Rigidbody2D rigid_Body_2D;
-
     [HideInInspector]
 	public Health_Statistics health_Statistics;
+
+	private Rigidbody2D rigid_Body_2D;
 
 	private ParticleSystem[] primary_Projectile_Particle_Systems;
 	private ParticleSystem.EmissionModule[] primary_Projectile_Emissions;
@@ -125,7 +123,7 @@ public class Ship_Controls : MonoBehaviour
 	private float[] right_Rotational_Thruster_Audio_Sources_Original_Volume;
 
 	private GameManager game_Manager;
-    private MainHUD main_hud;
+    public MainHUD main_hud;
     
     
 

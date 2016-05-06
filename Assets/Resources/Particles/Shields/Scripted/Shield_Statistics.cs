@@ -38,6 +38,10 @@ public class Shield_Statistics : MonoBehaviour {
         if (regenActive)
         {
             this.shield_Strength = Mathf.Min(this.shield_Strength + this.shield_Regeneration_Rate * Time.fixedDeltaTime, this.maximum_Shield_Strength);
+			if(this.gameObject.tag == "Ship" && this.GetComponent<Ship_Controls>().player_Controlled == true)
+			{
+				this.GetComponent<Ship_Controls>().main_hud.sheildBar.value = this.shield_Strength;
+			}
         }
 
         else if (!regenActive)
@@ -81,6 +85,10 @@ public class Shield_Statistics : MonoBehaviour {
             {
                 this.shield_Strength = 0;
             }
+			if(this.gameObject.tag == "Ship" && this.GetComponent<Ship_Controls>().player_Controlled == true)
+			{
+				this.GetComponent<Ship_Controls>().main_hud.sheildBar.value = this.shield_Strength;
+			}
 			shield_Regen_Start_Time = Time.fixedTime + shield_Regeneration_Delay;
 
 			regenActive = false;
@@ -113,6 +121,10 @@ public class Shield_Statistics : MonoBehaviour {
 					if(this.shield_Strength < 0)
 					{
 						this.shield_Strength = 0;
+					}
+					if(this.gameObject.tag == "Ship" && this.GetComponent<Ship_Controls>().player_Controlled == true)
+					{
+						this.GetComponent<Ship_Controls>().main_hud.sheildBar.value = this.shield_Strength;
 					}
 					this.projectile_Damage_Modifier = 0;
 				}
