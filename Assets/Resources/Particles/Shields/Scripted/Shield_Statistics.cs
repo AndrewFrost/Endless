@@ -26,6 +26,12 @@ public class Shield_Statistics : MonoBehaviour {
     public bool regenActive = true;
 	[HideInInspector]
 	public Health_Statistics.Team team = Health_Statistics.Team.None;
+	private Health_Statistics health_Statistics;
+
+	private void Start()
+	{
+		this.health_Statistics = this.GetComponent<Health_Statistics>();
+	}
 
     private void FixedUpdate()
     {
@@ -50,6 +56,17 @@ public class Shield_Statistics : MonoBehaviour {
     {
         if (collision.gameObject.tag != "Bullet" && collision.gameObject.tag != "Plasma" && collision.gameObject.tag != "Explosive")
         {
+			if(collision.gameObject.tag == "Ship")
+			{
+				PhotonPlayer ship_Owner = collision.gameObject.GetComponent<PhotonView>().owner;
+				if(ship_Owner != null && (this.team == Health_Statistics.Team.None || (Health_Statistics.Team)ship_Owner.customProperties["Team"] != this.team))
+				{
+					if(this.health_Statistics != null)
+					{
+						this.health_Statistics.last_Damaged_By = ship_Owner;
+					}
+				}
+			}
             float relative_Velocity_Magnitude = collision.relativeVelocity.magnitude;
             float inverse_Relative_Mass = 1.0f;     //Used to reduce damage on heavy objects, but is capped at 1 to avoid dealing extra damage to the lighter object. If no rigid body is present in either object, a value of 1 is used.
 
@@ -74,6 +91,13 @@ public class Shield_Statistics : MonoBehaviour {
 			PhotonPlayer projectile_Owner = projectile.GetComponent<PhotonView>().owner;
 			if(this.team == Health_Statistics.Team.None || (Health_Statistics.Team)projectile_Owner.customProperties["Team"] != this.team)
 			{
+				if(projectile_Owner != null && projectile_Owner != PhotonNetwork.player)
+				{
+					if(this.health_Statistics != null)
+					{
+						this.health_Statistics.last_Damaged_By = projectile_Owner;
+					}
+				}
 				if (projectile.tag == "Plasma")
 				{
 					this.projectile_Damage_Modifier = 1f;

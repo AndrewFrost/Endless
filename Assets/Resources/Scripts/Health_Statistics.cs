@@ -152,9 +152,25 @@ public class Health_Statistics : MonoBehaviour
 					{
 						this.on_Hull_Major_Damage_Audio_Sources[i].volume = this.on_Hull_Major_Damage_Audio_Sources_Original_Volume[i];
 					}
+					for(int i = 0; i < this.on_Hull_Minor_Damage_Emissions.Length; i++)
+					{
+						this.on_Hull_Minor_Damage_Emissions[i].enabled = false;
+                    }
+					for(int i = 0; i < this.on_Hull_Minor_Damage_Audio_Sources.Length; i++)
+					{
+						this.on_Hull_Minor_Damage_Audio_Sources[i].volume = 0.0f;
+					}
 				}
 				else if(this.hull_Integrity / this.maximum_Hull_Integrity <= 0.66667f)
 				{
+					for(int i = 0; i < this.on_Hull_Major_Damage_Emissions.Length; i++)
+					{
+						this.on_Hull_Major_Damage_Emissions[i].enabled = false;
+                    }
+					for(int i = 0; i < this.on_Hull_Major_Damage_Audio_Sources.Length; i++)
+					{
+						this.on_Hull_Major_Damage_Audio_Sources[i].volume = 0.0f;
+					}
 					for(int i = 0; i < this.on_Hull_Minor_Damage_Emissions.Length; i++)
 					{
 						this.on_Hull_Minor_Damage_Emissions[i].enabled = true;
@@ -162,6 +178,25 @@ public class Health_Statistics : MonoBehaviour
 					for(int i = 0; i < this.on_Hull_Minor_Damage_Audio_Sources.Length; i++)
 					{
 						this.on_Hull_Minor_Damage_Audio_Sources[i].volume = this.on_Hull_Minor_Damage_Audio_Sources_Original_Volume[i];
+					}
+				}
+				else
+				{
+					for(int i = 0; i < this.on_Hull_Major_Damage_Emissions.Length; i++)
+					{
+						this.on_Hull_Major_Damage_Emissions[i].enabled = false;
+                    }
+					for(int i = 0; i < this.on_Hull_Major_Damage_Audio_Sources.Length; i++)
+					{
+						this.on_Hull_Major_Damage_Audio_Sources[i].volume = 0;
+					}
+					for(int i = 0; i < this.on_Hull_Minor_Damage_Emissions.Length; i++)
+					{
+						this.on_Hull_Minor_Damage_Emissions[i].enabled = false;
+                    }
+					for(int i = 0; i < this.on_Hull_Minor_Damage_Audio_Sources.Length; i++)
+					{
+						this.on_Hull_Minor_Damage_Audio_Sources[i].volume = 0.0f;
 					}
 				}
             }
@@ -176,10 +211,9 @@ public class Health_Statistics : MonoBehaviour
 						this.last_Damaged_By = projectile_Owner;
 					}
 
-					float hull_Damage_Suffered;
-					hull_Damage_Suffered = projectile.damage;
-                    if (projectile.tag == "Bullet" && shieldStats.shield_Strength > 0)
-                        projectile.damage *= .25f;
+					float hull_Damage_Suffered = projectile.damage;
+                    if (projectile.tag == "Bullet" && shieldStats != null && shieldStats.shield_Strength > 0)
+                        hull_Damage_Suffered *= .25f;
 
 					this.hull_Integrity = this.hull_Integrity - (hull_Damage_Suffered - hull_Damage_Suffered * hull_Damage_Resistance);
 

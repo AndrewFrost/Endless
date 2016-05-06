@@ -625,6 +625,8 @@ public class Ship_Controls : MonoBehaviour
 		if(stream.isWriting == true)
 		{
 			stream.SendNext(this.is_Thrusting);
+			stream.SendNext(this.health_Statistics.hull_Integrity);
+			stream.SendNext(this.health_Statistics.shieldStats.shield_Strength);
 		}
 		else
 		{
@@ -634,67 +636,69 @@ public class Ship_Controls : MonoBehaviour
 				{
 					this.transform.position = this.transform.position + (Vector3)this.rigid_Body_2D.velocity * PhotonNetwork.GetPing() * 0.0008f;
 				}
-			}
-			this.is_Thrusting = (bool)stream.ReceiveNext();
-			if(this.is_Thrusting == true)
-			{
-				//Enable networked Ship Thruster Particle Effects
-				for (int i = 0; i < this.forward_Thruster_Emissions.Length; i++)
+				this.is_Thrusting = (bool)stream.ReceiveNext();
+				if(this.is_Thrusting == true)
 				{
-					this.forward_Thruster_Emissions[i].enabled = true;
-				}
-				for (int i = 0; i < this.left_Rotational_Thruster_Emissions.Length; i++)
-				{
-					this.left_Rotational_Thruster_Emissions[i].enabled = true;
-				}
-				for (int i = 0; i < this.right_Rotational_Thruster_Emissions.Length; i++)
-				{
-					this.right_Rotational_Thruster_Emissions[i].enabled = true;
-				}
+					//Enable networked Ship Thruster Particle Effects
+					for (int i = 0; i < this.forward_Thruster_Emissions.Length; i++)
+					{
+						this.forward_Thruster_Emissions[i].enabled = true;
+					}
+					for (int i = 0; i < this.left_Rotational_Thruster_Emissions.Length; i++)
+					{
+						this.left_Rotational_Thruster_Emissions[i].enabled = true;
+					}
+					for (int i = 0; i < this.right_Rotational_Thruster_Emissions.Length; i++)
+					{
+						this.right_Rotational_Thruster_Emissions[i].enabled = true;
+					}
 
-				//Enable networked Ship Thruster Sounds
-				for (int i = 0; i < this.forward_Thruster_Audio_Sources.Length; i++)
-				{
-					this.forward_Thruster_Audio_Sources[i].volume = this.forward_Thruster_Audio_Sources_Original_Volume[i];
+					//Enable networked Ship Thruster Sounds
+					for (int i = 0; i < this.forward_Thruster_Audio_Sources.Length; i++)
+					{
+						this.forward_Thruster_Audio_Sources[i].volume = this.forward_Thruster_Audio_Sources_Original_Volume[i];
+					}
+					for (int i = 0; i < this.left_Rotational_Thruster_Audio_Sources.Length; i++)
+					{
+						this.left_Rotational_Thruster_Audio_Sources[i].volume = this.left_Rotational_Thruster_Audio_Sources_Original_Volume[i];
+					}
+					for (int i = 0; i < this.right_Rotational_Thruster_Audio_Sources.Length; i++)
+					{
+						this.right_Rotational_Thruster_Audio_Sources[i].volume = this.right_Rotational_Thruster_Audio_Sources_Original_Volume[i];
+					}
 				}
-				for (int i = 0; i < this.left_Rotational_Thruster_Audio_Sources.Length; i++)
+				else
 				{
-					this.left_Rotational_Thruster_Audio_Sources[i].volume = this.left_Rotational_Thruster_Audio_Sources_Original_Volume[i];
-				}
-				for (int i = 0; i < this.right_Rotational_Thruster_Audio_Sources.Length; i++)
-				{
-					this.right_Rotational_Thruster_Audio_Sources[i].volume = this.right_Rotational_Thruster_Audio_Sources_Original_Volume[i];
-				}
-			}
-			else
-			{
-				//Disable networked Ship Thruster Particle Effects
-				for (int i = 0; i < this.forward_Thruster_Emissions.Length; i++)
-				{
-					this.forward_Thruster_Emissions[i].enabled = false;
-				}
-				for (int i = 0; i < this.left_Rotational_Thruster_Emissions.Length; i++)
-				{
-					this.left_Rotational_Thruster_Emissions[i].enabled = false;
-				}
-				for (int i = 0; i < this.right_Rotational_Thruster_Emissions.Length; i++)
-				{
-					this.right_Rotational_Thruster_Emissions[i].enabled = false;
-				}
+					//Disable networked Ship Thruster Particle Effects
+					for (int i = 0; i < this.forward_Thruster_Emissions.Length; i++)
+					{
+						this.forward_Thruster_Emissions[i].enabled = false;
+					}
+					for (int i = 0; i < this.left_Rotational_Thruster_Emissions.Length; i++)
+					{
+						this.left_Rotational_Thruster_Emissions[i].enabled = false;
+					}
+					for (int i = 0; i < this.right_Rotational_Thruster_Emissions.Length; i++)
+					{
+						this.right_Rotational_Thruster_Emissions[i].enabled = false;
+					}
 
-				//Disable networked Ship Thruster Sounds
-				for (int i = 0; i < this.forward_Thruster_Audio_Sources.Length; i++)
-				{
-					this.forward_Thruster_Audio_Sources[i].volume = 0.0f;
+					//Disable networked Ship Thruster Sounds
+					for (int i = 0; i < this.forward_Thruster_Audio_Sources.Length; i++)
+					{
+						this.forward_Thruster_Audio_Sources[i].volume = 0.0f;
+					}
+					for (int i = 0; i < this.left_Rotational_Thruster_Audio_Sources.Length; i++)
+					{
+						this.left_Rotational_Thruster_Audio_Sources[i].volume = 0.0f;
+					}
+					for (int i = 0; i < this.right_Rotational_Thruster_Audio_Sources.Length; i++)
+					{
+						this.right_Rotational_Thruster_Audio_Sources[i].volume = 0.0f;
+					}
 				}
-				for (int i = 0; i < this.left_Rotational_Thruster_Audio_Sources.Length; i++)
-				{
-					this.left_Rotational_Thruster_Audio_Sources[i].volume = 0.0f;
-				}
-				for (int i = 0; i < this.right_Rotational_Thruster_Audio_Sources.Length; i++)
-				{
-					this.right_Rotational_Thruster_Audio_Sources[i].volume = 0.0f;
-				}
+				this.health_Statistics.hull_Integrity = (float)stream.ReceiveNext();
+				this.health_Statistics.shieldStats.shield_Strength = (float)stream.ReceiveNext();
 			}
 		}
 	}
