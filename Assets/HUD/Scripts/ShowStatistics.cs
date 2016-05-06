@@ -57,6 +57,10 @@ public class ShowStatistics : MonoBehaviour
     private GameObject mainHUD;
     private MainHUD MH;
 
+    //gameMANGER
+    private GameObject GameMenuManager;
+    private GameManager scriptFinder;
+
 
 
 
@@ -67,6 +71,9 @@ public class ShowStatistics : MonoBehaviour
         mainHUD = GameObject.Find("MainHUDObject");
         MH = mainHUD.GetComponent<MainHUD>();
 
+        //open up gamemanager            
+        GameMenuManager = GameObject.Find("GameMenuManager");
+        scriptFinder = GameMenuManager.GetComponent<GameManager>();
 
         WinnerFound = false;
         WinName.gameObject.SetActive(false);
@@ -86,7 +93,7 @@ public class ShowStatistics : MonoBehaviour
         //get the length of playerList
         playerlist = PhotonNetwork.playerList;
 
-        Debug.Log("PlayerList size is " + playerlist.Length);
+        //Debug.Log("PlayerList size is " + playerlist.Length);
         
         //make certain buttons active
         switch (playerlist.Length)
@@ -769,6 +776,64 @@ public class ShowStatistics : MonoBehaviour
         }
         //end switch
 
+                if(u1.GetComponentInChildren<Text>().text == scriptFinder.returnUserName())
+                {
+                    u1.GetComponentInChildren<Image>().color = Color.yellow;
+                    k1.GetComponentInChildren<Image>().color = Color.yellow;
+                    d1.GetComponentInChildren<Image>().color = Color.yellow;
+                    d1.GetComponentInChildren<Text>().color = Color.black;
+                }
+                else if (u2.GetComponentInChildren<Text>().text == scriptFinder.returnUserName())
+                {
+                    u2.GetComponentInChildren<Image>().color = Color.yellow;
+                    k2.GetComponentInChildren<Image>().color = Color.yellow;
+                    d2.GetComponentInChildren<Image>().color = Color.yellow;
+                    d2.GetComponentInChildren<Text>().color = Color.black;
+                }
+                else if (u3.GetComponentInChildren<Text>().text == scriptFinder.returnUserName())
+                {
+                    u3.GetComponentInChildren<Image>().color = Color.yellow;
+                    k3.GetComponentInChildren<Image>().color = Color.yellow;
+                    d3.GetComponentInChildren<Image>().color = Color.yellow;
+                    d3.GetComponentInChildren<Text>().color = Color.black;
+                }
+                else if (u4.GetComponentInChildren<Text>().text == scriptFinder.returnUserName())
+                {
+                    u4.GetComponentInChildren<Image>().color = Color.yellow;
+                    k4.GetComponentInChildren<Image>().color = Color.yellow;
+                    d4.GetComponentInChildren<Image>().color = Color.yellow;
+                    d4.GetComponentInChildren<Text>().color = Color.black;
+                }
+                else if (u5.GetComponentInChildren<Text>().text == scriptFinder.returnUserName())
+                {
+                    u5.GetComponentInChildren<Image>().color = Color.yellow;
+                    k5.GetComponentInChildren<Image>().color = Color.yellow;
+                    d5.GetComponentInChildren<Image>().color = Color.yellow;
+                    d5.GetComponentInChildren<Text>().color = Color.black;
+                }
+                else if (u6.GetComponentInChildren<Text>().text == scriptFinder.returnUserName())
+                {
+                    u6.GetComponentInChildren<Image>().color = Color.yellow;
+                    k6.GetComponentInChildren<Image>().color = Color.yellow;
+                    d6.GetComponentInChildren<Image>().color = Color.yellow;
+                    d6.GetComponentInChildren<Text>().color = Color.black;
+                }
+                else if (u7.GetComponentInChildren<Text>().text == scriptFinder.returnUserName())
+                {
+                    u7.GetComponentInChildren<Image>().color = Color.yellow;
+                    k7.GetComponentInChildren<Image>().color = Color.yellow;
+                    d7.GetComponentInChildren<Image>().color = Color.yellow;
+                    d7.GetComponentInChildren<Text>().color = Color.black;
+                }
+                else if (u8.GetComponentInChildren<Text>().text == scriptFinder.returnUserName())
+                {
+                    u8.GetComponentInChildren<Image>().color = Color.yellow;
+                    k8.GetComponentInChildren<Image>().color = Color.yellow;
+                    d8.GetComponentInChildren<Image>().color = Color.yellow;
+                    d8.GetComponentInChildren<Text>().color = Color.black;
+                }
+             
+
 
     }
     public void CheckWins()
@@ -829,13 +894,14 @@ public class ShowStatistics : MonoBehaviour
 
 
     }
-
+   
     public void FinalSet()
     {
         
         GrabPlayerList();
         SetStats();
         CheckWins();
+
     
     
     }
