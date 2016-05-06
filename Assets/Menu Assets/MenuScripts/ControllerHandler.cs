@@ -843,7 +843,7 @@ public class ControllerHandler : MonoBehaviour
         }
 
         //your down traverse joystick
-        if ((Input.GetAxis("Vertical") == 1))
+        if ((Input.GetAxis("HUDvertical") == 1))
         {
 
             minimal += 0.17f;
@@ -882,7 +882,7 @@ public class ControllerHandler : MonoBehaviour
 
 
         //up joystick traverse
-        if (Input.GetAxis("Vertical") == -1)
+        if (Input.GetAxis("HUDvertical") == -1)
         {
             maximal -= 0.17f;
 
@@ -902,18 +902,36 @@ public class ControllerHandler : MonoBehaviour
         }
 
         //control menu select
-        if ((controlmenu == true && Input.GetKeyDown((KeyCode)script.userControlsKeyboard.Mselectmenu.keyCode)) ||
-            (controlmenu == true && Input.GetKeyDown((KeyCode)KeyCode.Return)) || (controlmenu == true && 
-            Input.GetKeyDown((KeyCode)KeyCode.Mouse0)) )
+       // if ((controlmenu == true && Input.GetKeyDown((KeyCode)script.userControlsKeyboard.Mselectmenu.keyCode)) ||
+          //  (controlmenu == true && Input.GetKeyDown((KeyCode)KeyCode.Return)) || (controlmenu == true && 
+            //Input.GetKeyDown((KeyCode)KeyCode.Mouse0)) )
+       // {
+            //for (int i = 0; i < theButton.Count; i++)
+            //{
+                //if (theButton[i].isActive == true)
+                //{
+                    //Debug.Log(theButton[i].button + " is being selected");
+                   // theButton[i].button.onClick.Invoke();
+                   // count = 0;
+                   // AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
+               // }
+
+          //  }
+
+       // }
+
+        if (Input.GetKeyDown((KeyCode)script.userControlsKeyboard.ACMselectmenu.keyCode))
         {
+            //Debug.Log("count is " + count);
             for (int i = 0; i < theButton.Count; i++)
             {
+
+
                 if (theButton[i].isActive == true)
                 {
                     //Debug.Log(theButton[i].button + " is being selected");
                     theButton[i].button.onClick.Invoke();
                     count = 0;
-                    AudioSource.PlayClipAtPoint(menuButton, this.transform.position);
                 }
 
             }

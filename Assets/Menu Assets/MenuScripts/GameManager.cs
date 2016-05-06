@@ -161,10 +161,61 @@ public class GameManager : MonoBehaviour
         StartCoroutine(GrabShipInfo());
         StartCoroutine(GrabControlInfo());
 
+        SetMappinvsViaScriptOnStart();
+
         
 
 	}
-	
+    public void SetMappinvsViaScriptOnStart()
+    {
+
+
+        //xbox
+        iverson.Xmoveleft = "LeftJoyStick";
+        iverson.Xmoveright = "LeftJoyStick";
+        iverson.Xmoveforward = "LeftJoyStick";
+        iverson.Xmoveback = "LeftJoyStick";
+        iverson.Xweapon1 = "A";
+        iverson.Xweapon2 = "B";
+        iverson.Xboost = "Right Bumper";
+        iverson.XselectIG = "A";
+        iverson.XbackM = "B";
+        iverson.XselectM = "Left Bumper";
+        iverson.XtraverseUPM = "D-Pad";
+        iverson.XtraverseDOWNM = "D-Pad";
+
+
+        //ps4
+        iverson.ps4moveleft = "LeftJoyStick";
+        iverson.ps4moveright = "LeftJoyStick";
+        iverson.ps4moveforward = "LeftJoyStick";
+        iverson.ps4moveback = "LeftJoyStick";
+        iverson.ps4weapon1 = "Square";
+        iverson.ps4weapon2 = "X";
+        iverson.ps4boost = "L1";
+        iverson.ps4selectIG = "R1";
+        iverson.ps4backM = "Circle";
+        iverson.ps4selectM = "L1";
+        iverson.ps4traverseUPM = "D-Pad";
+        iverson.ps4traverseDOWNM = "D-Pad";
+
+        //key
+        userControlsKeyboard.moveLeft.name = "A";
+        userControlsKeyboard.moveRight.name = "D";
+        userControlsKeyboard.moveBack.name = "S";
+        userControlsKeyboard.moveForward.name = "W";
+        userControlsKeyboard.weapon1.name = "Left Click";
+        userControlsKeyboard.weapon2.name = "Right Click";
+        userControlsKeyboard.boost.name = "Z";
+        userControlsKeyboard.SettingsSelect.name = "K";
+        userControlsKeyboard.Mbackmenu.name = "Escape";
+        userControlsKeyboard.Mselectmenu.name = "S";
+        userControlsKeyboard.MtraverseUp.name = "Up Arrow";
+        userControlsKeyboard.MtraverseDown.name = "Down Arrow";
+
+
+    }
+
 
 
     // Update is called once per frame

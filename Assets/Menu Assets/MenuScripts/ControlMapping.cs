@@ -215,7 +215,15 @@ public class ControlMapping : MonoBehaviour
             //open up gamemanager            
             GameMenuManager = GameObject.Find("GameMenuManager");
             scriptFinder = GameMenuManager.GetComponent<GameManager>();
-           
+            
+            
+            if(scriptFinder.iverson.Xmoveleft != "" && scriptFinder.iverson.ps4moveleft != "")
+            {
+                Debug.Log("--Mapping Controls Across Scenes--");
+                LoadMappingsAcrossScenes();
+
+            }
+            
                
             //create lists
             keyInfo = new System.Collections.Generic.List<MappingKeys>();
@@ -341,8 +349,8 @@ public class ControlMapping : MonoBehaviour
 
         //back
         FinalIndieMap.moveBack.name = backmap.GetComponentInChildren<Text>().text;
-        Debug.Log("FinalIndi " + FinalIndieMap.moveBack.name);
-        Debug.Log("BackMapButton " + backmap.GetComponentInChildren<Text>().text);
+        //Debug.Log("FinalIndi " + FinalIndieMap.moveBack.name);
+        //Debug.Log("BackMapButton " + backmap.GetComponentInChildren<Text>().text);
 
         if(returnCode(FinalIndieMap.moveBack.name, keyInfo) != 0)
         {
@@ -525,7 +533,7 @@ public class ControlMapping : MonoBehaviour
         othervalue4 = weapon1map.GetComponentInChildren<Text>().text;
         othervalue5 = weapon2map.GetComponentInChildren<Text>().text;
         othervalue6 = boostmap.GetComponentInChildren<Text>().text;
-        othervalue7 = settingsIGmap.GetComponentInChildren<Text>().text;
+       
 
         for(int i = 0; i < keyInfo.Count; i++)
         {
@@ -536,8 +544,7 @@ public class ControlMapping : MonoBehaviour
                 (othervalue3 == keyInfo[i].map) ||
                 (othervalue4 == keyInfo[i].map) ||
                 (othervalue5 == keyInfo[i].map) ||
-                (othervalue6 == keyInfo[i].map) ||
-                (othervalue7 == keyInfo[i].map))
+                (othervalue6 == keyInfo[i].map))
             {
 
                 keyInfo[i] = new MappingKeys(i, keyInfo[i].map, true, blackKeys[i]);
@@ -561,6 +568,7 @@ public class ControlMapping : MonoBehaviour
         string menuTUP = "";
         string menuTDOWN = "";
 
+        othervalue7 = settingsIGmap.GetComponentInChildren<Text>().text;
         menuSelect = MenuSelectb.GetComponentInChildren<Text>().text;
         menuBack = MenuBackb.GetComponentInChildren<Text>().text;
         menuTUP = MenuTraverseb.GetComponentInChildren<Text>().text;
@@ -572,13 +580,13 @@ public class ControlMapping : MonoBehaviour
             if ((menuSelect == MENUkeyInfo[x].map) ||
                (menuBack == MENUkeyInfo[x].map) ||
                (menuTUP == MENUkeyInfo[x].map) ||
-               (menuTDOWN == MENUkeyInfo[x].map))
+               (menuTDOWN == MENUkeyInfo[x].map) ||
+                (othervalue7 == MENUkeyInfo[x].map))
               
             {
 
                 MENUkeyInfo[x] = new MappingKeys(x, MENUkeyInfo[x].map, true, blackKeys[x]);
-                //Debug.Log("Value Is Named " + keyInfo[i].map);
-                //Debug.Log("Value Is Used " + keyInfo[i].used);
+             
             }
             else
             {
@@ -600,7 +608,6 @@ public class ControlMapping : MonoBehaviour
         //weapon & boost & settings IG
         weapon1p = weapon1mapPS4.GetComponentInChildren<Text>().text;
         weapon2p = weapon2mapPS4.GetComponentInChildren<Text>().text;
-        settingsIG = settingsIGPS4.GetComponentInChildren<Text>().text;
         thatBOOST = boostPS4.GetComponentInChildren<Text>().text;
 
 
@@ -609,7 +616,6 @@ public class ControlMapping : MonoBehaviour
 
             if(  (weapon1p == ps4keyInfo[z].map) || 
                  (weapon2p == ps4keyInfo[z].map) || 
-                 (settingsIG == ps4keyInfo[z].map) || 
                  (thatBOOST == ps4keyInfo[z].map) )
             {
                 ps4keyInfo[z] = new MappingKeys(z, ps4keyInfo[z].map, true, ps4keys[z]);
@@ -625,11 +631,12 @@ public class ControlMapping : MonoBehaviour
         //menu
         menubackp = MenuBackbPS4.GetComponentInChildren<Text>().text;
         menuselectp = MenuSelectbPS4.GetComponentInChildren<Text>().text;
+        settingsIG = settingsIGPS4.GetComponentInChildren<Text>().text;
 
         for (int k = 0; k < ps4keyInfoMenu.Count; k++)
         {
 
-            if ((menubackp == ps4keyInfoMenu[k].map) || (menuselectp == ps4keyInfoMenu[k].map))
+            if ((menubackp == ps4keyInfoMenu[k].map) || (menuselectp == ps4keyInfoMenu[k].map) || settingsIG == ps4keyInfoMenu[k].map)
             {
                 ps4keyInfoMenu[k] = new MappingKeys(k, ps4keyInfoMenu[k].map, true, ps4keys[k]);
             }
@@ -654,15 +661,14 @@ public class ControlMapping : MonoBehaviour
         weapon1xbox = weapon1X.GetComponentInChildren<Text>().text;
         weapon2xbox = weapon2X.GetComponentInChildren<Text>().text;
         boosttheX = boostX.GetComponentInChildren<Text>().text;
-        settingsIGxxx = settingsIGX.GetComponentInChildren<Text>().text;
+        //settingsIGxxx = settingsIGX.GetComponentInChildren<Text>().text;
 
         for (int zz = 0; zz < xboxkeyInfo.Count; zz++)
         {
 
             if ((weapon1xbox == xboxkeyInfo[zz].map) ||
                 (weapon2xbox == xboxkeyInfo[zz].map) ||
-                (boosttheX == xboxkeyInfo[zz].map) ||
-                (settingsIGxxx == xboxkeyInfo[zz].map))
+                (boosttheX == xboxkeyInfo[zz].map))
             {
                 xboxkeyInfo[zz] = new MappingKeys(zz, xboxkeyInfo[zz].map, true, xboxOnekeys[zz]);
             }
@@ -675,13 +681,14 @@ public class ControlMapping : MonoBehaviour
 
 
         //menu
+        settingsIGxxx = settingsIGX.GetComponentInChildren<Text>().text;
         Mselectxbox = MbackX.GetComponentInChildren<Text>().text;
         Mbackxbox = MSelX.GetComponentInChildren<Text>().text;
 
         for (int kk = 0; kk < xboxkeyInfoMenu.Count; kk++)
         {
 
-            if ((Mselectxbox == xboxkeyInfoMenu[kk].map) || (Mbackxbox == xboxkeyInfoMenu[kk].map))
+            if ((Mselectxbox == xboxkeyInfoMenu[kk].map) || (Mbackxbox == xboxkeyInfoMenu[kk].map) || (settingsIGxxx == xboxkeyInfoMenu[kk].map))
             {
                 xboxkeyInfoMenu[kk] = new MappingKeys(kk, xboxkeyInfoMenu[kk].map, true, xboxOnekeys[kk]);
             }
@@ -755,7 +762,7 @@ public class ControlMapping : MonoBehaviour
                     //SETTINGSIG
                 case "EditSettingsIG":
                     value = settingsIGmap.GetComponentInChildren<Text>().text;
-                    ActionBronsonButton(settingsIGmap, value, keyInfo);
+                    ActionBronsonButton(settingsIGmap, value, MENUkeyInfo);
                     break;
                 //menuSelect
                 case "EditMenuSelectB":
@@ -803,7 +810,7 @@ public class ControlMapping : MonoBehaviour
                 //SETTINGSIG
                 case "EditSettingsIG":
                     value = settingsIGPS4.GetComponentInChildren<Text>().text;
-                    ActionBronsonButton(settingsIGPS4, value, ps4keyInfo);
+                    ActionBronsonButton(settingsIGPS4, value, ps4keyInfoMenu);
                     break;
                 //menuSelect
                 case "EditMenuSelectB":
@@ -844,7 +851,7 @@ public class ControlMapping : MonoBehaviour
                 //SETTINGSIG
                 case "EditSettingsIG":
                     value = settingsIGX.GetComponentInChildren<Text>().text;
-                    ActionBronsonButton(settingsIGX, value, xboxkeyInfo);
+                    ActionBronsonButton(settingsIGX, value, xboxkeyInfoMenu);
                     break;
                 //menuSelect
                 case "EditMenuSelectB":
@@ -1334,6 +1341,8 @@ public class ControlMapping : MonoBehaviour
     }
     public void LoadMappingsAcrossScenes()
     { 
+        //not saving keyboard ones
+
     
         //get hud booleans here
         if (scriptFinder != null)
