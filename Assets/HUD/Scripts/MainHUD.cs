@@ -147,7 +147,7 @@ public class MainHUD : MonoBehaviour
 
        
         //get health
-        InvokeRepeating("findMainPlayer", 1, 1.0f);
+        InvokeRepeating("findMainPlayer", 1, 0.1f);
 	
 	}
 	
