@@ -5,10 +5,9 @@ public class killerBlackhole : MonoBehaviour {
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        other.gameObject.GetComponentInParent<Rigidbody2D>().drag = 0.5f;
-        Debug.Log(other.gameObject.transform.parent);
-        StartCoroutine(LerpFunction(.3f, other));
         other.gameObject.GetComponentInParent<Rigidbody2D>().isKinematic = true;
+        if ( other.gameObject.GetComponentInParent<Health_Statistics>() != null)
+            StartCoroutine(LerpFunction(.3f, other));
     }
 
     IEnumerator LerpFunction(float time, Collider2D other)
