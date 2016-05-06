@@ -76,7 +76,7 @@ public class AsteroidController : MonoBehaviour {
 			{
 				if((this.transform.position - (Vector3)this.rigid_Body_2D.velocity * PhotonNetwork.GetPing() * 0.001f).sqrMagnitude > 100.0f)	//If the asteroids's current position is 10 or more meters away from the predicted networked position, update the position.
 				{
-					this.transform.position = this.transform.position + (Vector3)this.rigid_Body_2D.velocity * PhotonNetwork.GetPing() * 0.0007f;
+					this.transform.position = this.transform.position + (Vector3)this.rigid_Body_2D.velocity * PhotonNetwork.GetPing() * 0.001f;
 				}
 			}
 		}
