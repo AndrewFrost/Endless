@@ -18,9 +18,9 @@ public class LockOn_Special : MonoBehaviour {
 	}
 	
 	// Update is called once per frame
-	void Update ()
+	void FixedUpdate ()
     {
-        if(Time.fixedTime > canFireDouble)
+        if(Time.fixedTime > canFireDouble && this.charging == true)
         {
             shipControls.fireDouble = true;
             charging = false;
