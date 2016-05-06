@@ -31,6 +31,10 @@ public class Shield_Statistics : MonoBehaviour {
 	private void Start()
 	{
 		this.health_Statistics = this.GetComponent<Health_Statistics>();
+		if(this.gameObject.tag == "Ship" && this.GetComponent<Ship_Controls>().player_Controlled == true)
+		{
+			this.GetComponent<Ship_Controls>().main_hud.sheildBar.value = this.shield_Strength;
+		}
 	}
 
     private void FixedUpdate()

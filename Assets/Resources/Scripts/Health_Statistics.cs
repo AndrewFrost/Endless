@@ -281,6 +281,10 @@ public class Health_Statistics : MonoBehaviour
 			}
 			if(this.GetComponent<PhotonView>().owner == PhotonNetwork.player)
 			{
+				this.hull_Integrity = 0.0f;
+				this.shieldStats.shield_Strength = 0.0f;
+				this.GetComponent<Ship_Controls>().main_hud.healthBar.value = this.hull_Integrity;
+				this.GetComponent<Ship_Controls>().main_hud.sheildBar.value = this.shieldStats.shield_Strength;
 				PhotonNetwork.Destroy(this.gameObject);
 			}
 		}
