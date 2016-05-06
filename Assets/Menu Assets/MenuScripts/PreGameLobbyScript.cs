@@ -308,14 +308,27 @@ public class PreGameLobbyScript : MonoBehaviour
     //ready for shuttle launch each user hits the im ready button
     public void EndlessFighterReady()
     {
-
-        PhotonNetwork.player.SetCustomProperties(new ExitGames.Client.Photon.Hashtable()
-        {
+		if((int)PhotonNetwork.room.customProperties["GameType"] == 1) //Asteroid level
+		{
+			PhotonNetwork.player.SetCustomProperties(new ExitGames.Client.Photon.Hashtable()
+			{
             
-            {"Ready", true},
-            {"Loaded", false }
+				{"Ready", true},
+				{"Loaded", false }
         
-        });
+			});
+		}
+		else if((int)PhotonNetwork.room.customProperties["GameType"] == 2 && ((bool)PhotonNetwork.player.customProperties["Blue"] == true || (bool)PhotonNetwork.player.customProperties["Red"] == true))
+		{
+			PhotonNetwork.player.SetCustomProperties(new ExitGames.Client.Photon.Hashtable()
+			{
+            
+				{"Ready", true},
+				{"Loaded", false }
+        
+			});
+		}
+
 
         
 
@@ -334,7 +347,17 @@ public class PreGameLobbyScript : MonoBehaviour
             {
                 if ((bool)playerlist[i].customProperties["Ready"] == true)
                 {
-                    finalLauncher++;
+					if((int)PhotonNetwork.room.customProperties["GameType"] == 1)
+					{
+			            finalLauncher++;
+					}
+					else
+					{
+						if((bool)PhotonNetwork.playerList[i].customProperties["Red"] == true || (bool)PhotonNetwork.playerList[i].customProperties["Blue"] == true)
+						{
+							finalLauncher++;
+						}
+					}
                 }
                 
 
