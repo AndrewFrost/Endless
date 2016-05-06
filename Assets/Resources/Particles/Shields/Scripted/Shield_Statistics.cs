@@ -11,13 +11,13 @@ public class Shield_Statistics : MonoBehaviour {
     public float shield_Strength;
     public float shield_Regeneration_Rate;
 
-    [Header("On-hit particle and sound effects")]
-    public GameObject[] shield_Active_Effects;
-    public GameObject[] on_Shield_Regenerating_Effects;
-    public GameObject[] on_Shield_Reached_Max_Effects;
-    public GameObject[] on_Shield_Hit_Effects;
-    public GameObject[] on_Shield_Depleted_Effects;
-    public GameObject[] on_Shield_Beginning_Regeneration_Effects;
+    //[Header("On-hit particle and sound effects")]
+    //public GameObject[] shield_Active_Effects;
+    //public GameObject[] on_Shield_Regenerating_Effects;
+    //public GameObject[] on_Shield_Reached_Max_Effects;
+    //public GameObject[] on_Shield_Hit_Effects;
+    //public GameObject[] on_Shield_Depleted_Effects;
+    //public GameObject[] on_Shield_Beginning_Regeneration_Effects;
 
     [Header("Time handlers")]
     public float shield_Regeneration_Delay;
