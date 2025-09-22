@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using System.Collections;
 using UnityEngine.UI;
+using UnityEngine.Video;
 
 //[RequireComponent(typeof(AudioSource))]
 
@@ -8,15 +9,16 @@ public class HangarClipPlay : MonoBehaviour
 {
 
 
-   
-  
-    //public MovieTexture movie;
-    public MovieTexture MechaMovie;
-    public MovieTexture JupiterMovie;
-    public MovieTexture SoulMovie;
-    public MovieTexture LockOnMovie;
-    public MovieTexture ArbiterMovie;
-    public MovieTexture ClankMovie;
+
+
+    //public VideoClip movie;
+    public VideoPlayer video_Player;
+    public VideoClip MechaMovie;
+    public VideoClip JupiterMovie;
+    public VideoClip SoulMovie;
+    public VideoClip LockOnMovie;
+    public VideoClip ArbiterMovie;
+    public VideoClip ClankMovie;
     //private AudioSource audio;
 
     //clips
@@ -33,93 +35,63 @@ public class HangarClipPlay : MonoBehaviour
 
 	}
 
-    public void PlayMovie(MovieTexture ActiveMovie)
+    public void PlayMovie()
     {
-
-        ActiveMovie.Play();
-        ActiveMovie.loop = true;
+//        Debug.Log("Hangar movie is playing");
+        video_Player.Play();
+//        video_Player.targetMaterialRenderer = GetComponent<Renderer>();
+//        video_Player.targetMaterialProperty = "_MainTex";
+//        video_Player.isLooping = true;
+//        ActiveMovie.Play();
+//        ActiveMovie.isLooping = true;
     
+    }
+
+    public void StopPlayingMovie()
+    {
+        video_Player.Stop();
     }
     public void LockAndLoadShip()
     {
         
        
 
-        if (SR.returnCurrentShipName().Equals("Lock On"))
+        if (GameManager.game_Manager_Reference.returnNameofShip().Equals("Lock On"))
         {
             Debug.Log("Lock on is active");
-            GetComponent<RawImage>().texture = LockOnMovie as MovieTexture;
-            PlayMovie(LockOnMovie);
-            SoulMovie.Stop();
-            ArbiterMovie.Stop();
-            JupiterMovie.Stop();
-            MechaMovie.Stop();
-            ClankMovie.Stop();
-           
+            video_Player.clip = LockOnMovie;
+            PlayMovie();
         }
-        else if (SR.returnCurrentShipName().Equals("Arbiter"))
+        else if (GameManager.game_Manager_Reference.returnNameofShip().Equals("Arbiter"))
         {
-           Debug.Log("Arbiter is active");
-           GetComponent<RawImage>().texture = ArbiterMovie as MovieTexture;
-           PlayMovie(ArbiterMovie);
-           SoulMovie.Stop();
-           LockOnMovie.Stop();
-           JupiterMovie.Stop();
-           MechaMovie.Stop();
-           ClankMovie.Stop();
-           
+            Debug.Log("Arbiter is active");
+            video_Player.clip = ArbiterMovie;
+            PlayMovie();
         }
-        else if (SR.returnCurrentShipName().Equals("Mecha"))
+        else if (GameManager.game_Manager_Reference.returnNameofShip().Equals("Mecha"))
         {
             Debug.Log("Mecha is active");
-            GetComponent<RawImage>().texture = MechaMovie as MovieTexture;
-            PlayMovie(MechaMovie);
-            SoulMovie.Stop();
-            LockOnMovie.Stop();
-            JupiterMovie.Stop();
-            ArbiterMovie.Stop();
-            ClankMovie.Stop();
+            video_Player.clip = MechaMovie;
+            PlayMovie();
             
         }
-        else if (SR.returnCurrentShipName().Equals("Jupiter"))
+        else if (GameManager.game_Manager_Reference.returnNameofShip().Equals("Jupiter"))
         {
             Debug.Log("Jupiter is active");
-            GetComponent<RawImage>().texture = JupiterMovie as MovieTexture;
-            PlayMovie(JupiterMovie);
-            SoulMovie.Stop();
-            LockOnMovie.Stop();
-            MechaMovie.Stop();
-            ArbiterMovie.Stop();
-            ClankMovie.Stop();
-            
-
+            video_Player.clip = JupiterMovie;
+            PlayMovie();
         }
-        else if (SR.returnCurrentShipName().Equals("SoulEater"))
+        else if (GameManager.game_Manager_Reference.returnNameofShip().Equals("SoulEater"))
         {
             Debug.Log("SoulEater is active");
-            GetComponent<RawImage>().texture = SoulMovie as MovieTexture;
-            PlayMovie(SoulMovie);
-            JupiterMovie.Stop();
-            LockOnMovie.Stop();
-            MechaMovie.Stop();
-            ArbiterMovie.Stop();
-            ClankMovie.Stop();
-            
-
+            video_Player.clip = SoulMovie;
+            PlayMovie();
         }
-        else if (SR.returnCurrentShipName().Equals("Clank R7"))
+        else if (GameManager.game_Manager_Reference.returnNameofShip().Equals("Clank R7"))
         {
             Debug.Log("Clank is Active");
-            GetComponent<RawImage>().texture = ClankMovie as MovieTexture;
-            PlayMovie(ClankMovie);
-            JupiterMovie.Stop();
-            LockOnMovie.Stop();
-            MechaMovie.Stop();
-            ArbiterMovie.Stop();
-            SoulMovie.Stop();
-            
-
-
+            video_Player.clip = ClankMovie;
+            PlayMovie();
         }
     
     
@@ -133,46 +105,46 @@ public class HangarClipPlay : MonoBehaviour
         if (SR.returnCurrentShipName().Equals("Lock On"))
         {
             Debug.Log("Lock on is active");
-            GetComponent<RawImage>().texture = LockOnMovie as MovieTexture;
-            PlayMovie(LockOnMovie);
+            video_Player.clip = LockOnMovie;
+            PlayMovie();
             //LockOnMovie.Play();
 
         }
         else if (SR.returnCurrentShipName().Equals("Arbiter"))
         {
             Debug.Log("Arbiter is active");
-            GetComponent<RawImage>().texture = ArbiterMovie as MovieTexture;
-            PlayMovie(ArbiterMovie);
+            video_Player.clip = ArbiterMovie;
+            PlayMovie();
             //ArbiterMovie.Play();
         }
         else if (SR.returnCurrentShipName().Equals("Mecha"))
         {
             Debug.Log("Mecha is active");
-            GetComponent<RawImage>().texture = MechaMovie as MovieTexture;
-            PlayMovie(MechaMovie);
+            video_Player.clip = MechaMovie;
+            PlayMovie();
             //MechaMovie.Play();
         }
         else if (SR.returnCurrentShipName().Equals("Jupiter"))
         {
             Debug.Log("Jupiter is active");
-            GetComponent<RawImage>().texture = JupiterMovie as MovieTexture;
-            PlayMovie(JupiterMovie);
+            video_Player.clip = JupiterMovie;
+            PlayMovie();
             //JupiterMovie.Play();
 
         }
         else if (SR.returnCurrentShipName().Equals("SoulEater"))
         {
             Debug.Log("SoulEater is active");
-            GetComponent<RawImage>().texture = SoulMovie as MovieTexture;
-            PlayMovie(SoulMovie);
+            video_Player.clip = SoulMovie;
+            PlayMovie();
             //SoulMovie.Play();
 
         }
         else if (SR.returnCurrentShipName().Equals("Clank R7"))
         {
             Debug.Log("Clank is Active");
-            GetComponent<RawImage>().texture = ClankMovie as MovieTexture;
-            PlayMovie(ClankMovie);
+            video_Player.clip = ClankMovie;
+            PlayMovie();
             //SoulMovie.Play();
 
         }

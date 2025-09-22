@@ -4,16 +4,15 @@
 // <copyright company="Exit Games GmbH">Photon Chat Api - Copyright (C) 2014 Exit Games GmbH</copyright>
 // ----------------------------------------------------------------------------------------------------------------------
 
+using System;
+using System.Diagnostics;
+using System.Collections.Generic;
+using ExitGames.Client.Photon;
+using ExitGames.Client.Photon.Chat;
+
 #if UNITY_3_5 || UNITY_4 || UNITY_4_1 || UNITY_4_2 || UNITY_4_3 || UNITY_4_4 || UNITY_4_5 || UNITY_4_6 || UNITY_5 || UNITY_5_0
 #define UNITY
 #endif
-
-namespace ExitGames.Client.Photon.Chat
-{
-    using System;
-    using System.Diagnostics;
-    using System.Collections.Generic;
-    using ExitGames.Client.Photon;
 
     /// <summary>Central class of the Photon Chat API to connect, handle channels and messages.</summary>
     /// <remarks>
@@ -943,4 +942,3 @@ namespace ExitGames.Client.Photon.Chat
 
         #endregion
     }
-}

@@ -52,7 +52,7 @@ namespace Tiled2Unity
 
             // Opening the XDocument itself can be expensive so start the progress bar just before we start
             importStatus.StartProgressBar(xmlPath);
-            importStatus.XmlDocument = XDocument.Load(xmlPath);
+//            importStatus.XmlDocument = XDocument.Load(xmlPath);
 
             importStatus.numberOfElements = importStatus.XmlDocument.Element("Tiled2Unity").Elements().Count();
             importStatus.IncrementProgressBar(xmlPath);
@@ -85,7 +85,7 @@ namespace Tiled2Unity
         // In case this behaviour leaks out of an import and into the runtime, complain.
         private void Update()
         {
-            Debug.LogErrorFormat("ImportBehaviour {0} left in scene after importing. Check if import was successful and remove this object from scene {1}", this.ImportName, this.gameObject.name);
+//            Debug.LogErrorFormat("ImportBehaviour {0} left in scene after importing. Check if import was successful and remove this object from scene {1}", this.ImportName, this.gameObject.name);
         }
 
     }

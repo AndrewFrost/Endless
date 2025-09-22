@@ -35,7 +35,7 @@ public class PhotonRigidbody2DView : MonoBehaviour
         {
             if( m_SynchronizeVelocity == true )
             {
-                stream.SendNext( m_Body.velocity );
+                stream.SendNext( m_Body.linearVelocity );
             }
 
             if( m_SynchronizeAngularVelocity == true )
@@ -47,7 +47,7 @@ public class PhotonRigidbody2DView : MonoBehaviour
         {
             if( m_SynchronizeVelocity == true )
             {
-                m_Body.velocity = (Vector2)stream.ReceiveNext();
+                m_Body.linearVelocity = (Vector2)stream.ReceiveNext();
             }
 
             if( m_SynchronizeAngularVelocity == true )

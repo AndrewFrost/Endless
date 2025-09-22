@@ -1,6 +1,8 @@
 ﻿using UnityEngine;
 using System.Collections;
 using UnityEngine.UI;
+using System.Security.Cryptography.X509Certificates;
+using UnityEngine.Video;
 
 public class ETSController : MonoBehaviour 
 {
@@ -11,6 +13,7 @@ public class ETSController : MonoBehaviour
     public Text GameD;
     public Button FFA;
     public Button TD;
+    public HangarClipPlay hangar_Video_Clip_Script;
     private int once;
     private bool displayed;
     private string FFAd = "Every player for themselves in free for all combat. The battles take place in the Bohemian Asteroid Field. First player to 20 kills takes home the skulls.";
@@ -33,10 +36,7 @@ public class ETSController : MonoBehaviour
         GameMenuManager = GameObject.Find("GameMenuManager");
         script = GameMenuManager.GetComponent<GameManager>();
 
-        GCP = GameObject.Find("ClipImage");
-        clips = GCP.GetComponent<GameModeClipPLay>();
-
-        //clips.PlayMovie();
+//        hangar_Video_Clip_Script.LockAndLoadShip();
         
         //GameD.text = FFAd;
 	}
@@ -48,8 +48,8 @@ public class ETSController : MonoBehaviour
     }
     public void StopClips()
     {
-        clips.FFAmovie.Stop();
-        clips.TDmovie.Stop();
+
+        hangar_Video_Clip_Script.StopPlayingMovie();
     }
 	
 	// Update is called once per frame
@@ -82,8 +82,7 @@ public class ETSController : MonoBehaviour
     {
         FFA.Select();
         ModeType.text = "GameType: FFA";
-        clips.FFAmovie.Stop();
-        clips.TDmovie.Stop();
+        clips.video_Player.Stop();
         PlayClip();
 
     }
@@ -91,8 +90,7 @@ public class ETSController : MonoBehaviour
     {
         TD.Select();
         ModeType.text = "GameType: Team Deathmatch";
-        clips.FFAmovie.Stop();
-        clips.TDmovie.Stop();
+        clips.video_Player.Stop();
         PlayClip();
     }
     public void DetermineText()

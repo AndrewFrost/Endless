@@ -182,9 +182,9 @@ public class PhotonViewHandler : EditorWindow
 
         foreach (string scene in scenes)
         {
-            EditorSceneManager.OpenScene(scene);
+//            EditorSceneManager.OpenScene(scene);
             PhotonViewHandler.HierarchyChange();//NOTE: most likely on load also triggers a hierarchy change
-            EditorSceneManager.SaveOpenScenes();
+//            EditorSceneManager.SaveOpenScenes();
         }
 
         Debug.Log("Corrected scene views where needed.");
