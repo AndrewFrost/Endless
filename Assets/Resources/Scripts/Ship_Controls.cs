@@ -466,7 +466,7 @@ public class Ship_Controls : MonoBehaviour
                     for (int i = 0; i < this.primary_Projectile_Settings.projectiles_Per_Burst; i++)
                     {
                         GameObject primary_Projectile = PhotonNetwork.Instantiate(this.primary_Projectile_Settings.projectile, this.primary_Projectile_Settings.projectile_Locations_And_Effects[this.primary_Projectile_Settings.projectile_Sequence_Number].transform.position, this.primary_Projectile_Settings.projectile_Locations_And_Effects[this.primary_Projectile_Settings.projectile_Sequence_Number].transform.rotation, 0);
-                        primary_Projectile.GetComponent<Rigidbody2D>().velocity = this.rigid_Body_2D.velocity + this.primary_Projectile_Settings.projectile_Initial_Velocity * new Vector2(primary_Projectile.gameObject.transform.up.x, primary_Projectile.gameObject.transform.up.y).normalized;//May be already normalized
+                        primary_Projectile.GetComponent<Rigidbody2D>().linearVelocity = this.rigid_Body_2D.linearVelocity + this.primary_Projectile_Settings.projectile_Initial_Velocity * new Vector2(primary_Projectile.gameObject.transform.up.x, primary_Projectile.gameObject.transform.up.y).normalized;//May be already normalized
                         //primary_Projectile.GetComponent<Projectile>().damage = this.primary_Projectile_Settings.projectile_Damage;
 						primary_Projectile.GetComponent<PhotonView>().TransferOwnership(PhotonNetwork.player);
                         primary_Projectile.GetComponent<Projectile>().duration = this.primary_Projectile_Settings.projectile_Duration;
@@ -519,7 +519,7 @@ public class Ship_Controls : MonoBehaviour
                     for (int i = 0; i < this.secondary_Projectile_Settings.projectiles_Per_Burst; i++)
                     {
                         GameObject secondary_Projectile = PhotonNetwork.Instantiate(this.secondary_Projectile_Settings.projectile, this.secondary_Projectile_Settings.projectile_Locations_And_Effects[this.secondary_Projectile_Settings.projectile_Sequence_Number].transform.position, this.secondary_Projectile_Settings.projectile_Locations_And_Effects[this.secondary_Projectile_Settings.projectile_Sequence_Number].transform.rotation, 0);
-                        secondary_Projectile.GetComponent<Rigidbody2D>().velocity = this.rigid_Body_2D.velocity + this.secondary_Projectile_Settings.projectile_Initial_Velocity * new Vector2(secondary_Projectile.gameObject.transform.up.x, secondary_Projectile.gameObject.transform.up.y).normalized;//May be already normalized
+                        secondary_Projectile.GetComponent<Rigidbody2D>().linearVelocity = this.rigid_Body_2D.linearVelocity + this.secondary_Projectile_Settings.projectile_Initial_Velocity * new Vector2(secondary_Projectile.gameObject.transform.up.x, secondary_Projectile.gameObject.transform.up.y).normalized;//May be already normalized
                         //secondary_Projectile.GetComponent<Projectile>().damage = this.secondary_Projectile_Settings.projectile_Damage;
                         secondary_Projectile.GetComponent<Projectile>().duration = this.secondary_Projectile_Settings.projectile_Duration;
                         secondary_Projectile.GetComponent<Projectile>().local_Projectile = true;
@@ -596,9 +596,9 @@ public class Ship_Controls : MonoBehaviour
 
             this.rigid_Body_2D.AddForce(leftJoystick * this.rate_Of_Acceleration * this.rigid_Body_2D.mass);
 
-            if (this.rigid_Body_2D.velocity.sqrMagnitude > this.maximum_Ship_Velocity_Squared)
+            if (this.rigid_Body_2D.linearVelocity.sqrMagnitude > this.maximum_Ship_Velocity_Squared)
             {
-                this.rigid_Body_2D.AddForce(((this.rigid_Body_2D.velocity.normalized * this.maximum_Ship_Velocity) - this.rigid_Body_2D.velocity) * this.rigid_Body_2D.mass / Time.fixedDeltaTime);
+                this.rigid_Body_2D.AddForce(((this.rigid_Body_2D.linearVelocity.normalized * this.maximum_Ship_Velocity) - this.rigid_Body_2D.linearVelocity) * this.rigid_Body_2D.mass / Time.fixedDeltaTime);
             }
 
             if (Mathf.Abs(leftJoystick.x) > 0.01 || Mathf.Abs(leftJoystick.y) > 0.01)
@@ -630,9 +630,9 @@ public class Ship_Controls : MonoBehaviour
 		{
 			if(this.rigid_Body_2D != null)
 			{
-				if((this.transform.position - (Vector3)this.rigid_Body_2D.velocity * PhotonNetwork.GetPing() * 0.0008f).sqrMagnitude > 100.0f)	//If the ship's current position is 10 or more meters away from the predicted networked position, update the position. Predictions use 80% of the current velocity to not overestimate quick changes in acceleration.
+				if((this.transform.position - (Vector3)this.rigid_Body_2D.linearVelocity * PhotonNetwork.GetPing() * 0.0008f).sqrMagnitude > 100.0f)	//If the ship's current position is 10 or more meters away from the predicted networked position, update the position. Predictions use 80% of the current velocity to not overestimate quick changes in acceleration.
 				{
-					this.transform.position = this.transform.position + (Vector3)this.rigid_Body_2D.velocity * PhotonNetwork.GetPing() * 0.0008f;
+					this.transform.position = this.transform.position + (Vector3)this.rigid_Body_2D.linearVelocity * PhotonNetwork.GetPing() * 0.0008f;
 				}
 				this.is_Thrusting = (bool)stream.ReceiveNext();
 				if(this.is_Thrusting == true)

@@ -5,7 +5,7 @@ public class Blackhole : MonoBehaviour {
 
     void OnTriggerEnter2D ( Collider2D other )
     {
-        other.gameObject.GetComponentInParent<Rigidbody2D>().drag = 0.5f;
+        other.gameObject.GetComponentInParent<Rigidbody2D>().linearDamping = 0.5f;
     }
 
     void OnTriggerStay2D (Collider2D other)

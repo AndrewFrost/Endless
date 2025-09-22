@@ -17,6 +17,8 @@ using System.Text.RegularExpressions;
 
 public class PhotonConverter : Photon.MonoBehaviour
 {
+    public static object NetworkStateSynchronization { get; private set; }
+
     public static void RunConversion()
     {
         //Ask if user has made a backup.
@@ -43,7 +45,7 @@ public class PhotonConverter : Photon.MonoBehaviour
         Output(EditorApplication.timeSinceStartup + " Started conversion of Unity networking -> Photon");
 
         //Ask to save current scene (optional)
-        EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo();
+//        EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo();
 
         EditorUtility.DisplayProgressBar("Converting..", "Starting.", 0);
 
@@ -92,17 +94,17 @@ public class PhotonConverter : Photon.MonoBehaviour
         string[] sceneFiles = Directory.GetFiles("Assets/", "*.unity", SearchOption.AllDirectories);
         foreach (string sceneName in sceneFiles)
         {
-            EditorSceneManager.OpenScene(sceneName);
+ //           EditorSceneManager.OpenScene(sceneName);
             EditorUtility.DisplayProgressBar("Converting..", "Scene:" + sceneName, 0.2f);
 
-            int converted2 = ConvertNetworkView((NetworkView[])GameObject.FindObjectsOfType(typeof(NetworkView)), true);
-            if (converted2 > 0)
+//            int converted2 = ConvertNetworkView((NetworkView[])GameObject.FindObjectsOfType(typeof(NetworkView)), true);
+//            if (converted2 > 0)
             {
                 //This will correct all prefabs: The prefabs have gotten new components, but the correct ID's were lost in this case
                 PhotonViewHandler.HierarchyChange();    //TODO: most likely this is triggered on change or on save
 
-                Output("Replaced " + converted2 + " NetworkViews with PhotonViews in scene: " + sceneName);
-                EditorSceneManager.SaveOpenScenes();
+//                Output("Replaced " + converted2 + " NetworkViews with PhotonViews in scene: " + sceneName);
+//                EditorSceneManager.SaveOpenScenes();
             }
         }
 
@@ -384,7 +386,7 @@ public class PhotonConverter : Photon.MonoBehaviour
         for (int i = netViews.Length - 1; i >= 0; i--)
         {
             NetworkView netView = netViews[i];
-            PhotonView view = netView.gameObject.AddComponent<PhotonView>();
+//            PhotonView view = netView.gameObject.AddComponent<PhotonView>();
             if (isScene)
             {
                 //Get scene ID
@@ -393,12 +395,12 @@ public class PhotonConverter : Photon.MonoBehaviour
                 str = str.Substring(0, firstSpace);
                 int oldViewID = int.Parse(str);
 
-                view.viewID = oldViewID;
-                EditorUtility.SetDirty(view);
-                EditorUtility.SetDirty(view.gameObject);
+//                view.viewID = oldViewID;
+//                EditorUtility.SetDirty(view);
+//                EditorUtility.SetDirty(view.gameObject);
             }
-            view.observed = netView.observed;
-            if (netView.stateSynchronization == NetworkStateSynchronization.Unreliable)
+//            view.observed = netView.observed;
+/*            if (netView.stateSynchronization == NetworkStateSynchronization.Unreliable)
             {
                 view.synchronization = ViewSynchronization.Unreliable;
             }
@@ -409,13 +411,18 @@ public class PhotonConverter : Photon.MonoBehaviour
             else
             {
                 view.synchronization = ViewSynchronization.Off;
-            }
+            }*/
             DestroyImmediate(netView, true);
         }
         AssetDatabase.Refresh();
         AssetDatabase.SaveAssets();
 
         return netViews.Length;
+    }
+
+    private static void DestroyImmediate(NetworkView netView, bool v)
+    {
+        throw new System.NotImplementedException();
     }
 
     static void Output(string str)

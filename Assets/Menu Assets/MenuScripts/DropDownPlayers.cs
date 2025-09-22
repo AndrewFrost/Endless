@@ -48,17 +48,17 @@ public class DropDownPlayers : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
         if(gameObject.name == "DropDownBlue")
         {
-            container = transform.FindChild("ContainerBlue").GetComponent<RectTransform>();
+            container = transform.Find("ContainerBlue").GetComponent<RectTransform>();
             blue = true;
         }
         else if(gameObject.name == "DropDownPlayersFFA")
         {
-            container = transform.FindChild("Container").GetComponent<RectTransform>();
+            container = transform.Find("Container").GetComponent<RectTransform>();
             ffa = true;
         }
         else if(gameObject.name == "DropDownRed")
         {
-            container = transform.FindChild("ContainerRed").GetComponent<RectTransform>();
+            container = transform.Find("ContainerRed").GetComponent<RectTransform>();
             red = true;
         }
 

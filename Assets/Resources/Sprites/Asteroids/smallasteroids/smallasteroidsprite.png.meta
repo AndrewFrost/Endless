@@ -1,113 +1,306 @@
 fileFormatVersion: 2
 guid: 3d0c382456a637e4dbb880b57eee30c7
-timeCreated: 1459192129
-licenseType: Free
 TextureImporter:
-  fileIDToRecycleName:
-    21300000: smallasteroidsprite_0
-    21300002: smallasteroidsprite_1
-    21300004: smallasteroidsprite_2
-    21300006: smallasteroidsprite_3
-    21300008: smallasteroidsprite_4
-    21300010: smallasteroidsprite_5
-    21300012: smallasteroidsprite_6
-    21300014: smallasteroidsprite_7
-    21300016: smallasteroidsprite_8
-    21300018: smallasteroidsprite_9
-    21300020: smallasteroidsprite_10
-    21300022: smallasteroidsprite_11
-    21300024: smallasteroidsprite_12
-    21300026: smallasteroidsprite_13
-    21300028: smallasteroidsprite_14
-    21300030: smallasteroidsprite_15
-    21300032: smallasteroidsprite_16
-    21300034: smallasteroidsprite_17
-    21300036: smallasteroidsprite_18
-    21300038: smallasteroidsprite_19
-    21300040: smallasteroidsprite_20
-    21300042: smallasteroidsprite_21
-    21300044: smallasteroidsprite_22
-    21300046: smallasteroidsprite_23
-    21300048: smallasteroidsprite_24
-    21300050: smallasteroidsprite_25
-    21300052: smallasteroidsprite_26
-    21300054: smallasteroidsprite_27
-    21300056: smallasteroidsprite_28
-    21300058: smallasteroidsprite_29
-    21300060: smallasteroidsprite_30
-    21300062: smallasteroidsprite_31
-    21300064: smallasteroidsprite_32
-    21300066: smallasteroidsprite_33
-    21300068: smallasteroidsprite_34
-    21300070: smallasteroidsprite_35
-    21300072: smallasteroidsprite_36
-    21300074: smallasteroidsprite_37
-    21300076: smallasteroidsprite_38
-    21300078: smallasteroidsprite_39
-    21300080: smallasteroidsprite_40
-    21300082: smallasteroidsprite_41
-    21300084: smallasteroidsprite_42
-    21300086: smallasteroidsprite_43
-    21300088: smallasteroidsprite_44
-    21300090: smallasteroidsprite_45
-    21300092: smallasteroidsprite_46
-    21300094: smallasteroidsprite_47
-    21300096: smallasteroidsprite_48
-    21300098: smallasteroidsprite_49
-    21300100: smallasteroidsprite_50
-    21300102: smallasteroidsprite_51
-    21300104: smallasteroidsprite_52
-    21300106: smallasteroidsprite_53
-    21300108: smallasteroidsprite_54
-    21300110: smallasteroidsprite_55
-    21300112: smallasteroidsprite_56
-    21300114: smallasteroidsprite_57
-    21300116: smallasteroidsprite_58
-    21300118: smallasteroidsprite_59
-    21300120: smallasteroidsprite_60
-    21300122: smallasteroidsprite_61
-    21300124: smallasteroidsprite_62
-    21300126: smallasteroidsprite_63
-    21300128: smallasteroidsprite_64
-    21300130: smallasteroidsprite_65
-    21300132: smallasteroidsprite_66
-    21300134: smallasteroidsprite_67
-    21300136: smallasteroidsprite_68
-    21300138: smallasteroidsprite_69
-    21300140: smallasteroidsprite_70
-    21300142: smallasteroidsprite_71
-    21300144: smallasteroidsprite_72
-    21300146: smallasteroidsprite_73
-    21300148: smallasteroidsprite_74
-    21300150: smallasteroidsprite_75
-    21300152: smallasteroidsprite_76
-    21300154: smallasteroidsprite_77
-    21300156: smallasteroidsprite_78
-    21300158: smallasteroidsprite_79
-    21300160: smallasteroidsprite_80
-    21300162: smallasteroidsprite_81
-    21300164: smallasteroidsprite_82
-    21300166: smallasteroidsprite_83
-    21300168: smallasteroidsprite_84
-    21300170: smallasteroidsprite_85
-    21300172: smallasteroidsprite_86
-    21300174: smallasteroidsprite_87
-    21300176: smallasteroidsprite_88
-    21300178: smallasteroidsprite_89
-    21300180: smallasteroidsprite_90
-    21300182: smallasteroidsprite_91
-    21300184: smallasteroidsprite_92
-    21300186: smallasteroidsprite_93
-    21300188: smallasteroidsprite_94
-    21300190: smallasteroidsprite_95
-  serializedVersion: 2
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: smallasteroidsprite_0
+  - first:
+      213: 21300002
+    second: smallasteroidsprite_1
+  - first:
+      213: 21300004
+    second: smallasteroidsprite_2
+  - first:
+      213: 21300006
+    second: smallasteroidsprite_3
+  - first:
+      213: 21300008
+    second: smallasteroidsprite_4
+  - first:
+      213: 21300010
+    second: smallasteroidsprite_5
+  - first:
+      213: 21300012
+    second: smallasteroidsprite_6
+  - first:
+      213: 21300014
+    second: smallasteroidsprite_7
+  - first:
+      213: 21300016
+    second: smallasteroidsprite_8
+  - first:
+      213: 21300018
+    second: smallasteroidsprite_9
+  - first:
+      213: 21300020
+    second: smallasteroidsprite_10
+  - first:
+      213: 21300022
+    second: smallasteroidsprite_11
+  - first:
+      213: 21300024
+    second: smallasteroidsprite_12
+  - first:
+      213: 21300026
+    second: smallasteroidsprite_13
+  - first:
+      213: 21300028
+    second: smallasteroidsprite_14
+  - first:
+      213: 21300030
+    second: smallasteroidsprite_15
+  - first:
+      213: 21300032
+    second: smallasteroidsprite_16
+  - first:
+      213: 21300034
+    second: smallasteroidsprite_17
+  - first:
+      213: 21300036
+    second: smallasteroidsprite_18
+  - first:
+      213: 21300038
+    second: smallasteroidsprite_19
+  - first:
+      213: 21300040
+    second: smallasteroidsprite_20
+  - first:
+      213: 21300042
+    second: smallasteroidsprite_21
+  - first:
+      213: 21300044
+    second: smallasteroidsprite_22
+  - first:
+      213: 21300046
+    second: smallasteroidsprite_23
+  - first:
+      213: 21300048
+    second: smallasteroidsprite_24
+  - first:
+      213: 21300050
+    second: smallasteroidsprite_25
+  - first:
+      213: 21300052
+    second: smallasteroidsprite_26
+  - first:
+      213: 21300054
+    second: smallasteroidsprite_27
+  - first:
+      213: 21300056
+    second: smallasteroidsprite_28
+  - first:
+      213: 21300058
+    second: smallasteroidsprite_29
+  - first:
+      213: 21300060
+    second: smallasteroidsprite_30
+  - first:
+      213: 21300062
+    second: smallasteroidsprite_31
+  - first:
+      213: 21300064
+    second: smallasteroidsprite_32
+  - first:
+      213: 21300066
+    second: smallasteroidsprite_33
+  - first:
+      213: 21300068
+    second: smallasteroidsprite_34
+  - first:
+      213: 21300070
+    second: smallasteroidsprite_35
+  - first:
+      213: 21300072
+    second: smallasteroidsprite_36
+  - first:
+      213: 21300074
+    second: smallasteroidsprite_37
+  - first:
+      213: 21300076
+    second: smallasteroidsprite_38
+  - first:
+      213: 21300078
+    second: smallasteroidsprite_39
+  - first:
+      213: 21300080
+    second: smallasteroidsprite_40
+  - first:
+      213: 21300082
+    second: smallasteroidsprite_41
+  - first:
+      213: 21300084
+    second: smallasteroidsprite_42
+  - first:
+      213: 21300086
+    second: smallasteroidsprite_43
+  - first:
+      213: 21300088
+    second: smallasteroidsprite_44
+  - first:
+      213: 21300090
+    second: smallasteroidsprite_45
+  - first:
+      213: 21300092
+    second: smallasteroidsprite_46
+  - first:
+      213: 21300094
+    second: smallasteroidsprite_47
+  - first:
+      213: 21300096
+    second: smallasteroidsprite_48
+  - first:
+      213: 21300098
+    second: smallasteroidsprite_49
+  - first:
+      213: 21300100
+    second: smallasteroidsprite_50
+  - first:
+      213: 21300102
+    second: smallasteroidsprite_51
+  - first:
+      213: 21300104
+    second: smallasteroidsprite_52
+  - first:
+      213: 21300106
+    second: smallasteroidsprite_53
+  - first:
+      213: 21300108
+    second: smallasteroidsprite_54
+  - first:
+      213: 21300110
+    second: smallasteroidsprite_55
+  - first:
+      213: 21300112
+    second: smallasteroidsprite_56
+  - first:
+      213: 21300114
+    second: smallasteroidsprite_57
+  - first:
+      213: 21300116
+    second: smallasteroidsprite_58
+  - first:
+      213: 21300118
+    second: smallasteroidsprite_59
+  - first:
+      213: 21300120
+    second: smallasteroidsprite_60
+  - first:
+      213: 21300122
+    second: smallasteroidsprite_61
+  - first:
+      213: 21300124
+    second: smallasteroidsprite_62
+  - first:
+      213: 21300126
+    second: smallasteroidsprite_63
+  - first:
+      213: 21300128
+    second: smallasteroidsprite_64
+  - first:
+      213: 21300130
+    second: smallasteroidsprite_65
+  - first:
+      213: 21300132
+    second: smallasteroidsprite_66
+  - first:
+      213: 21300134
+    second: smallasteroidsprite_67
+  - first:
+      213: 21300136
+    second: smallasteroidsprite_68
+  - first:
+      213: 21300138
+    second: smallasteroidsprite_69
+  - first:
+      213: 21300140
+    second: smallasteroidsprite_70
+  - first:
+      213: 21300142
+    second: smallasteroidsprite_71
+  - first:
+      213: 21300144
+    second: smallasteroidsprite_72
+  - first:
+      213: 21300146
+    second: smallasteroidsprite_73
+  - first:
+      213: 21300148
+    second: smallasteroidsprite_74
+  - first:
+      213: 21300150
+    second: smallasteroidsprite_75
+  - first:
+      213: 21300152
+    second: smallasteroidsprite_76
+  - first:
+      213: 21300154
+    second: smallasteroidsprite_77
+  - first:
+      213: 21300156
+    second: smallasteroidsprite_78
+  - first:
+      213: 21300158
+    second: smallasteroidsprite_79
+  - first:
+      213: 21300160
+    second: smallasteroidsprite_80
+  - first:
+      213: 21300162
+    second: smallasteroidsprite_81
+  - first:
+      213: 21300164
+    second: smallasteroidsprite_82
+  - first:
+      213: 21300166
+    second: smallasteroidsprite_83
+  - first:
+      213: 21300168
+    second: smallasteroidsprite_84
+  - first:
+      213: 21300170
+    second: smallasteroidsprite_85
+  - first:
+      213: 21300172
+    second: smallasteroidsprite_86
+  - first:
+      213: 21300174
+    second: smallasteroidsprite_87
+  - first:
+      213: 21300176
+    second: smallasteroidsprite_88
+  - first:
+      213: 21300178
+    second: smallasteroidsprite_89
+  - first:
+      213: 21300180
+    second: smallasteroidsprite_90
+  - first:
+      213: 21300182
+    second: smallasteroidsprite_91
+  - first:
+      213: 21300184
+    second: smallasteroidsprite_92
+  - first:
+      213: 21300186
+    second: smallasteroidsprite_93
+  - first:
+      213: 21300188
+    second: smallasteroidsprite_94
+  - first:
+      213: 21300190
+    second: smallasteroidsprite_95
+  externalObjects: {}
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 1
+    sRGBTexture: 1
     linearTexture: 0
-    correctGamma: 0
     fadeOut: 0
     borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
     mipMapFadeDistanceStart: 1
     mipMapFadeDistanceEnd: 3
   bumpmap:
@@ -115,38 +308,110 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
-  generateCubemap: 0
+  generateCubemap: 6
   cubemapConvolution: 0
-  cubemapConvolutionSteps: 7
-  cubemapConvolutionExponent: 1.5
   seamlessCubemap: 0
   textureFormat: -1
   maxTextureSize: 2048
   textureSettings:
-    filterMode: -1
+    serializedVersion: 2
+    filterMode: 1
     aniso: 16
-    mipBias: -1
-    wrapMode: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
   nPOTScale: 0
   lightmap: 0
-  rGBM: 0
   compressionQuality: 50
-  allowsAlphaSplitting: 0
   spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationDetail: -1
   textureType: 8
-  buildTargetSettings: []
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  swizzle: 50462976
+  cookieLightType: 1
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
+    serializedVersion: 2
     sprites:
-    - name: smallasteroidsprite_0
+    - serializedVersion: 2
+      name: smallasteroidsprite_0
       rect:
         serializedVersion: 2
         x: 17
@@ -156,8 +421,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_1
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02305410000000000800000000000000
+      internalID: 21300000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_1
       rect:
         serializedVersion: 2
         x: 76
@@ -167,8 +443,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_2
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22305410000000000800000000000000
+      internalID: 21300002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_2
       rect:
         serializedVersion: 2
         x: 127
@@ -178,8 +465,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_3
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42305410000000000800000000000000
+      internalID: 21300004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_3
       rect:
         serializedVersion: 2
         x: 169
@@ -189,8 +487,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_4
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62305410000000000800000000000000
+      internalID: 21300006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_4
       rect:
         serializedVersion: 2
         x: 214
@@ -200,8 +509,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_5
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82305410000000000800000000000000
+      internalID: 21300008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_5
       rect:
         serializedVersion: 2
         x: 255
@@ -211,8 +531,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_6
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2305410000000000800000000000000
+      internalID: 21300010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_6
       rect:
         serializedVersion: 2
         x: 299
@@ -222,8 +553,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_7
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2305410000000000800000000000000
+      internalID: 21300012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_7
       rect:
         serializedVersion: 2
         x: 350
@@ -233,8 +575,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_8
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2305410000000000800000000000000
+      internalID: 21300014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_8
       rect:
         serializedVersion: 2
         x: 396
@@ -244,8 +597,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_9
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03305410000000000800000000000000
+      internalID: 21300016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_9
       rect:
         serializedVersion: 2
         x: 444
@@ -255,8 +619,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_10
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23305410000000000800000000000000
+      internalID: 21300018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_10
       rect:
         serializedVersion: 2
         x: 492
@@ -266,8 +641,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_11
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43305410000000000800000000000000
+      internalID: 21300020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_11
       rect:
         serializedVersion: 2
         x: 538
@@ -277,8 +663,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_12
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63305410000000000800000000000000
+      internalID: 21300022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_12
       rect:
         serializedVersion: 2
         x: 582
@@ -288,8 +685,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_13
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83305410000000000800000000000000
+      internalID: 21300024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_13
       rect:
         serializedVersion: 2
         x: 630
@@ -299,8 +707,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_14
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3305410000000000800000000000000
+      internalID: 21300026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_14
       rect:
         serializedVersion: 2
         x: 675
@@ -310,8 +729,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_15
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3305410000000000800000000000000
+      internalID: 21300028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_15
       rect:
         serializedVersion: 2
         x: 723
@@ -321,8 +751,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_16
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3305410000000000800000000000000
+      internalID: 21300030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_16
       rect:
         serializedVersion: 2
         x: 18
@@ -332,8 +773,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_17
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04305410000000000800000000000000
+      internalID: 21300032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_17
       rect:
         serializedVersion: 2
         x: 68
@@ -343,8 +795,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_18
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24305410000000000800000000000000
+      internalID: 21300034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_18
       rect:
         serializedVersion: 2
         x: 123
@@ -354,8 +817,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_19
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44305410000000000800000000000000
+      internalID: 21300036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_19
       rect:
         serializedVersion: 2
         x: 181
@@ -365,8 +839,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_20
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64305410000000000800000000000000
+      internalID: 21300038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_20
       rect:
         serializedVersion: 2
         x: 225
@@ -376,8 +861,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_21
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84305410000000000800000000000000
+      internalID: 21300040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_21
       rect:
         serializedVersion: 2
         x: 269
@@ -387,8 +883,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_22
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4305410000000000800000000000000
+      internalID: 21300042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_22
       rect:
         serializedVersion: 2
         x: 314
@@ -398,8 +905,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_23
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4305410000000000800000000000000
+      internalID: 21300044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_23
       rect:
         serializedVersion: 2
         x: 352
@@ -409,8 +927,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_24
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4305410000000000800000000000000
+      internalID: 21300046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_24
       rect:
         serializedVersion: 2
         x: 401
@@ -420,8 +949,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_25
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05305410000000000800000000000000
+      internalID: 21300048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_25
       rect:
         serializedVersion: 2
         x: 447
@@ -431,8 +971,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_26
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25305410000000000800000000000000
+      internalID: 21300050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_26
       rect:
         serializedVersion: 2
         x: 495
@@ -442,8 +993,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_27
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45305410000000000800000000000000
+      internalID: 21300052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_27
       rect:
         serializedVersion: 2
         x: 542
@@ -453,8 +1015,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_28
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65305410000000000800000000000000
+      internalID: 21300054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_28
       rect:
         serializedVersion: 2
         x: 588
@@ -464,8 +1037,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_29
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85305410000000000800000000000000
+      internalID: 21300056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_29
       rect:
         serializedVersion: 2
         x: 632
@@ -475,8 +1059,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_30
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5305410000000000800000000000000
+      internalID: 21300058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_30
       rect:
         serializedVersion: 2
         x: 675
@@ -486,8 +1081,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_31
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5305410000000000800000000000000
+      internalID: 21300060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_31
       rect:
         serializedVersion: 2
         x: 726
@@ -497,8 +1103,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_32
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5305410000000000800000000000000
+      internalID: 21300062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_32
       rect:
         serializedVersion: 2
         x: 16
@@ -508,8 +1125,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_33
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06305410000000000800000000000000
+      internalID: 21300064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_33
       rect:
         serializedVersion: 2
         x: 66
@@ -519,8 +1147,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_34
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26305410000000000800000000000000
+      internalID: 21300066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_34
       rect:
         serializedVersion: 2
         x: 120
@@ -530,8 +1169,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_35
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46305410000000000800000000000000
+      internalID: 21300068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_35
       rect:
         serializedVersion: 2
         x: 171
@@ -541,8 +1191,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_36
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66305410000000000800000000000000
+      internalID: 21300070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_36
       rect:
         serializedVersion: 2
         x: 220
@@ -552,8 +1213,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_37
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86305410000000000800000000000000
+      internalID: 21300072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_37
       rect:
         serializedVersion: 2
         x: 264
@@ -563,8 +1235,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_38
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6305410000000000800000000000000
+      internalID: 21300074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_38
       rect:
         serializedVersion: 2
         x: 308
@@ -574,8 +1257,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_39
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6305410000000000800000000000000
+      internalID: 21300076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_39
       rect:
         serializedVersion: 2
         x: 352
@@ -585,8 +1279,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_40
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6305410000000000800000000000000
+      internalID: 21300078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_40
       rect:
         serializedVersion: 2
         x: 400
@@ -596,8 +1301,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_41
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07305410000000000800000000000000
+      internalID: 21300080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_41
       rect:
         serializedVersion: 2
         x: 445
@@ -607,8 +1323,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_42
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27305410000000000800000000000000
+      internalID: 21300082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_42
       rect:
         serializedVersion: 2
         x: 496
@@ -618,8 +1345,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_43
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47305410000000000800000000000000
+      internalID: 21300084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_43
       rect:
         serializedVersion: 2
         x: 545
@@ -629,8 +1367,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_44
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67305410000000000800000000000000
+      internalID: 21300086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_44
       rect:
         serializedVersion: 2
         x: 593
@@ -640,8 +1389,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_45
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87305410000000000800000000000000
+      internalID: 21300088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_45
       rect:
         serializedVersion: 2
         x: 637
@@ -651,8 +1411,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_46
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7305410000000000800000000000000
+      internalID: 21300090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_46
       rect:
         serializedVersion: 2
         x: 678
@@ -662,8 +1433,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_47
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7305410000000000800000000000000
+      internalID: 21300092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_47
       rect:
         serializedVersion: 2
         x: 723
@@ -673,8 +1455,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_48
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7305410000000000800000000000000
+      internalID: 21300094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_48
       rect:
         serializedVersion: 2
         x: 22
@@ -684,8 +1477,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_49
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08305410000000000800000000000000
+      internalID: 21300096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_49
       rect:
         serializedVersion: 2
         x: 72
@@ -695,8 +1499,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_50
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28305410000000000800000000000000
+      internalID: 21300098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_50
       rect:
         serializedVersion: 2
         x: 119
@@ -706,8 +1521,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_51
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48305410000000000800000000000000
+      internalID: 21300100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_51
       rect:
         serializedVersion: 2
         x: 163
@@ -717,8 +1543,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_52
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68305410000000000800000000000000
+      internalID: 21300102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_52
       rect:
         serializedVersion: 2
         x: 216
@@ -728,8 +1565,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_53
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88305410000000000800000000000000
+      internalID: 21300104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_53
       rect:
         serializedVersion: 2
         x: 262
@@ -739,8 +1587,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_54
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8305410000000000800000000000000
+      internalID: 21300106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_54
       rect:
         serializedVersion: 2
         x: 308
@@ -750,8 +1609,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_55
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8305410000000000800000000000000
+      internalID: 21300108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_55
       rect:
         serializedVersion: 2
         x: 356
@@ -761,8 +1631,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_56
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8305410000000000800000000000000
+      internalID: 21300110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_56
       rect:
         serializedVersion: 2
         x: 403
@@ -772,8 +1653,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_57
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09305410000000000800000000000000
+      internalID: 21300112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_57
       rect:
         serializedVersion: 2
         x: 451
@@ -783,8 +1675,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_58
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29305410000000000800000000000000
+      internalID: 21300114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_58
       rect:
         serializedVersion: 2
         x: 497
@@ -794,8 +1697,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_59
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49305410000000000800000000000000
+      internalID: 21300116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_59
       rect:
         serializedVersion: 2
         x: 541
@@ -805,8 +1719,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_60
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69305410000000000800000000000000
+      internalID: 21300118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_60
       rect:
         serializedVersion: 2
         x: 589
@@ -816,8 +1741,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_61
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89305410000000000800000000000000
+      internalID: 21300120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_61
       rect:
         serializedVersion: 2
         x: 634
@@ -827,8 +1763,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_62
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9305410000000000800000000000000
+      internalID: 21300122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_62
       rect:
         serializedVersion: 2
         x: 682
@@ -838,8 +1785,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_63
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9305410000000000800000000000000
+      internalID: 21300124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_63
       rect:
         serializedVersion: 2
         x: 731
@@ -849,8 +1807,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_64
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9305410000000000800000000000000
+      internalID: 21300126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_64
       rect:
         serializedVersion: 2
         x: 24
@@ -860,8 +1829,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_65
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a305410000000000800000000000000
+      internalID: 21300128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_65
       rect:
         serializedVersion: 2
         x: 78
@@ -871,8 +1851,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_66
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a305410000000000800000000000000
+      internalID: 21300130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_66
       rect:
         serializedVersion: 2
         x: 122
@@ -882,8 +1873,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_67
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a305410000000000800000000000000
+      internalID: 21300132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_67
       rect:
         serializedVersion: 2
         x: 168
@@ -893,8 +1895,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_68
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a305410000000000800000000000000
+      internalID: 21300134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_68
       rect:
         serializedVersion: 2
         x: 216
@@ -904,8 +1917,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_69
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a305410000000000800000000000000
+      internalID: 21300136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_69
       rect:
         serializedVersion: 2
         x: 264
@@ -915,8 +1939,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_70
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa305410000000000800000000000000
+      internalID: 21300138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_70
       rect:
         serializedVersion: 2
         x: 311
@@ -926,8 +1961,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_71
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca305410000000000800000000000000
+      internalID: 21300140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_71
       rect:
         serializedVersion: 2
         x: 357
@@ -937,8 +1983,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_72
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea305410000000000800000000000000
+      internalID: 21300142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_72
       rect:
         serializedVersion: 2
         x: 405
@@ -948,8 +2005,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_73
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b305410000000000800000000000000
+      internalID: 21300144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_73
       rect:
         serializedVersion: 2
         x: 453
@@ -959,8 +2027,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_74
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b305410000000000800000000000000
+      internalID: 21300146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_74
       rect:
         serializedVersion: 2
         x: 498
@@ -970,8 +2049,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_75
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b305410000000000800000000000000
+      internalID: 21300148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_75
       rect:
         serializedVersion: 2
         x: 544
@@ -981,8 +2071,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_76
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b305410000000000800000000000000
+      internalID: 21300150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_76
       rect:
         serializedVersion: 2
         x: 588
@@ -992,8 +2093,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_77
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b305410000000000800000000000000
+      internalID: 21300152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_77
       rect:
         serializedVersion: 2
         x: 636
@@ -1003,8 +2115,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_78
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab305410000000000800000000000000
+      internalID: 21300154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_78
       rect:
         serializedVersion: 2
         x: 684
@@ -1014,8 +2137,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_79
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb305410000000000800000000000000
+      internalID: 21300156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_79
       rect:
         serializedVersion: 2
         x: 731
@@ -1025,8 +2159,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_80
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb305410000000000800000000000000
+      internalID: 21300158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_80
       rect:
         serializedVersion: 2
         x: 18
@@ -1036,8 +2181,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_81
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c305410000000000800000000000000
+      internalID: 21300160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_81
       rect:
         serializedVersion: 2
         x: 70
@@ -1047,8 +2203,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_82
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c305410000000000800000000000000
+      internalID: 21300162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_82
       rect:
         serializedVersion: 2
         x: 116
@@ -1058,8 +2225,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_83
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c305410000000000800000000000000
+      internalID: 21300164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_83
       rect:
         serializedVersion: 2
         x: 163
@@ -1069,8 +2247,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_84
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c305410000000000800000000000000
+      internalID: 21300166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_84
       rect:
         serializedVersion: 2
         x: 214
@@ -1080,8 +2269,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_85
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c305410000000000800000000000000
+      internalID: 21300168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_85
       rect:
         serializedVersion: 2
         x: 261
@@ -1091,8 +2291,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_86
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac305410000000000800000000000000
+      internalID: 21300170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_86
       rect:
         serializedVersion: 2
         x: 304
@@ -1102,8 +2313,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_87
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc305410000000000800000000000000
+      internalID: 21300172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_87
       rect:
         serializedVersion: 2
         x: 353
@@ -1113,8 +2335,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_88
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec305410000000000800000000000000
+      internalID: 21300174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_88
       rect:
         serializedVersion: 2
         x: 401
@@ -1124,8 +2357,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_89
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d305410000000000800000000000000
+      internalID: 21300176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_89
       rect:
         serializedVersion: 2
         x: 448
@@ -1135,8 +2379,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_90
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d305410000000000800000000000000
+      internalID: 21300178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_90
       rect:
         serializedVersion: 2
         x: 496
@@ -1146,8 +2401,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_91
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d305410000000000800000000000000
+      internalID: 21300180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_91
       rect:
         serializedVersion: 2
         x: 542
@@ -1157,8 +2423,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_92
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d305410000000000800000000000000
+      internalID: 21300182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_92
       rect:
         serializedVersion: 2
         x: 585
@@ -1168,8 +2445,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_93
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d305410000000000800000000000000
+      internalID: 21300184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_93
       rect:
         serializedVersion: 2
         x: 631
@@ -1179,8 +2467,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_94
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad305410000000000800000000000000
+      internalID: 21300186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_94
       rect:
         serializedVersion: 2
         x: 680
@@ -1190,8 +2489,19 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
-    - name: smallasteroidsprite_95
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd305410000000000800000000000000
+      internalID: 21300188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: smallasteroidsprite_95
       rect:
         serializedVersion: 2
         x: 731
@@ -1201,9 +2511,129 @@ TextureImporter:
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
       outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed305410000000000800000000000000
+      internalID: 21300190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
-  spritePackingTag: 
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      smallasteroidsprite_0: 21300000
+      smallasteroidsprite_1: 21300002
+      smallasteroidsprite_10: 21300020
+      smallasteroidsprite_11: 21300022
+      smallasteroidsprite_12: 21300024
+      smallasteroidsprite_13: 21300026
+      smallasteroidsprite_14: 21300028
+      smallasteroidsprite_15: 21300030
+      smallasteroidsprite_16: 21300032
+      smallasteroidsprite_17: 21300034
+      smallasteroidsprite_18: 21300036
+      smallasteroidsprite_19: 21300038
+      smallasteroidsprite_2: 21300004
+      smallasteroidsprite_20: 21300040
+      smallasteroidsprite_21: 21300042
+      smallasteroidsprite_22: 21300044
+      smallasteroidsprite_23: 21300046
+      smallasteroidsprite_24: 21300048
+      smallasteroidsprite_25: 21300050
+      smallasteroidsprite_26: 21300052
+      smallasteroidsprite_27: 21300054
+      smallasteroidsprite_28: 21300056
+      smallasteroidsprite_29: 21300058
+      smallasteroidsprite_3: 21300006
+      smallasteroidsprite_30: 21300060
+      smallasteroidsprite_31: 21300062
+      smallasteroidsprite_32: 21300064
+      smallasteroidsprite_33: 21300066
+      smallasteroidsprite_34: 21300068
+      smallasteroidsprite_35: 21300070
+      smallasteroidsprite_36: 21300072
+      smallasteroidsprite_37: 21300074
+      smallasteroidsprite_38: 21300076
+      smallasteroidsprite_39: 21300078
+      smallasteroidsprite_4: 21300008
+      smallasteroidsprite_40: 21300080
+      smallasteroidsprite_41: 21300082
+      smallasteroidsprite_42: 21300084
+      smallasteroidsprite_43: 21300086
+      smallasteroidsprite_44: 21300088
+      smallasteroidsprite_45: 21300090
+      smallasteroidsprite_46: 21300092
+      smallasteroidsprite_47: 21300094
+      smallasteroidsprite_48: 21300096
+      smallasteroidsprite_49: 21300098
+      smallasteroidsprite_5: 21300010
+      smallasteroidsprite_50: 21300100
+      smallasteroidsprite_51: 21300102
+      smallasteroidsprite_52: 21300104
+      smallasteroidsprite_53: 21300106
+      smallasteroidsprite_54: 21300108
+      smallasteroidsprite_55: 21300110
+      smallasteroidsprite_56: 21300112
+      smallasteroidsprite_57: 21300114
+      smallasteroidsprite_58: 21300116
+      smallasteroidsprite_59: 21300118
+      smallasteroidsprite_6: 21300012
+      smallasteroidsprite_60: 21300120
+      smallasteroidsprite_61: 21300122
+      smallasteroidsprite_62: 21300124
+      smallasteroidsprite_63: 21300126
+      smallasteroidsprite_64: 21300128
+      smallasteroidsprite_65: 21300130
+      smallasteroidsprite_66: 21300132
+      smallasteroidsprite_67: 21300134
+      smallasteroidsprite_68: 21300136
+      smallasteroidsprite_69: 21300138
+      smallasteroidsprite_7: 21300014
+      smallasteroidsprite_70: 21300140
+      smallasteroidsprite_71: 21300142
+      smallasteroidsprite_72: 21300144
+      smallasteroidsprite_73: 21300146
+      smallasteroidsprite_74: 21300148
+      smallasteroidsprite_75: 21300150
+      smallasteroidsprite_76: 21300152
+      smallasteroidsprite_77: 21300154
+      smallasteroidsprite_78: 21300156
+      smallasteroidsprite_79: 21300158
+      smallasteroidsprite_8: 21300016
+      smallasteroidsprite_80: 21300160
+      smallasteroidsprite_81: 21300162
+      smallasteroidsprite_82: 21300164
+      smallasteroidsprite_83: 21300166
+      smallasteroidsprite_84: 21300168
+      smallasteroidsprite_85: 21300170
+      smallasteroidsprite_86: 21300172
+      smallasteroidsprite_87: 21300174
+      smallasteroidsprite_88: 21300176
+      smallasteroidsprite_89: 21300178
+      smallasteroidsprite_9: 21300018
+      smallasteroidsprite_90: 21300180
+      smallasteroidsprite_91: 21300182
+      smallasteroidsprite_92: 21300184
+      smallasteroidsprite_93: 21300186
+      smallasteroidsprite_94: 21300188
+      smallasteroidsprite_95: 21300190
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 

@@ -5,6 +5,7 @@ using UnityEngine.UI;
 public class GameManager : MonoBehaviour 
 {
 	public static GameObject game_Manager = null;
+    public static GameManager game_Manager_Reference = null;
     
     /// <summary>
     /// Main Game Information Object. Collects User Inforamtion Data
@@ -130,7 +131,8 @@ public class GameManager : MonoBehaviour
 		{
 			Object.DontDestroyOnLoad(this.gameObject);
 			GameManager.game_Manager= this.gameObject;
-		}
+            GameManager.game_Manager_Reference = this;
+        }
 		else if(GameManager.game_Manager != this.gameObject)
 		{
 			Object.DestroyImmediate(this.gameObject);

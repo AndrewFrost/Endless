@@ -9,6 +9,7 @@ public class ShipRotation : MonoBehaviour {
 
     //public Sprite[] spriteRotation;
     public Image shipimage;
+    public HangarClipPlay hangar_Clip_Play_Script;
     private List<Sprite> spriteRotation;
     private int count;
     public Text shipN;
@@ -262,6 +263,8 @@ public class ShipRotation : MonoBehaviour {
             {
                 Debug.LogError("Syncronization Ship Stat Error");
             }
+            GameManager.game_Manager_Reference.setNameOfShip();
+            hangar_Clip_Play_Script.LockAndLoadShip();
         }
         else
         {

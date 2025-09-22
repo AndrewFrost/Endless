@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using System.Collections;
 using UnityEngine.UI;
+using UnityEngine.Video;
 
 public class GameModeClipPLay : MonoBehaviour 
 
@@ -9,8 +10,9 @@ public class GameModeClipPLay : MonoBehaviour
 
 
     //movie clips
-    public MovieTexture FFAmovie;
-    public MovieTexture TDmovie;
+    public VideoPlayer video_Player;
+    public VideoClip FFAmovie;
+    public VideoClip TDmovie;
 
     private GameObject Controller;
     private ControllerHandler CHS;
@@ -39,15 +41,13 @@ public class GameModeClipPLay : MonoBehaviour
     {
         if (zeScript.ModeType.text == "GameType: FFA")
         {
-            GetComponent<RawImage>().texture = FFAmovie as MovieTexture;
-            FFAmovie.Play();
-            FFAmovie.loop = true;
+            video_Player.clip = FFAmovie;
+            video_Player.Play();
         }
         else if(zeScript.ModeType.text == "GameType: Team Deathmatch")
         {
-            GetComponent<RawImage>().texture = TDmovie as MovieTexture;
-            TDmovie.Play();
-            TDmovie.loop = true;
+            video_Player.clip = TDmovie;
+            video_Player.Play();
 
         }
 

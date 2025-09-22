@@ -40,7 +40,7 @@ public class DropDownRoom : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 	void Start () 
     {
         
-        container = transform.FindChild("Container").GetComponent<RectTransform>();
+        container = transform.Find("Container").GetComponent<RectTransform>();
         isOpen = true;
         this.children = new System.Collections.Generic.List<DropdownChild>();
 
